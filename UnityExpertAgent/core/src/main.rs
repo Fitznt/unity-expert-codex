@@ -1,8 +1,12 @@
 mod assets;
 mod context;
+mod csharp;
 mod dependencies;
 mod design;
+mod knowledge;
 mod lookup;
+mod mcp;
+mod reports;
 
 use clap::{Parser, Subcommand};
 use std::path::PathBuf;
@@ -17,6 +21,43 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Serve read-only tools for a single Unity project over MCP stdio.
+    Mcp { project: PathBuf },
+    /// Find a Unity decision, validation step and related observations by keyword or ID.
+    Topic {
+        #[arg(required = true)]
+        query: Vec<String>,
+        #[arg(long, default_value_t = 5)]
+        limit: usize,
+    },
+    /// Search sourced game references using tags, an exact title, or no arguments to list.
+    Games {
+        query: Vec<String>,
+        #[arg(long)]
+        game: Option<String>,
+        #[arg(long)]
+        project: Option<PathBuf>,
+        #[arg(long, conflicts_with = "project")]
+        profile: Option<PathBuf>,
+        #[arg(long, default_value_t = 3)]
+        limit: usize,
+    },
+    /// Find potential per-frame C# costs, with source locations and suggested checks.
+    Csharp {
+        project: PathBuf,
+        #[arg(long)]
+        file: Option<PathBuf>,
+        #[arg(long, default_value_t = 50)]
+        limit: usize,
+    },
+    /// Read the Editor plugin's most recent hierarchy snapshot.
+    Editor { project: PathBuf },
+    /// Analyze Play Mode intervals and optional GC counters from the Editor plugin.
+    Performance {
+        project: PathBuf,
+        #[arg(long, default_value_t = 60)]
+        fps: u32,
+    },
     /// Search matching Unity Editor XML or an installed package manual.
     Lookup {
         project: PathBuf,
@@ -65,6 +106,32 @@ enum Command {
 
 fn run(command: Command) -> Result<ExitCode, String> {
     let report = match command {
+        Command::Mcp { project } => {
+            mcp::serve(&project)?;
+            return Ok(ExitCode::SUCCESS);
+        }
+        Command::Topic { query, limit } => knowledge::topics(&query.join(" "), limit)?,
+        Command::Games {
+            query,
+            game,
+            profile,
+            project,
+            limit,
+        } => {
+            let path = if let Some(project) = project {
+                knowledge::project_profile(&project)?
+            } else {
+                profile
+            };
+            knowledge::games(&query.join(" "), game.as_deref(), path.as_deref(), limit)?
+        }
+        Command::Csharp {
+            project,
+            file,
+            limit,
+        } => csharp::analyze(&project, file.as_deref(), limit)?,
+        Command::Editor { project } => reports::editor(&project)?,
+        Command::Performance { project, fps } => reports::performance(&project, fps)?,
         Command::Lookup {
             project,
             term,
