@@ -1,4 +1,6 @@
 /.local-labs/
+/UnityExpertAgent/core/target/
+/UnityExpertAgent/skills/unity-expert/bin/
 __pycache__/
 /UnityExpertAgent/labs/archetypes/Library/
 /UnityExpertAgent/labs/archetypes/Logs/
