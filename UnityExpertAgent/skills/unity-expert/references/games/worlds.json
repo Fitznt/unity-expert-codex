@@ -1,0 +1,112 @@
+[
+  {
+    "game": "Outer Wilds",
+    "tags": ["exploration", "erkundung", "mystery", "rätsel", "time loop", "zeitschleife", "timing", "welt", "worldbuilding", "curiosity", "neugier", "sci-fi", "pacing", "tempo"],
+    "observation": "The solar system repeats a time loop. Rising sand can bury an underground city, so arriving at another time changes what can be explored.",
+    "principle": "A predictable environmental change can turn a failed visit into a plan for the next expedition.",
+    "adapt": "In a cloud observatory, condensation briefly reveals a route on glass. Drive the droplets, a warning sound and the route's visibility from the same clock in a Unity component. Let the player mark the next window on a field instrument.",
+    "avoid": "Long waits between attempts punish players who already understand the timing. Offer a way to advance to a known window.",
+    "test": "After the first missed opening, ask players when and where they would return. Record correct predictions, successful second attempts and time spent waiting.",
+    "source": "https://www.mobiusdigitalgames.com/outer-wilds.html",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "TUNIC",
+    "tags": ["exploration", "erkundung", "tutorial", "onboarding", "einstieg", "manual", "handbuch", "knowledge", "wissen", "secrets", "geheimnisse", "puzzle", "rätsel", "progression", "fortschritt", "adventure", "abenteuer"],
+    "observation": "Players recover pages of an instruction manual that includes maps, tips and techniques.",
+    "principle": "Finding an explanation after seeing the problem can make learning a rule feel like earning a new ability.",
+    "adapt": "Let players find a maintenance stencil explaining how two valves interact. Keep both valves operable from the start. Use a ScriptableObject for the diagram and persist its discovery ID separately from the valve state.",
+    "avoid": "Do not hide essential safety, remapping or accessibility instructions behind collectible clues. A single missable page can also strand a player.",
+    "test": "Let players encounter a valve before the diagram. After discovery, count how many solve a second valve arrangement without reopening the diagram or asking for help.",
+    "source": "https://store.steampowered.com/app/553420/TUNIC/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Journey",
+    "tags": ["landmark", "landmarke", "navigation", "orientation", "orientierung", "exploration", "erkundung", "atmosphere", "atmosphäre", "level design", "leveldesign", "quiet", "ruhig", "adventure", "abenteuer", "minimal hud"],
+    "observation": "The distant summit establishes a destination across a desert. Travelers can encounter anonymous companions along the way.",
+    "principle": "A recurring silhouette can help players recover their bearings after a detour while leaving the route open.",
+    "adapt": "Give a flooded city a distinctive suspended reservoir. Frame its silhouette at the first junction and again after emerging from the tunnels. In Unity, inspect sightlines from player-height cameras at each exit using the target field of view and fog settings.",
+    "avoid": "A landmark hidden by fog, small screens or a steep camera angle needs a second cue such as matching rail shapes or a directional sound.",
+    "test": "After a side route, hide the compass and ask players to point toward the reservoir. Compare heading error and time to resume travel at two camera settings.",
+    "source": "https://thatgamecompany.com/journey/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Firewatch",
+    "tags": ["narrative", "story", "geschichte", "dialogue", "dialog", "radio", "funk", "solitude", "einsamkeit", "relationship", "beziehung", "pacing", "tempo", "exploration", "erkundung", "mystery"],
+    "observation": "A handheld radio connects the isolated lookout to his supervisor. Interpersonal choices during the mystery affect that relationship.",
+    "principle": "One recurring voice can give solitary exploration a social consequence when players choose what to share.",
+    "adapt": "A surveyor can send a short acoustic sample to a distant archivist or keep it private. Queue replies by discovery ID and defer them during precision jumps. Bind the subtitle and audio to the same conversation state so interruptions resume coherently.",
+    "avoid": "Constant commentary can erode solitude. Let quiet stretches breathe and keep essential clues accessible after overlapping events.",
+    "test": "Trigger a second discovery mid-reply, pause and return. Count cut-off clues and duplicate replies. Ask which choice changed the archivist's next response.",
+    "source": "https://www.firewatchgame.com/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Animal Crossing: New Horizons",
+    "tags": ["cozy", "gemütlich", "entspannt", "relaxing", "collecting", "sammeln", "seasons", "jahreszeiten", "time of day", "tageszeit", "simulation", "rhythm", "rhythmus", "routine", "gardening", "garten"],
+    "observation": "The insects and fish a player can find vary with the season and time of day. Gardening and decorating provide other activities.",
+    "principle": "A familiar place can keep inviting curiosity when its small discoveries vary and players can choose a satisfying alternative.",
+    "adapt": "Give a rooftop garden different pollinators by light phase. Store availability windows in ScriptableObjects and use an injectable game clock for spawn checks and the field guide. Keep propagation available throughout the cycle.",
+    "avoid": "Narrow real-world windows can exclude players with fixed schedules. Provide a repeatable alternate window or a player-controlled clock for essential discoveries.",
+    "test": "Compare sessions at three times of day. Count distinct sightings and available tasks, then ask restricted-schedule players whether they can complete the collection.",
+    "source": "https://www.nintendo.com/us/store/products/animal-crossing-new-horizons-switch/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Monument Valley",
+    "tags": ["perspective", "perspektive", "optical illusion", "illusion", "architecture", "architektur", "puzzle", "rätsel", "spatial", "räumlich", "calm", "ruhig", "level design", "leveldesign", "path", "weg"],
+    "observation": "Players manipulate architecture to create paths through puzzles built around optical illusions.",
+    "principle": "If a camera view makes an alignment easy to read, changing that view can become a puzzle action.",
+    "adapt": "In a paper theater, slide two scenery layers until their cutouts form a continuous shadow. Project the endpoints through a fixed Unity camera. Activate the corresponding traversal edge at an authored snap position and mark it with a joining seam.",
+    "avoid": "A route that looks connected but remains blocked feels arbitrary. Avoid making a one-pixel alignment mandatory or relying on a single aspect ratio.",
+    "test": "At wide and narrow aspect ratios, ask players to predict traversable routes before acting. Record false connections and repeated adjustments after an apparent match.",
+    "source": "https://store.steampowered.com/app/1927720/Monument_Valley_Panoramic_Edition/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Return of the Obra Dinn",
+    "tags": ["deduction", "deduktion", "investigation", "ermittlung", "mystery", "detektiv", "evidence", "beweise", "narrative", "geschichte", "exploration", "erkundung", "puzzle", "rätsel", "first person", "egoperspektive"],
+    "observation": "An insurance investigator boards a ship that returned without its visible crew. The first-person investigation combines exploration with logical deduction.",
+    "principle": "A concrete reporting duty can give players a reason to compare details from distant locations.",
+    "adapt": "Ask a greenhouse inspector to explain why one crop survived a frost. Link valve readings and shift records to stable evidence IDs. Allow provisional explanations in a UI Toolkit notebook, then test each theory against independent observations.",
+    "avoid": "If only one obscure object reveals the answer, searching can displace reasoning. Give key deductions two independently discoverable supports.",
+    "test": "Ask players to justify their diagnosis before submitting it. Count correct explanations citing two clues, unsupported correct guesses and repeated blind submissions.",
+    "source": "https://store.steampowered.com/app/653530/Return_of_the_Obra_Dinn/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "It Takes Two",
+    "tags": ["co-op", "coop", "koop", "cooperation", "zusammenarbeit", "multiplayer", "mehrspieler", "asymmetric", "asymmetrisch", "teamwork", "communication", "kommunikation", "platformer", "puzzle", "rätsel"],
+    "observation": "The two players receive distinct, interconnected abilities across levels and use them together to overcome obstacles.",
+    "principle": "Complementary actions can create conversation when both participants can see how the other's choice changed their own options.",
+    "adapt": "One player steers a wind vane while the other adjusts sail tension to guide a seed across a canyon. Give each a separate PlayerInput binding and feed both intents into one simulation step. Show the predicted arc to both.",
+    "avoid": "A role that only holds a switch can leave one participant idle. Give each player a meaningful adjustment and a way to recover after a mistake.",
+    "test": "Have pairs swap roles after one crossing. Compare idle time, successful corrections and whether each player can explain the other control.",
+    "source": "https://store.steampowered.com/app/1426210/It_Takes_Two/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Blue Prince",
+    "tags": ["exploration", "erkundung", "mystery", "puzzle", "rätsel", "strategy", "strategie", "drafting", "auswahl", "procedural", "prozedural", "layout", "grundriss", "progression", "fortschritt", "replayability", "wiederspielwert"],
+    "observation": "At a closed door the player chooses which room appears beyond it. The floor plan resets with a new day, while certain estate upgrades persist.",
+    "principle": "A spatial choice can double as a strategic commitment when picking a route also changes the options that will appear later.",
+    "adapt": "In a drifting fleet, choose which rescue vessel to tether next. One offers repairs, another opens two docking ports. Model ports as graph nodes, generate candidate vessels from a seeded deck and save permanent rescue intel separately from this voyage's graph.",
+    "avoid": "Opaque connectivity can make a stranded run feel accidental. Preview port directions before commitment and provide a recovery route when every choice would strand the fleet.",
+    "test": "Give players a specific rescue target. Record how often they predict a dead end before choosing, and replay the same seeds to identify unavoidable traps.",
+    "source": "https://store.steampowered.com/app/1569580/Blue_Prince/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Split Fiction",
+    "tags": ["co-op", "coop", "koop", "teamwork", "zusammenarbeit", "side quest", "nebenaufgabe", "optional", "freiwillig", "pacing", "tempo", "variety", "abwechslung", "exploration", "erkundung", "short", "kurz"],
+    "observation": "EA describes portals to optional Side Stories that briefly change the way a pair plays during the main adventure.",
+    "principle": "A short detour can give partners a new reason to talk while letting them decide when to interrupt the main journey.",
+    "adapt": "In a lakeside survey, one observer can identify footprints and the other can identify feathers. Each finds two plausible sites among three. Only one site has both clues. Let each mark a site without a timer. Compare the two stable site IDs in one Unity activity state and let either partner resume the walk.",
+    "avoid": "A recurring detour can feel compulsory if it hides core progression. Keep the reward optional, allow a nonverbal ping and preserve progress when a partner leaves.",
+    "test": "Give pairs comparable shores with shared and split clues in alternating order. Count spontaneous exchanges, time spent waiting and voluntary returns. Drop the split if it adds waiting without more collaboration.",
+    "source": "https://news.ea.com/press-releases/press-releases-details/2025/Leap-Between-Sci-Fi-and-Fantasy-Worlds-in-Split-Fiction-an-All-New-Co-op-Adventure-From-Hazelight-and-EA-Originals/default.aspx",
+    "checked": "2026-12-22"
+  }
+]

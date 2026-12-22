@@ -1,0 +1,16 @@
+{
+  "theme": "Fictional example. A quiet deep-sea science expedition.",
+  "player_goal": "Choose a tank for a planned dive without losing track of the equipped tank.",
+  "pillars": ["Calm preparation", "Readable instruments", "Reversible decisions"],
+  "palette": {
+    "surface": "#10243C",
+    "text": "#FAFCFF",
+    "selection": "#68E7E1",
+    "danger_only": "#FFAD61"
+  },
+  "controls": ["Controller", "Keyboard"],
+  "constraints": ["Keep numbers stationary", "Support reduced motion and muted audio"],
+  "avoid": ["Decorative warning tones", "Automatic equipment changes"],
+  "prefer_tags": ["controller", "inventory", "readability"],
+  "exclude_games": []
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "game": "Into the Breach",
+    "tags": ["tactics", "taktik", "turn-based", "rundenbasiert", "combat", "kampf", "telegraph", "vorwarnung", "preview", "vorschau", "readability", "lesbarkeit", "sci-fi", "protect", "beschützen"],
+    "observation": "The game reveals enemy attacks before they resolve. Civilian buildings also supply the player's mechs with power.",
+    "principle": "A visible threat to a valuable place can turn one move into a choice between preventing damage and pursuing an attack.",
+    "adapt": "In a flood rescue game, outline the streets that rising water will cut off next turn. Let the player spend a pump charge to reroute it. Derive Unity Tilemap overlays and the eventual flood from the same simulation result.",
+    "avoid": "A precise preview will mislead if the simulation can silently reroll the outcome after commitment. Mark conditional cells and recompute after interventions.",
+    "test": "Before committing a turn, ask players to identify the first isolated street. Compare prediction accuracy, avoidable losses and time per turn with and without the preview.",
+    "source": "https://store.steampowered.com/app/590380/Into_the_Breach/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Clair Obscur: Expedition 33",
+    "tags": ["rpg", "jrpg", "turn-based", "rundenbasiert", "combat", "kampf", "parry", "parieren", "ausweichen", "dodge", "timing", "defense", "verteidigung", "dark fantasy", "spannung"],
+    "observation": "Enemy turns in this RPG include real-time dodges, parries and counters.",
+    "principle": "An optional reaction during the opponent's action may sustain attention between strategic decisions. The timing demand also changes who can succeed.",
+    "adapt": "In an airship duel, a guard command absorbs one hit automatically. Venting at the moment of impact also cools the engine. Compare the Unity Input System callback timestamp to a window on the same clock. Offer a timing assist.",
+    "avoid": "Mandatory precision can undermine a deliberative, pause-friendly game. Preserve the baseline defense when timing is missed or assistance is active.",
+    "test": "Run the same attack sequence at two frame rates and with assisted timing. Compare early and late inputs, damage taken and the share of players who can explain the cue.",
+    "source": "https://store.steampowered.com/app/1903340/Clair_Obscur_Expedition_33/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Hades II",
+    "tags": ["action", "roguelike", "roguelite", "combat", "kampf", "build", "abilities", "fähigkeiten", "upgrades", "progression", "fortschritt", "synergy", "synergie", "fantasy", "kombinieren"],
+    "observation": "Players combine weapon choices and magical enhancements with boons from different gods to shape their abilities.",
+    "principle": "A modifier that alters when a familiar action is useful can make equipment choices feel distinct even when the controls stay stable.",
+    "adapt": "Give a courier's dash one of two upgrades. It can leave a gust that pushes cargo or bank energy on a narrow escape. Store the two effects in separate ScriptableObject definitions and keep cooldowns and stacks in the current run.",
+    "avoid": "When one option has both the strongest passive bonus and the broadest utility, later choices can become automatic. Check which situations favor each alternative.",
+    "test": "Replay a cargo route and a pursuit with both modifiers at matched starting power. Record route changes, dash timing and upgrade selection on the next run.",
+    "source": "https://store.steampowered.com/app/1145350/Hades_II/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Balatro",
+    "tags": ["deckbuilder", "deckbuilding", "card game", "kartenspiel", "combos", "kombos", "synergy", "synergie", "scoring", "punkte", "multiplier", "multiplikator", "balancing", "roguelike", "optimieren"],
+    "observation": "Poker hands and Joker effects combine to earn chips against successive score requirements.",
+    "principle": "A predictable base rule can support surprising modifier combinations if players can trace each contribution to the result.",
+    "adapt": "Score a botanical collection by habitat variety. Let a pollinator double the contribution of neighboring flowers and a weather effect reward sheltered pairs. Produce one ordered C# score breakdown for simulation, a UI Toolkit preview and the final reveal.",
+    "avoid": "Compounding bonuses can let a single opening combination dominate the entire run. Inspect extreme scores and repeat picks before raising every target.",
+    "test": "Give players a worked example and a new arrangement. Record prediction error before the reveal. Across fixed seeds, compare high-percentile scores and winning modifier combinations.",
+    "source": "https://store.steampowered.com/app/2379780/Balatro/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Slay the Spire 2",
+    "tags": ["deckbuilder", "deckbuilding", "card game", "kartenspiel", "co-op", "coop", "koop", "multiplayer", "mehrspieler", "teamwork", "zusammenarbeit", "synergy", "synergie", "turn-based", "rundenbasiert"],
+    "observation": "The Early Access description offers solo runs and cooperative runs for up to four players, with cards specific to multiplayer.",
+    "principle": "Mode-specific rewards can encourage players to set up opportunities for one another while keeping the solo pool useful.",
+    "adapt": "In a cooperative restoration game, one player prepares a cracked tile and a partner can seal it for a bonus. Filter ScriptableObject reward pools by party size. Give a prepared tile an ordinary solo resolution if a player disconnects.",
+    "avoid": "A forced two-player chain can turn a missing teammate or a slow turn into a blocker. Keep a useful independent action available.",
+    "test": "Run matched solo and duo sessions, then disconnect one partner after setup. Count dead rewards, completed assists, idle time and unresolved tiles.",
+    "source": "https://store.steampowered.com/app/2868840/Slay_the_Spire_2/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Against the Storm",
+    "tags": ["city builder", "aufbauspiel", "strategy", "strategie", "management", "economy", "wirtschaft", "roguelite", "metaprogression", "progression", "fortschritt", "restart", "neustart", "aufbauen"],
+    "observation": "Successive settlements have different local conditions. Expeditions contribute resources and upgrades that persist into later attempts, including after a settlement falls.",
+    "principle": "A recurring fresh start may stay interesting when each site asks a new opening question and a completed attempt expands future options.",
+    "adapt": "Build temporary observatories on different islands. Each trip can unlock a surveying tool for the next landing. Save a campaign record with Unity's JsonUtility separately from site state. Record each expedition ID alongside its reward to prevent duplicate grants.",
+    "avoid": "Permanent flat bonuses can erase the local resource puzzle. Prefer new approaches when replaying the opening is central to the experience.",
+    "test": "Give returning players three sites with different shortages. Track first-building choices, time to the first trade-off and the variety of tools used. Reload after settlement failure to check for duplicate grants.",
+    "source": "https://store.steampowered.com/app/1336490/Against_the_Storm/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Frostpunk",
+    "tags": ["survival", "überleben", "city builder", "aufbauspiel", "management", "resources", "ressourcen", "economy", "wirtschaft", "moral choice", "dilemma", "consequences", "konsequenzen", "bleak", "düster", "abwägen"],
+    "observation": "Laws govern matters such as work schedules, care and food provision. Managing the population's hope and contentment is part of keeping the city alive.",
+    "principle": "When a production decision visibly affects people, a resource shortage can become a dilemma that players remember after the numbers recover.",
+    "adapt": "On a stranded research vessel, ration power between a rescue beacon and a communal garden. Feed one time-stamped policy change into both the energy simulation and a crew reaction queue. Use a Unity Timeline signal only for presentation.",
+    "avoid": "A delayed penalty feels arbitrary when players cannot connect it to the choice. Show who is affected before commitment and preserve the decision in the crew log.",
+    "test": "After two simulated shifts, ask what caused a change in crew participation. Compare correct attribution, decision time and policy reversals with and without a short consequence preview.",
+    "source": "https://store.steampowered.com/app/323190/Frostpunk/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Hi-Fi RUSH",
+    "tags": ["rhythm", "rhythmus", "action", "combat", "kampf", "music", "musik", "timing", "feedback", "animation", "audio", "energetic", "energiegeladen", "pacing", "tempo", "synchronisieren"],
+    "observation": "Character motion, world events and combat follow the music. The BPM Rush challenge increases the tempo as players clear waves.",
+    "principle": "A recurring motion in the environment can teach a timing rule before the player needs to perform it under pressure.",
+    "adapt": "In a clockwork climbing game, show a piston compressing one beat before it launches the player. Time the piston, optional HUD pulse and sound cue from the same AudioSettings.dspTime start value. Set a new start value on the beat where the tempo changes.",
+    "avoid": "A soundtrack-only cue excludes muted play. Rapid full-screen pulses can obscure hazards. Keep a localized motion cue and offer a low-motion timing indicator.",
+    "test": "Compare launch timing at a steady tempo and after one tempo change. Repeat with sound muted and reduced motion. Log median absolute timing error and missed launches by condition.",
+    "source": "https://store.steampowered.com/app/1817230/HiFi_RUSH/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Deep Rock Galactic",
+    "tags": ["co-op", "coop", "koop", "multiplayer", "mehrspieler", "shooter", "fps", "classes", "klassen", "roles", "rollen", "teamwork", "zusammenarbeit", "traversal", "navigation", "terrain", "gelände", "support", "helfen"],
+    "observation": "The Driller can carve paths through terrain. The Gunner can deploy a protective shield for teammates.",
+    "principle": "Roles can become legible through the opportunities they create for others, even when individual damage numbers are similar.",
+    "adapt": "In a rescue expedition, one specialist anchors a temporary cable while another stabilizes the landing area against gusts. Enable a NavMeshLink for rescued NPCs once both endpoints are safe. Show teammates a small flag on each device indicating readiness.",
+    "avoid": "A mandatory specialist can make a level impossible for a small party. Keep a slower route and plan what happens when a device expires during traversal.",
+    "test": "Compare runs with a full squad and one missing role. Count teammates who use each device, failed crossings and time to reach the exit. Check that the fallback route remains reachable.",
+    "source": "https://store.steampowered.com/app/548430/Deep_Rock_Galactic/",
+    "checked": "2026-12-22"
+  }
+]

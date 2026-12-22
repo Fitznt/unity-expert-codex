@@ -1,0 +1,90 @@
+[
+  {
+    "game": "Persona 5",
+    "tags": ["ui", "ux", "menu", "menü", "menüdesign", "inventory", "inventar", "interface", "rpg", "jrpg", "style", "stil", "color", "farbe", "farben", "palette", "farbpalette", "typography", "typografie", "focus", "fokus", "contrast", "kontrast", "art direction", "auswahl"],
+    "observation": "In a translated developer interview, Masayoshi Sutou describes trying black and white text against the game's crimson theme and planning which UI elements respond to input with the programmers.",
+    "principle": "Choosing color roles and deciding what reacts to input together can give navigation a recognizable rhythm without making every element move.",
+    "adapt": "In a quiet research vessel, keep instrument readings still. Move a cyan depth bracket beside the selected tool and display a signed range change in a fixed column. In UI Toolkit, bind the bracket class and the comparison label to the same selection ID.",
+    "avoid": "If cyan already marks oxygen warnings, reserve it for those warnings. Use a shape and a word for selection. Large camera moves can make rapid comparison harder.",
+    "test": "Let players compare three tools and equip one with a controller. Measure mistaken confirmations and time to recover selection after sorting, including with motion off and in grayscale.",
+    "source": "https://personacentral.com/persona-5-interview-ui-design-sound-music/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Dead Space",
+    "tags": ["ui", "hud", "diegetic", "diegetisch", "immersive", "immersion", "sci-fi", "horror", "interface", "status", "feedback", "welt", "world space", "atmosphäre", "atmosphere"],
+    "observation": "In a GDC session, UI lead Dino Ignacio traces how the team developed an interface that exists inside the game world.",
+    "principle": "A status indicator attached to something the player already watches can connect information to its consequences.",
+    "adapt": "Mount a segmented pressure gauge on a submarine hatch. Drive it and a large optional screen-space warning from one pressure state. Test occlusion from both sides of the hatch.",
+    "avoid": "A world-space gauge alone can disappear behind scenery, outside the camera view or below a readable size. Preserve a clear fallback for critical events.",
+    "test": "Trigger pressure drops while facing toward and away from the hatch. Compare missed warnings and response times at the smallest supported resolution.",
+    "source": "https://www.gdcvault.com/play/1017723/Crafting-Destruction-The-Evolution-of",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "The Last of Us Part II",
+    "tags": ["ui", "hud", "accessibility", "barrierefreiheit", "lesbarkeit", "readability", "contrast", "kontrast", "audio", "navigation", "orientation", "orientierung", "controls", "steuerung", "controller", "vision", "sehvermögen"],
+    "observation": "Naughty Dog describes high contrast display, a larger HUD, remappable controls and audio cues for traversal and combat.",
+    "principle": "Independent options can let players strengthen a weak information channel without taking control away from them.",
+    "adapt": "For a cave survey, attach a distinct shape and optional short sound to each safe ledge. Feed an adjustable HUD marker and the sound from the same validated landing result. Let players preview each option independently.",
+    "avoid": "A loud cue on every visible ledge can mask dialogue. Favor the current candidate, allow remapping and provide equivalent information without audio.",
+    "test": "Try the crossing with audio muted, large HUD and high contrast separately. Record wrong landings and blocked sightlines. Invite players who use the options to assess the combination.",
+    "source": "https://blog.playstation.com/2020/06/09/the-last-of-us-part-ii-accessibility-features-detailed/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Splatoon 3",
+    "tags": ["movement", "bewegung", "color", "farbe", "farben", "terrain", "gelände", "resource", "ressourcen", "recharge", "aufladen", "traversal", "mobility", "mobilität", "shooter", "feedback"],
+    "observation": "Nintendo describes traveling quickly through ink of the player's color in Swim Form, climbing inked walls and refilling ink.",
+    "principle": "When a visible surface changes both speed and supply, choosing a route also means choosing when to recover.",
+    "adapt": "A solar courier glides faster and recharges along sunlit copper seams. Use a patterned edge and an energy icon. Share a surface ID between the Unity movement controller and the recharge calculation.",
+    "avoid": "If the fast route is always the safest, route choice collapses. Keep a shorter sheltered path and make the useful surface legible without hue.",
+    "test": "Give players full and nearly empty batteries on the same route. Compare paths, depletion points and wrong surface predictions in grayscale.",
+    "source": "https://splatoon.nintendo.com/en/gameplay/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Ghost of Tsushima",
+    "tags": ["navigation", "orientierung", "wayfinding", "wegführung", "exploration", "erkundung", "wind", "environment", "umgebung", "immersion", "open world", "offene welt", "minimal hud", "level design", "leveldesign"],
+    "observation": "Players can request a guiding gust. Sucker Punch describes foliage, cloth and particles responding in the direction of travel.",
+    "principle": "A cue the player requests can return attention to the environment between navigation decisions.",
+    "adapt": "In a dark transit hub, let the player ping the next station. A short sequence of floor reflectors leads to the first reachable turn. Drive it from a validated path corner and provide a static arrow option.",
+    "avoid": "A straight bearing can send people into a wall. Handle missing routes explicitly and keep the cue distinct from ordinary ambient motion.",
+    "test": "At a junction with a blocked direct route, record first turns, repeat pings and map openings. Repeat with motion disabled.",
+    "source": "https://blog.playstation.com/?p=333111",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Astro Bot",
+    "tags": ["haptics", "haptik", "rumble", "vibration", "controller", "gamepad", "feedback", "game feel", "spielgefühl", "surfaces", "oberflächen", "movement", "bewegung", "platformer", "jump and run"],
+    "observation": "Team Asobi describes different controller sensations for surfaces such as grass, metal and water while moving.",
+    "principle": "A change in tactile feedback can make a change of footing noticeable while attention is on a landing.",
+    "adapt": "Mark a brittle bridge with a double footstep tick, a hairline crack and optional short rumble on supported devices. Dispatch all three on the surface transition. Stop vibration on pause, disconnect and loss of focus.",
+    "avoid": "Continuous vibration can wear out its welcome. Basic gamepad motors may only support a rough approximation. Keep the visual signal sufficient with all feedback muted.",
+    "test": "Compare early stops on brittle tiles with rumble on and off. Check for lingering vibration after pausing mid-step and changing devices.",
+    "source": "https://blog.playstation.com/2024/07/29/first-look-astro-bot-limited-edition-dualsense-wireless-controller/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Resident Evil Requiem",
+    "tags": ["inventory", "inventar", "ui", "ux", "equipment", "ausrüstung", "sorting", "sortieren", "scarcity", "knappheit", "survival", "überleben", "capacity", "kapazität", "horror", "resources", "ressourcen"],
+    "observation": "In a January 2026 PlayStation hands-on preview, Leon could rotate and auto-sort gear in a grid. Grace started with eight slots. This describes the preview build.",
+    "principle": "Storage rules can express a role. A quick packing tool may keep attention on what to take, while tight capacity can make the next trip a commitment.",
+    "adapt": "Offer an ocean survey team a three-socket drone and a slower expandable sled. Show which samples fit each before launching. Rebuild the Unity list by stable sample ID and preview a packing suggestion before applying it.",
+    "avoid": "A packing puzzle interrupts fast rescue missions. Auto-sort must preserve pinned items, focus and equipped state. Verify shipped behavior separately from the preview.",
+    "test": "Run one rescue with each carrier. Count involuntary returns, packing time and items lost or unexpectedly moved after a sort.",
+    "source": "https://blog.playstation.com/2026/01/26/resident-evil-requiem-everything-you-need-to-know-about-leon-s-kennedy/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Resident Evil 2",
+    "tags": ["inventory", "inventar", "ui", "ux", "discard", "ablegen", "key items", "schlüsselobjekte", "quest", "progression", "fortschritt", "horror", "feedback", "status", "clarity", "übersicht"],
+    "observation": "The 2019 PlayStation guide describes a check mark beside an inventory item once it is no longer needed, with a separate option to discard it.",
+    "principle": "Displaying the end of an item's usefulness can turn a risky guess into an informed decision.",
+    "adapt": "For a restoration game, mark finished plans with a stamp and a count of unresolved repairs. Offer reversible archiving. Derive the marker from outstanding task IDs, including optional jobs, then refresh it after loading.",
+    "avoid": "Declaring an item finished can spoil future uses or hide optional content. Limit the claim to known work if the complete dependency graph is unavailable.",
+    "test": "Ask which plans can be archived after a side job appears. Record incorrect archives and retrieval attempts, then reload and check the same tasks remain reachable.",
+    "source": "https://blog.playstation.com/2019/01/25/from-raccoon-city-with-love-14-tips-to-survive-resident-evil-2/",
+    "checked": "2026-12-22"
+  }
+]
