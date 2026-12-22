@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Expert"
+  short_description: "Design original games and verify Unity behavior"
+  default_prompt: "Use $unity-expert to review my Unity project, suggest a fitting game reference and turn one original design idea into a testable change."
