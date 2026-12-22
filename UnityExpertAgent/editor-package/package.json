@@ -1,0 +1,11 @@
+{
+  "name": "com.unityexpert.editor",
+  "displayName": "Unity Expert Inspector",
+  "version": "0.1.0",
+  "unity": "6000.3",
+  "description": "Inspect loaded scenes and collect Play Mode frame samples locally for Unity Expert.",
+  "dependencies": {
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  }
+}

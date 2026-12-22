@@ -1,0 +1,6 @@
+{
+  "name": "UnityExpert.Editor",
+  "rootNamespace": "UnityExpert.Editor",
+  "includePlatforms": ["Editor"],
+  "autoReferenced": true
+}
