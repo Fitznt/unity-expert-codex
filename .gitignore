@@ -1,0 +1,6 @@
+/.local-labs/
+__pycache__/
+/UnityExpertAgent/labs/archetypes/Library/
+/UnityExpertAgent/labs/archetypes/Logs/
+/UnityExpertAgent/labs/archetypes/Temp/
+/UnityExpertAgent/labs/archetypes/UserSettings/
