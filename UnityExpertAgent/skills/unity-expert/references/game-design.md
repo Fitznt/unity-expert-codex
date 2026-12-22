@@ -9,7 +9,7 @@ Start with a moment the player can recognize. For example, "I have five seconds 
 3. If the project is an empty template, say what remains unknown and propose one clearly conditional direction. Ask for a missing decision only when it would change the work substantially. A starter action map says little about the intended platform. Material properties can be HDR, overridden or unused. Treat an input binding as a declaration until exercised.
 4. For implementation, check Unity Editor and locked package versions first. Reuse the project's actual stack. An example in UI Toolkit can be expressed in uGUI. A design question alone rarely justifies migrating UI, adding a package or changing render pipelines.
 
-From the skill folder, substitute the actual project and scene paths. Prefer the installed [native analyzer](../SKILL.md#match-the-project) for the first two checks when available. The following Python commands use the standard library.
+From the skill folder, substitute the actual project and scene paths. The [native analyzer](../SKILL.md#match-the-project) supports project checks and game lookup. Use `games --game "Persona 5" --project "<project>"` for one title or `games` for the index. Include the project for its brief and exclusions. The following Python alternatives and palette calculator use the standard library.
 
 ```sh
 python scripts/design_profile.py "<project>" --scene Assets/Scenes/Harbor.unity

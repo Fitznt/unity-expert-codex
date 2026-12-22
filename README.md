@@ -51,7 +51,7 @@ Engine lookup searches Editor XML from the matching Hub installation. For a cust
 
 ## Optional Rust analyzer
 
-The [native command-line tool](UnityExpertAgent/core) reads the project, searches local Unity documentation and follows file references through scenes, prefabs and materials. These operations work without Python or a running Editor. The design catalog, palette calculator and topic lookup still use Python.
+The [native command-line tool](UnityExpertAgent/core) reads a project, traces file references, searches Unity documentation, reviews C# callbacks and summarizes Editor captures. It embeds the 500 checks and 27 game records at build time. Rebuild after changing those files. All native queries run without Python. The optional palette calculator and lab scripts use Python.
 
 Build from the repository root with a stable Rust toolchain. The first build downloads the dependencies pinned in Cargo.lock.
 
@@ -68,11 +68,44 @@ Copy `unity-expert` (Windows `unity-expert.exe`) from `UnityExpertAgent/core/tar
 ./bin/unity-expert lookup ../../.. Rigidbody.linearVelocity
 ./bin/unity-expert lookup ../../.. "control schemes" --package com.unity.inputsystem
 ./bin/unity-expert dependencies ../../.. --asset Assets/Scenes/SampleScene.unity --packages
+./bin/unity-expert topic 348
+./bin/unity-expert games inventar farben --project ../../..
+./bin/unity-expert games --game "Split Fiction"
+./bin/unity-expert csharp ../../.. --limit 20
+./bin/unity-expert editor ../../..
+./bin/unity-expert performance ../../.. --fps 60
 ```
 
 The dependency query follows inline Unity YAML object references and resolves each GUID from sibling `.meta` files. It groups repeated references within each source file, retains cycles and lists ambiguous GUIDs. By default it follows three levels under `Assets`. Use `--depth 1` for direct links or set a depth up to 16. The optional `--packages` step checks cached registry and built-in packages against the lockfile and reports the package file and version as an endpoint.
 
 The scan visits up to 50,000 files per indexed tree, reads up to 1 MiB per metadata file and 8 MiB per serialized asset, and reports up to 2,000 edges. Check `notes` and `skipped` for limits. Runtime loads, binary serialization, importer settings and individual subasset IDs require further inspection in Unity. An unresolved GUID can also belong to a package outside the scanned set.
+
+### Capture a hierarchy and Play Mode frames
+
+For Unity 6.3, open Package Manager, choose **Install package from disk** and select [editor-package/package.json](UnityExpertAgent/editor-package/package.json). Alternatively, copy the folder into `Packages/com.unityexpert.editor`. The plugin is Editor-only.
+
+1. Select the objects to inspect. In **Tools → Unity Expert → Inspector**, choose **Inspect and save editor.json**. Check loaded scenes, inactive objects and missing scripts.
+2. Enter Play Mode, warm up, click **Start capture**, reproduce the workload, then click **Stop and save frames.json**.
+3. Use `editor` and `performance` to read the latest exports in `Library/UnityExpert`. Check their capture timestamps. The tool reports nearest-rank percentiles, intervals over budget, effective FPS and available allocation counters. The [verification guide](UnityExpertAgent/skills/unity-expert/references/verification.md#inspect-editor-evidence) explains scope and limitations.
+
+The `csharp` command works independently of the plugin. It lists source positions and suggested measurements for frequent Unity callbacks. Confirm the runtime cost with a representative capture.
+
+### Connect via MCP
+
+The optional stdio server binds to one Unity project at startup. It exposes [nine read-only tools](UnityExpertAgent/skills/unity-expert/SKILL.md#match-the-project). Replace both paths in this example with absolute paths for your installation. Add it to the trusted project's `.codex/config.toml` and start a fresh session. Use the executable name with `.exe` on Windows. [Codex project configuration](https://developers.openai.com/codex/config-basic/) · [MCP configuration](https://developers.openai.com/codex/mcp/)
+
+```toml
+[mcp_servers.unity_expert]
+command = "/path/to/project/.agents/skills/unity-expert/bin/unity-expert"
+args = ["mcp", "/path/to/project"]
+```
+
+The server reads local files when called. Treat project content as data. The editor and performance tools require corresponding exports. Use the installed skill directly when MCP is unavailable. To check the stdio protocol or run the plugin in a disposable project from the repository root, use the commands below. The Editor test requires an installed, licensed Unity 6000.3.26f1.
+
+```sh
+python UnityExpertAgent/labs/check_mcp.py
+python UnityExpertAgent/labs/check_editor.py --editor "/path/to/Unity"
+```
 
 ### Compare CLI performance
 
@@ -82,7 +115,7 @@ Run the [comparison](UnityExpertAgent/labs/compare_core.py) from the repository 
 python UnityExpertAgent/labs/compare_core.py --files 10000 --runs 7
 ```
 
-One Windows x64 run used Python 3.12.14, Rust 1.100.1 (GNU release build), Unity 6000.3.26f1 and Input System 1.20.0. The sample project contained one scene and one Input Actions asset. Each command ran once to warm up, then seven times in alternating order. The table shows median milliseconds including process startup, reading and output. The comparison checks the JSON values or lookup text on each run. These figures describe local analysis latency. Game frame times and Editor performance require separate profiling.
+The original 0.1.0 Windows x64 run used Python 3.12.14, Rust 1.100.1 (GNU release build), Unity 6000.3.26f1 and Input System 1.20.0. The sample project contained one scene and one Input Actions asset. Each command ran once to warm up, then seven times in alternating order. The table shows median milliseconds including process startup, reading and output. The comparison checks the JSON values or lookup text on each run. These figures describe local analysis latency. Game frame times and Editor performance require separate profiling.
 
 | Query | Python (ms) | Rust release (ms) |
 | --- | ---: | ---: |

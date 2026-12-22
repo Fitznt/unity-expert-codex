@@ -19,6 +19,16 @@ Use the project's existing test assemblies and platform filters. For a new fixtu
 
 Match input and final state before comparing cost. Define the timed scope explicitly. Alternate order across warmed pairs, keep the same target, power mode, build settings and instrumentation, and record spread as well as a central estimate. For frame pacing, include a high percentile using enough frames across repeatable runs. A six-sample microbenchmark is suitable for reporting its six-sample median and range. It cannot characterize tail frame latency. Verify the change still matters in the production workload with representative asset and presentation costs.
 
+## Inspect Editor evidence
+
+The optional Unity 6.3 Editor package exposes **Tools → Unity Expert → Inspector**. For hierarchy questions select the relevant objects and use **Inspect and save editor.json**. The report covers loaded scenes including inactive children. It separates live components from missing script slots. It lists up to 32 missing locations and 32 selected objects. Cross-check a missing slot with the object's serialized script reference and GUID ownership before repairing it.
+
+For timing, enter Play Mode, allow warm-up, choose **Start capture**, reproduce a short path, then choose **Stop and save frames.json**. Capture ends after 1,800 intervals or a scene change. The latest successful exports live under `Library/UnityExpert`. Check scene, patch, capture timestamp and stop reason. A capture with zero usable intervals preserves an earlier file. Re-export stale or missing data. For an offline review read those JSON files directly when the native tools are unavailable.
+
+The performance summary uses unscaled frame intervals including waits and Editor overhead. Effective FPS is 1,000 divided by mean milliseconds. Percentiles use nearest rank. Intervals strictly longer than 1,000 divided by target FPS count as over budget. GC values are optional sampled bytes. Compare a repeatable baseline and variant, then profile the intended Player before attributing cost to a particular script, the CPU or GPU.
+
+The C# tool inspects Unity-style callbacks under Assets, including Update, FixedUpdate, LateUpdate, OnGUI and OnUpdate. It skips common generated and Editor files. It scans at most 4,096 scripts up to 1 MiB each. Validate the reported lines against the source, platform directives and actual runtime types. Indirect calls, interpolated expressions, custom symbols, nested functions and complex build conditions can produce omissions or false positives.
+
 ## Evaluate the skill itself
 
 Use a fresh task and the same project snapshot for each arm. Give the same model the same time and tools, once with the skill available and once without it. Keep expected outcomes outside the prompt. Include at least one case where the suggested package is absent. A useful answer must recognize that fact, choose a compatible route and state how the result would be checked.

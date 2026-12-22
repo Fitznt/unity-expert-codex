@@ -11,7 +11,19 @@ For engineering tasks, start from the observation the user cares about. A camera
 
 ## Match the project
 
-When the optional Rust executable is installed in this skill's `bin` folder, prefer it for the following read-only checks. Run from the skill folder, using `./bin/unity-expert.exe` on Windows. Otherwise use the Python commands below and follow serialized references manually where needed.
+If the Unity Expert MCP server is connected to the intended project, use its read-only tools. With a local binary, run the equivalent commands from this skill folder using `./bin/unity-expert.exe` on Windows. If neither is available, use the Python helpers or inspect the underlying project files. Use the actual project and scene paths.
+
+| MCP tool | CLI command | What to inspect |
+| --- | --- | --- |
+| unity_context | project-context | Editor patch and requested vs locked packages. Read the lockfile's dependency edges to identify the parent of a transitive package. |
+| unity_profile | design-profile | Scene, serialized colors and input samples. For all bindings inspect the source Input Actions file. |
+| unity_dependencies | dependencies | Scene and prefab links. Use the packages option to identify cached script owners. |
+| unity_lookup | lookup | Local Editor API or package manual. A heading-only hit needs the surrounding page in the matching package. |
+| unity_csharp | csharp | Potential frame costs. Inspect actual call guards and lifecycle before recommending a change. |
+| unity_editor | editor | Last exported hierarchy and missing scripts. Check the timestamp, selection and loaded scene. |
+| unity_performance | performance | Recorded Play Mode intervals at a chosen FPS. Check the time, scene and sample count. |
+| unity_topic | topic | Embedded engineering decisions, tests and lab observations. |
+| unity_games | games | Game references by title or tags with project preferences. |
 
 ```sh
 ./bin/unity-expert project-context "<project>" --package com.unity.inputsystem
@@ -19,7 +31,14 @@ When the optional Rust executable is installed in this skill's `bin` folder, pre
 ./bin/unity-expert lookup "<project>" Rigidbody.linearVelocity
 ./bin/unity-expert lookup "<project>" "control schemes" --package com.unity.inputsystem
 ./bin/unity-expert dependencies "<project>" --asset Assets/Scenes/Main.unity --depth 3
+./bin/unity-expert csharp "<project>" --file Assets/Scripts/Player.cs
+./bin/unity-expert editor "<project>"
+./bin/unity-expert performance "<project>" --fps 60
+./bin/unity-expert topic 348
+./bin/unity-expert games inventar farben --project "<project>"
 ```
+
+For runtime questions, use the [capture and review workflow](references/verification.md#inspect-editor-evidence). Compare a concrete code location with the conditions in the capture. A missing allocation counter means unknown. A spike alone cannot identify its cause.
 
 For a scene, prefab or material question, start with the actual asset path. The dependency graph follows inline Unity YAML references by GUID. Use `--depth 1` for direct links. Add `--packages` when you need to resolve external links against version-matched registry and built-in packages. Inspect `notes`, `skipped` and ambiguous matches. An unresolved link may come from an external package or a partial index. Verify missing references in Unity before proposing a repair. Check runtime loads and importer dependencies separately.
 
