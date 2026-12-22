@@ -41,6 +41,8 @@ fn input_summary(text: &str) -> Option<Value> {
     let data: Value = serde_json::from_str(text).ok()?;
     let mut devices = BTreeSet::new();
     let mut samples = BTreeMap::new();
+    let mut alternatives: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    let mut parts = Vec::new();
     let mut maps = Vec::new();
     for entry in data.get("maps")?.as_array()? {
         let Some(name) = entry.get("name")?.as_str().filter(|s| valid_name(s)) else {
@@ -53,20 +55,36 @@ fn input_summary(text: &str) -> Option<Value> {
             let control = binding.get("path")?.as_str()?;
             if let Some(device) = DEVICE.captures(control) {
                 devices.insert(device[1].to_owned());
-                let action = binding.get("action")?;
-                if samples.len() < SAMPLE {
-                    let action = action.as_str()?;
-                    if valid_name(action) {
-                        samples
-                            .entry(format!("{name}/{action}"))
-                            .or_insert_with(|| control.chars().take(100).collect::<String>());
+                let Some(action) = binding.get("action")?.as_str().filter(|s| valid_name(s)) else {
+                    continue;
+                };
+                let key = format!("{name}/{action}");
+                let control: String = control.chars().take(100).collect();
+                if binding["isPartOfComposite"] == true {
+                    if parts.len() < SAMPLE {
+                        let part = binding["name"].as_str().filter(|s| valid_name(s));
+                        parts.push(json!({"action": key, "part": part, "path": control}));
                     }
+                    continue;
+                }
+                if let Some(first) = samples.get(&key) {
+                    if first != &control {
+                        let others = alternatives.entry(key).or_default();
+                        if others.len() < SAMPLE && !others.contains(&control) {
+                            others.push(control);
+                        }
+                    }
+                } else if samples.len() < SAMPLE {
+                    samples.insert(key, control);
                 }
             }
         }
     }
     let layouts: Vec<_> = devices.into_iter().take(16).collect();
-    Some(json!({"maps": maps, "device_layouts": layouts, "binding_sample": samples}))
+    Some(json!({
+        "maps": maps, "device_layouts": layouts, "binding_sample": samples,
+        "binding_alternatives": alternatives, "composite_part_sample": parts
+    }))
 }
 
 fn material_colors(text: &str) -> BTreeMap<&str, [f64; 4]> {

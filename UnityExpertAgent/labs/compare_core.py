@@ -44,6 +44,12 @@ def create_fixture(project, files):
     actions = {"maps": [{"name": "UI", "bindings": [
         {"action": "Choose", "path": "<Gamepad>/buttonSouth"},
         {"action": "Choose", "path": "<Keyboard>/enter"},
+        {"action": "Choose", "path": "<Keyboard>/enter"},
+        {"action": "Move", "path": "2DVector", "isComposite": True},
+        {"action": "Move", "path": "<Keyboard>/w", "name": "up", "isPartOfComposite": True},
+        {"action": "Move", "path": "<Keyboard>/s", "name": "down", "isPartOfComposite": True},
+        {"action": "Move", "path": "<Gamepad>/leftStick"},
+        {"action": None, "path": "<Keyboard>/tab"},
     ]}]}
     (assets / "Controls.inputactions").write_text(json.dumps(actions), encoding="utf-8-sig")
     (assets / "Menu.uxml").write_text("<UXML/>", encoding="utf-8")

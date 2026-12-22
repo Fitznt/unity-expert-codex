@@ -61,6 +61,8 @@ def input_summary(path, notes):
         data = json.loads(read_text(path, 2 * 1024 * 1024, notes))
         devices = set()
         samples = {}
+        alternatives = {}
+        parts = []
         maps = []
         for entry in data["maps"]:
             name = entry["name"]
@@ -73,9 +75,25 @@ def input_summary(path, notes):
                 if match:
                     devices.add(match.group(1))
                     action = binding["action"]
-                    if len(samples) < SAMPLE and re.fullmatch(r"[\w .()-]{1,80}", action):
-                        samples.setdefault(f"{name}/{action}", control[:100])
-        return {"maps": maps[:SAMPLE], "device_layouts": sorted(devices)[:16], "binding_sample": samples}
+                    if not isinstance(action, str) or not re.fullmatch(r"[\w .()-]{1,80}", action):
+                        continue
+                    key = f"{name}/{action}"
+                    if binding.get("isPartOfComposite") is True:
+                        if len(parts) < SAMPLE:
+                            part = binding.get("name")
+                            if not isinstance(part, str) or not re.fullmatch(r"[\w .()-]{1,80}", part):
+                                part = None
+                            parts.append({"action": key, "part": part, "path": control[:100]})
+                        continue
+                    if key in samples:
+                        if control[:100] != samples[key]:
+                            others = alternatives.setdefault(key, [])
+                            if len(others) < SAMPLE and control[:100] not in others:
+                                others.append(control[:100])
+                    elif len(samples) < SAMPLE:
+                        samples[key] = control[:100]
+        return {"maps": maps[:SAMPLE], "device_layouts": sorted(devices)[:16],
+                "binding_sample": samples, "binding_alternatives": alternatives, "composite_part_sample": parts}
     except (ValueError, KeyError, TypeError, RecursionError):
         notes.add("One or more Input Actions assets could not be parsed.")
         return None
