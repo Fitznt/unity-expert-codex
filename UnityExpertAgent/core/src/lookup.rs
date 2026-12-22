@@ -120,6 +120,11 @@ fn scan(
     }
 }
 
+fn heading_underline(line: &str) -> bool {
+    let mark = line.trim();
+    !mark.is_empty() && (mark.bytes().all(|c| c == b'=') || mark.bytes().all(|c| c == b'-'))
+}
+
 fn package_rows(docs: &Path, term: &str, limit: usize) -> Result<(usize, BinaryHeap<Row>), String> {
     let mut notes = BTreeSet::new();
     let mut pages = Vec::new();
@@ -136,8 +141,13 @@ fn package_rows(docs: &Path, term: &str, limit: usize) -> Result<(usize, BinaryH
     for page in pages {
         let text = crate::assets::read_text(&page, 8 * 1024 * 1024, &mut notes);
         let mut candidate = None;
-        for (number, line) in text.lines().enumerate() {
-            let heading = line.starts_with('#');
+        let mut lines = text.lines().enumerate().peekable();
+        while let Some((number, line)) = lines.next() {
+            let underlined = !line.trim().is_empty()
+                && lines
+                    .peek()
+                    .is_some_and(|(_, next)| heading_underline(next));
+            let heading = line.trim_start().starts_with('#') || underlined;
             if candidate.is_some() && !heading {
                 continue;
             }
@@ -146,7 +156,32 @@ fn package_rows(docs: &Path, term: &str, limit: usize) -> Result<(usize, BinaryH
                 continue;
             };
             let start = lower[..position].chars().count().saturating_sub(110);
-            let excerpt: String = line.chars().skip(start).take(360).collect();
+            let mut excerpt: String = line.chars().skip(start).take(360).collect();
+            if heading {
+                if underlined {
+                    lines.next();
+                }
+                // Include the first explanation, stopping before another section.
+                for _ in 0..10 {
+                    let Some((_, following)) = lines.next() else {
+                        break;
+                    };
+                    let following = following.trim();
+                    if following.is_empty() {
+                        continue;
+                    }
+                    if following.starts_with('#')
+                        || excerpt.chars().count() >= 360
+                        || lines
+                            .peek()
+                            .is_some_and(|(_, next)| heading_underline(next))
+                    {
+                        break;
+                    }
+                    excerpt.push(' ');
+                    excerpt.extend(following.chars().take(360 - excerpt.chars().count()));
+                }
+            }
             let path = page.strip_prefix(docs).expect("manual page");
             let path = path.to_string_lossy().replace('\\', "/");
             candidate = Some((

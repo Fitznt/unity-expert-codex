@@ -65,18 +65,33 @@ def package_docs(project, package, row):
     return matches[0]
 
 
+def heading_underline(lines, index):
+    return index < len(lines) and set(lines[index].strip()) in ({"="}, {"-"})
+
+
 def package_matches(directory, term):
     for page in directory.rglob("*.md"):
         best = None
-        for number, line in enumerate(page.read_text(encoding="utf-8-sig").splitlines(), 1):
+        lines = page.read_text(encoding="utf-8-sig").splitlines()
+        for number, line in enumerate(lines, 1):
             position = line.casefold().find(term)
             if position < 0:
                 continue
-            score = 0 if line.startswith("#") else 1
+            underlined = heading_underline(lines, number)
+            score = 0 if line.lstrip().startswith("#") or underlined else 1
             if best is None or score < best[0]:
                 start = max(0, position - 110)
-                best = (score, f"{page.relative_to(directory).as_posix()}:{number}",
-                        line[start:start + 360].strip())
+                excerpt = line[start:start + 360]
+                if score == 0:
+                    first = number + int(underlined)
+                    for index in range(first, min(first + 10, len(lines))):
+                        following = lines[index].strip()
+                        if not following:
+                            continue
+                        if following.startswith("#") or len(excerpt) >= 360 or heading_underline(lines, index + 1):
+                            break
+                        excerpt += " " + following[:359 - len(excerpt)]
+                best = (score, f"{page.relative_to(directory).as_posix()}:{number}", excerpt.strip())
             if score == 0:
                 break
         if best:
