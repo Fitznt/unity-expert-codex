@@ -16,9 +16,9 @@ If the Unity Expert MCP server is connected to the intended project, use its rea
 | MCP tool | CLI command | What to inspect |
 | --- | --- | --- |
 | unity_context | project-context | Editor patch and requested vs locked packages. Read the lockfile's dependency edges to identify the parent of a transitive package. |
-| unity_profile | design-profile | Scene, serialized colors and input samples. For all bindings inspect the source Input Actions file. |
+| unity_profile | design-profile | Scene, serialized colors and input samples. Check `binding_alternatives` for additional controls, `composite_part_sample` for individual directions and the Input Actions file for the full list. |
 | unity_dependencies | dependencies | Scene and prefab links. Use the packages option to identify cached script owners. |
-| unity_lookup | lookup | Local Editor API or package manual. A heading-only hit needs the surrounding page in the matching package. |
+| unity_lookup | lookup | Local Editor API or package manual. Heading matches include a short section excerpt. Check the cited page if the excerpt is incomplete. |
 | unity_csharp | csharp | Potential frame costs. Inspect actual call guards and lifecycle before recommending a change. |
 | unity_editor | editor | Last exported hierarchy and missing scripts. Check the timestamp, selection and loaded scene. |
 | unity_performance | performance | Recorded Play Mode intervals at a chosen FPS. Check the time, scene and sample count. |

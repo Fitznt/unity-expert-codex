@@ -39,7 +39,8 @@ def verify(binary, project):
     docs = version_dir / "Documentation~"
     docs.mkdir(parents=True)
     (version_dir / "package.json").write_text('{"name":"com.example.tools","version":"1.2.3"}')
-    (docs / "tools.md").write_text("# Survey instruments\n")
+    (docs / "tools.md").write_text("# Survey instruments\n\nThe dial uses meters.\n\n  ## Next\nOther section.\n")
+    (docs / "units.md").write_text("Survey units\n===\nRead in meters.\n\nNext\n---\nOther section.\n")
     calls = {
         "unity_context": {"package": "com.example.local"},
         "unity_profile": {"scene": SCENE},
@@ -83,6 +84,16 @@ def verify(binary, project):
         answer = replies[name]["result"]
         check(not answer["isError"] and answer["content"][0]["type"] == "text", name)
     check("file:../local" not in str(replies["unity_context"]), "Dependency redaction")
+    excerpt = replies["unity_lookup"]["result"]["content"][0]["text"]
+    check("The dial uses meters." in excerpt and "Read in meters." in excerpt
+          and "Other section." not in excerpt and "Next" not in excerpt, "Manual section boundary")
+    profile = json.loads(replies["unity_profile"]["result"]["content"][0]["text"])
+    inputs = profile["project_inventory"]["input_assets"][0]["declared"]
+    check(inputs["binding_sample"]["UI/Choose"] == "<Gamepad>/buttonSouth"
+          and inputs["binding_alternatives"]["UI/Choose"] == ["<Keyboard>/enter"], "Multiple controls")
+    check(inputs["binding_sample"]["UI/Move"] == "<Gamepad>/leftStick"
+          and "UI/Move" not in inputs["binding_alternatives"]
+          and [part["part"] for part in inputs["composite_part_sample"]] == ["up", "down"], "Composite controls")
     stats = json.loads(replies["unity_performance"]["result"]["content"][0]["text"])
     check(stats["over_budget"] == 1 and stats["gc_alloc"] is None, "Frame threshold")
     print(f"{len(calls)} MCP tools passed. Verified discovery, handshake, errors and project scope.")
