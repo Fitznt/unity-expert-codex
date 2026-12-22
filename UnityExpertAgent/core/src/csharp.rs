@@ -211,6 +211,9 @@ fn classify(tokens: &[Token<'_>], i: usize, linq: bool) -> Option<Cue> {
         "Instantiate" | "Destroy" | "AddComponent" => (
             "object-lifecycle", "medium",
             "Count creations and removals in a representative Player capture. Test pooling only if churn is material and state resets correctly."),
+        "SetActive" if previous == "." => (
+            "activation", "medium",
+            "Confirm this is GameObject.SetActive. Compare calls with actual activeSelf changes and profile any child activation and OnEnable or OnDisable work."),
         "RaycastAll" | "SphereCastAll" | "OverlapSphere" | "OverlapBox" | "OverlapCapsule"
             if owner == "Physics" => (
             "physics-results", "high",
@@ -406,6 +409,20 @@ pub fn analyze(project: &Path, file: Option<&Path>, limit: usize) -> Result<Valu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn checks_activation_calls_in_recurring_code() {
+        let mut review = Review::default();
+        review.scan(
+            "Assets/Beacon.cs",
+            "void Awake() { pier.SetActive(false); }\n\
+             void FixedUpdate() { pier.SetActive(nearby); SetActive(); }",
+            4,
+        );
+        assert_eq!(review.total, 1);
+        assert_eq!(review.findings[0]["rule"], "activation");
+        assert_eq!(review.findings[0]["line"], 2);
+    }
 
     #[test]
     fn filters_comments_literals_editor_code_and_initialization() {
