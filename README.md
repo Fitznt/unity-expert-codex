@@ -90,6 +90,14 @@ For Unity 6.3, open Package Manager, choose **Install package from disk** and se
 
 The `csharp` command works independently of the plugin. It lists source positions and suggested measurements for frequent Unity callbacks. Confirm the runtime cost with a representative capture.
 
+### When does the analyzer help?
+
+In an offline trial on a small fictional project, 20 Codex agents using the skill and 10 using ordinary local tools met all four scoring criteria on their assigned questions. The trial found no improvement in answer scores. Each of the ten questions had two skill runs and one control run.
+
+A separate task asked four fresh agents for reusable PowerShell checks of exported frame times. All four answers passed the same 13 cases. The two answers calling the installed analyzer took 8 and 9 nonblank lines. The two standalone implementations took 54 and 53. The analyzer already implements the statistics and validation. These counts describe the code a project would maintain, excluding the analyzer itself. We did not measure chat time, cost or developer productivity.
+
+[Inspect the answers and replay the 13 cases](UnityExpertAgent/labs/customer-trial/README.md) with Python and PowerShell 7.
+
 ### Connect via MCP
 
 The optional stdio server binds to one Unity project at startup. It exposes [nine read-only tools](UnityExpertAgent/skills/unity-expert/SKILL.md#match-the-project). Replace both paths in this example with absolute paths for your installation. Add it to the trusted project's `.codex/config.toml` and start a fresh session. Use the executable name with `.exe` on Windows. [Codex project configuration](https://developers.openai.com/codex/config-basic/) · [MCP configuration](https://developers.openai.com/codex/mcp/)
