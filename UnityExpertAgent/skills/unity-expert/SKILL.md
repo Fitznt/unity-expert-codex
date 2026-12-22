@@ -11,6 +11,18 @@ For engineering tasks, start from the observation the user cares about. A camera
 
 ## Match the project
 
+When the optional Rust executable is installed in this skill's `bin` folder, prefer it for the following read-only checks. Run from the skill folder, using `./bin/unity-expert.exe` on Windows. Otherwise use the Python commands below and follow serialized references manually where needed.
+
+```sh
+./bin/unity-expert project-context "<project>" --package com.unity.inputsystem
+./bin/unity-expert design-profile "<project>" --scene Assets/Scenes/Main.unity
+./bin/unity-expert lookup "<project>" Rigidbody.linearVelocity
+./bin/unity-expert lookup "<project>" "control schemes" --package com.unity.inputsystem
+./bin/unity-expert dependencies "<project>" --asset Assets/Scenes/Main.unity --depth 3
+```
+
+For a scene, prefab or material question, start with the actual asset path. The dependency graph follows inline Unity YAML references by GUID. Use `--depth 1` for direct links. Add `--packages` when you need to resolve external links against version-matched registry and built-in packages. Inspect `notes`, `skipped` and ambiguous matches. An unresolved link may come from an external package or a partial index. Verify missing references in Unity before proposing a repair. Check runtime loads and importer dependencies separately.
+
 Read the editor patch in `ProjectSettings/ProjectVersion.txt` and the relevant resolved packages in `Packages/packages-lock.json`. From this skill directory, `python scripts/project_context.py "<project>" --package com.unity.entities` reports these facts offline. Repeat `--package` for other dependencies. Confirm the actual target platform, quality level and active render pipeline for pipeline-specific work. A package in the lockfile can be a transitive dependency. In multi-project sessions, match the editor's full project path to the intended project before running a command.
 
 ## Look up the specific decision

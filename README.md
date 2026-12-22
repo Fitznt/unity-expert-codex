@@ -49,6 +49,50 @@ python scripts/lookup.py ../../.. "control schemes" --package com.unity.inputsys
 
 Engine lookup searches Editor XML from the matching Hub installation. For a custom Hub root, pass the versioned Managed directory via `--managed`. Package lookup uses matching documentation in the project's package cache. Some packages ship only a short index. An empty lookup means the local search found no matching entry. Check the installed implementation or versioned manual for unresolved cases.
 
+## Optional Rust analyzer
+
+The [native command-line tool](UnityExpertAgent/core) reads the project, searches local Unity documentation and follows file references through scenes, prefabs and materials. These operations work without Python or a running Editor. The design catalog, palette calculator and topic lookup still use Python.
+
+Build from the repository root with a stable Rust toolchain. The first build downloads the dependencies pinned in Cargo.lock.
+
+```sh
+cargo build --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
+cargo test --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
+```
+
+Copy `unity-expert` (Windows `unity-expert.exe`) from `UnityExpertAgent/core/target/release/` into `.agents/skills/unity-expert/bin/` in your Unity project. Create the `bin` folder if needed. Codex will prefer this executable for supported checks. To run it directly, start in the installed skill directory and substitute your scene path. On Windows use `./bin/unity-expert.exe`.
+
+```sh
+./bin/unity-expert project-context ../../.. --package com.unity.inputsystem
+./bin/unity-expert design-profile ../../.. --scene Assets/Scenes/SampleScene.unity
+./bin/unity-expert lookup ../../.. Rigidbody.linearVelocity
+./bin/unity-expert lookup ../../.. "control schemes" --package com.unity.inputsystem
+./bin/unity-expert dependencies ../../.. --asset Assets/Scenes/SampleScene.unity --packages
+```
+
+The dependency query follows inline Unity YAML object references and resolves each GUID from sibling `.meta` files. It groups repeated references within each source file, retains cycles and lists ambiguous GUIDs. By default it follows three levels under `Assets`. Use `--depth 1` for direct links or set a depth up to 16. The optional `--packages` step checks cached registry and built-in packages against the lockfile and reports the package file and version as an endpoint.
+
+The scan visits up to 50,000 files per indexed tree, reads up to 1 MiB per metadata file and 8 MiB per serialized asset, and reports up to 2,000 edges. Check `notes` and `skipped` for limits. Runtime loads, binary serialization, importer settings and individual subasset IDs require further inspection in Unity. An unresolved GUID can also belong to a package outside the scanned set.
+
+### Compare CLI performance
+
+Run the [comparison](UnityExpertAgent/labs/compare_core.py) from the repository root after building. The synthetic cases need only the executable and Python. Add `--project "<project>" --lookup Rigidbody --package-lookup com.unity.inputsystem "control schemes"` to include an imported project, its matching Hub Editor and the Input System manual.
+
+```sh
+python UnityExpertAgent/labs/compare_core.py --files 10000 --runs 7
+```
+
+One Windows x64 run used Python 3.12.14, Rust 1.100.1 (GNU release build), Unity 6000.3.26f1 and Input System 1.20.0. The sample project contained one scene and one Input Actions asset. Each command ran once to warm up, then seven times in alternating order. The table shows median milliseconds including process startup, reading and output. The comparison checks the JSON values or lookup text on each run. These figures describe local analysis latency. Game frame times and Editor performance require separate profiling.
+
+| Query | Python (ms) | Rust release (ms) |
+| --- | ---: | ---: |
+| Project version and packages | 50.45 | 5.96 |
+| Project asset sample | 56.49 | 8.09 |
+| Editor XML search | 179.68 | 26.35 |
+| Input System manual search | 92.03 | 37.31 |
+| Asset sample with 10,010 synthetic files | 274.74 | 47.76 |
+| Selected scene with 10,010 synthetic files | 511.64 | 176.94 |
+
 ## Reproduce the results
 
 From the repository root, run the first command for an offline consistency check. The next two use the Unity CLI, a licensed local Editor and a disposable project. The first import can download packages. The recorded versions are CLI 1.0.1, Editor 6000.3.26f1 for the suite and 2022.3.47f1 for the additional save check. The helper uses the selected installed Editor and a new temporary directory for each run. Use `--keep` to retain the project and log. Failed runs retain their diagnostics automatically.
