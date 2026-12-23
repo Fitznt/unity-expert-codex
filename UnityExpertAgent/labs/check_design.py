@@ -61,6 +61,47 @@ def verify_catalog():
     return len(cards)
 
 
+def verify_cases():
+    cards = list(games.catalog())
+    records = {row["game"]: row for row in cards}
+    cases = json.loads((games.REFERENCES / "design-cases.json").read_text(encoding="utf-8-sig"))
+    index = games.review(cards, "", None, 2)
+    check(len(index) == len(cases) >= 30, "Duplicate or missing design cases")
+    for row in cases:
+        for field in ("id", "diagnose", "question", "prototype", "test"):
+            check(row[field].strip(), f"Missing {field}")
+        check(len(set(row["terms"])) == len(row["terms"]) >= 2, row["id"])
+        hit = games.review(cards, row["id"], None, 1)["matches"][0]
+        check(hit["id"] == row["id"], row["id"])
+        check(len({ref["game"] for ref in hit["examples"]}) == 2, row["id"])
+        for ref in hit["examples"]:
+            check(ref["transfer"].strip() and ref["source"] == records[ref["game"]]["source"], row["id"])
+    probes = [
+        ("Die Spieler warten im Koop aufeinander", "cooperation"),
+        ("Der Sprung ist schwammig", "movement"),
+        ("Players get lost at the first fork", "navigation"),
+        ("Menue Farben Kontrast", "visual-identity"),
+        ("unfair boss telegraph", "combat-read"),
+        ("Grind nach dem Neustart", "progression"),
+        ("Bad luck with loot drops", "loot"),
+        ("Mein Roguelite gibt pro erfolgreichem Lauf 7 Prozent Chance. Ist eine Garantie im 25. Lauf sinnvoll?", "loot"),
+        ("Kein Fund nach 25 Siegen, Dropchance oder Garantie ändern?", "loot"),
+        ("Spieler verlieren beim Sortieren den Fokus im Inventar", "inventory"),
+        ("How do I keep a stronger player from waiting in co-op?", "cooperation"),
+        ("Wie zeige ich Gefahr ohne Farbe und ohne Ton?", "accessibility"),
+        ("Players keep getting lost on the way back", "navigation"),
+        ("Rätsel ohne Spoiler", "puzzle"),
+        ("Stau und Durchsatz in der Fabrik", "production"),
+        ("dialogue choices", "narrative"),
+        ("gamepad inventar fokus", "inventory"),
+        ("Wie verhindern wir einen Softlock bei den Kosten?", "economy"),
+    ]
+    for query, want in probes:
+        check(games.review(cards, query, None, 1)["matches"][0]["id"] == want, query)
+    check(not games.review(cards, "fictitiousterm", None, 2)["matches"], "Invented match")
+    print(f"{len(cases)} design cases and {len(probes)} symptom queries passed.")
+
+
 def verify_project(root):
     assets = root / "Assets"
     assets.mkdir()
@@ -105,6 +146,7 @@ def verify_project(root):
 
 def verify():
     count = verify_catalog()
+    verify_cases()
     with tempfile.TemporaryDirectory() as folder:
         verify_project(Path(folder))
     example = games.read_profile(games.REFERENCES / "design-profile.example.json")
