@@ -5,6 +5,8 @@ description: Design, build, debug and optimize Unity games and Editor tools. Use
 
 # Unity Expert
 
+Unity Expert for Codex by [Fitznt](https://github.com/Fitznt) · [Original project](https://github.com/Fitznt/unity-expert-codex) · [License](LICENSE)
+
 Answer in the user's language. For a design question, a player-facing feature with open design decisions, or a request for inspiration, start with [game design and reference research](references/game-design.md). Identify the player decision, read the project's visual and mechanical constraints, and suggest an original interaction that fits. When useful, volunteer one relevant precedent and its trade-off. Research missing titles, recent developments and uncertain details using primary sources during the request. Respect offline requests. Keep a request for ideas at the proposal stage. For implementation, build and test the agreed scope.
 
 For a design problem, use `unity_design` or `design` with the symptom and read the relevant part of [the design review guide](references/design-studio.md). Check a rival explanation before recommending a feature. Compare the examples against the brief, discard poor fits, and lead with what the player would actually do. For a named title use `unity_games` or `games --game` to check the edition. For damage, loot or resource questions, use the [balance calculator](references/balance.md) when its assumptions fit.

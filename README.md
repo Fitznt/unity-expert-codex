@@ -1,5 +1,9 @@
 # Unity Expert for Codex
 
+**Unity Expert for Codex by [Fitznt](https://github.com/Fitznt)** · [Original repository](https://github.com/Fitznt/unity-expert-codex) · [License](LICENSE)
+
+Use the skill for free, including to make and sell your own games. Your games do not need a credit. Share the skill or a modified version for free under the [same license](LICENSE), credit Fitznt, link to the original and mark your changes. Selling the skill, bundling it with a required purchase or charging for access requires prior written permission from Fitznt.
+
 A community skill for Codex that helps design and build Unity games. It connects a player decision to a relevant example from another game, adapts the idea to your project, and suggests a way to test it. For engineering work it reads the project's Editor patch and package versions, looks up local APIs and checks behavior. Unity 6.3 LTS is the main reference.
 
 **What should a selected item look like?** Suppose you are designing a quiet underwater expedition. In a [Persona 5 developer interview](https://personacentral.com/persona-5-interview-ui-design-sound-music/), the team discusses choosing text colors against the game's theme and deciding what responds to input. In the [fictional expedition palette](UnityExpertAgent/skills/unity-expert/references/design-profile.example.json), white text on a cyan highlight has a contrast ratio of just 1.45 to 1. Keep the numbers on navy, mark the selected row with a cyan depth bracket and show the change in air time before the player commits. The [Unity inventory test](UnityExpertAgent/labs/archetypes/Assets/Editor/InventoryLab.cs) checks what happens to that preview when the list changes.
