@@ -5,6 +5,8 @@ description: Design, build, debug and optimize Unity games and Editor tools. Use
 
 # Unity Expert
 
+Unity Expert for Codex by [Fitznt](https://github.com/Fitznt) · [Original project](https://github.com/Fitznt/unity-expert-codex) · [License](LICENSE)
+
 Answer in the user's language. For a design question, a player-facing feature with open design decisions, or a request for inspiration, start with [game design and reference research](references/game-design.md). Identify the player decision, read the project's visual and mechanical constraints, and suggest an original interaction that fits. When useful, volunteer one relevant precedent and its trade-off. Research missing titles, recent developments and uncertain details using primary sources during the request. Respect offline requests. Keep a request for ideas at the proposal stage. For implementation, build and test the agreed scope.
 
 For engineering tasks, start from the observation the user cares about. A camera jitters while physics stays smooth, a query misses one state, or memory increases every time a menu closes. Identify the system that owns that state, when it changes, and which system observes it. Pick a check that would distinguish the two most plausible causes before changing the project. Keep focused bug fixes free of unrelated design changes.
