@@ -1,6 +1,9 @@
 [package]
 name = "unity-expert"
-version = "0.3.0"
+version = "0.3.1"
+authors = ["Fitznt"]
+repository = "https://github.com/Fitznt/unity-expert-codex"
+license-file = "../../LICENSE"
 edition = "2021"
 publish = false
 description = "Read-only Unity project, asset and Editor API inspection for Codex"

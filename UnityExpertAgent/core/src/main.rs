@@ -13,7 +13,11 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 
 #[derive(Parser)]
-#[command(version, about)]
+#[command(
+    version,
+    about,
+    after_help = "Unity Expert for Codex by Fitznt\nhttps://github.com/Fitznt/unity-expert-codex\nSee LICENSE for free redistribution, attribution and resale terms."
+)]
 struct Cli {
     #[command(subcommand)]
     command: Command,

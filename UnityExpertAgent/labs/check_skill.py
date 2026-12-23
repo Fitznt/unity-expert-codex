@@ -14,6 +14,13 @@ import check_balance
 
 
 def verify():
+    license_text = (ROOT.parent / "LICENSE").read_text(encoding="utf-8")
+    for path in (SKILL / "LICENSE", ROOT / "editor-package/LICENSE.md"):
+        if path.read_text(encoding="utf-8") != license_text:
+            raise ValueError(f"{path} differs from the repository license.")
+    for path in (ROOT.parent / "README.md", SKILL / "SKILL.md", ROOT / "editor-package/package.json"):
+        if "https://github.com/Fitznt/unity-expert-codex" not in path.read_text(encoding="utf-8"):
+            raise ValueError(f"{path} is missing the original project link.")
     register = (topic.REFERENCES / "CURRICULUM.md").read_text(encoding="utf-8-sig")
     numbers = [int(value) for value in re.findall(r"^(\d+)\. ", register, re.M)]
     if numbers != list(range(1, 501)):
