@@ -12,5 +12,7 @@
   "constraints": ["Keep numbers stationary", "Support reduced motion and muted audio"],
   "avoid": ["Decorative warning tones", "Automatic equipment changes"],
   "prefer_tags": ["controller", "inventory", "readability"],
-  "exclude_games": []
+  "exclude_games": [],
+  "exclude_tags": [],
+  "project_games": []
 }

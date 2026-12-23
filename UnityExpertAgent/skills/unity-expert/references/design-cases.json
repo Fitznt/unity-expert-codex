@@ -1,0 +1,272 @@
+[
+  {
+    "id": "core-loop",
+    "terms": ["core loop", "gameplay loop", "spielschleife", "kernmechanik", "langweilig", "boring", "repetitive", "repetitiv", "immer das gleiche", "meaningless", "keine entscheidung", "eintönig", "wiederholt sich", "repetition", "same thing", "macht keinen spaß", "gameplay langweilt", "no meaningful choices", "game concept", "spielidee"],
+    "question": "What does the player do differently on the next repetition?",
+    "diagnose": "Play three cycles without score or cosmetics. If the route changes but inputs do not, test a decision. If players already adapt and cannot explain the outcome, test feedback first.",
+    "prototype": "At the last safe stop, preview the cost of returning with the current cargo. Let the player bank it or risk a side route. Have one trip model compute both preview and settlement.",
+    "test": "Replay identical routes with and without the preview. Keep it only if players can explain a changed choice and both options remain useful across light and heavy loads.",
+    "examples": [{"game": "DREDGE", "transfer": "Make continuing compete with bringing something home."}, {"game": "Splatoon 3", "transfer": "Let the core action change the terrain used for the next action."}]
+  },
+  {
+    "id": "onboarding",
+    "terms": ["onboarding", "tutorial", "tutorials", "einstieg", "einführung", "anfänger", "erster level", "erste minute", "first minute", "learn", "lernen", "überfordert", "overwhelmed", "einarbeitung", "erste minuten", "beginner", "beginners", "new players", "neue spieler", "erster abschnitt", "erste aufgabe", "verstehen das spiel nicht"],
+    "question": "Does the first failure come from missing the goal, the input or its consequence?",
+    "diagnose": "Observe one unaided attempt. Ask for the intended outcome afterwards. A correct prediction with a missed input needs a different fix from a wrong prediction.",
+    "prototype": "Put one safe use of the verb before the first hazard. Trigger a replayable demonstration after an unsuccessful attempt. Reset only the practice prop. Let experienced players skip.",
+    "test": "Move the verb to an unseen second room without a prompt. Accept faster entry only if independent second-room success holds and the hint can be recalled after reload.",
+    "examples": [{"game": "Super Mario Bros.", "transfer": "Use level geometry to give a misunderstood object a second chance to be discovered."}, {"game": "Minecraft", "transfer": "Remove the resource cost while learning a construction rule."}]
+  },
+  {
+    "id": "navigation",
+    "terms": ["level design", "leveldesign", "navigation", "orientation", "orientierung", "verlaufen", "verirren", "verirrt", "wegfindung", "lost", "wayfinding", "landmarks", "wegbeschreibung", "erkundung", "weg nicht", "finden den weg", "verlaufen sich", "orientierungslos", "immer im kreis", "wrong way", "getting lost", "landmark", "waypoints", "sehen das ziel nicht"],
+    "question": "Can players see the destination and infer a traversable first step?",
+    "diagnose": "Ask them to point to the goal before moving. A correct point followed by a wrong turn suggests route legibility. A wrong point suggests landmark or framing problems.",
+    "prototype": "At one fork, frame a persistent silhouette from player eye height. Try a separate on-demand directional cue on the return trip. Preserve text or compass assistance.",
+    "test": "Record the first turn and recovery time after a deliberate detour. Keep a cue if recovery improves without collapsing optional route visits or failing when effects are reduced.",
+    "examples": [{"game": "Journey", "transfer": "Anchor a distant goal that survives changes of scale."}, {"game": "Ghost of Tsushima", "transfer": "Offer a requested local direction when the goal is obscured."}]
+  },
+  {
+    "id": "puzzle",
+    "terms": ["puzzle", "rätsel", "hinweise", "hinweis", "stuck", "hint", "feststecken", "lösung", "spoiler", "deduktion", "deduction", "zu schweres rätsel", "puzzles", "stuck on", "hints", "rätselhilfe", "lösung verraten", "tipps", "stecken fest", "kommt nicht weiter", "hint system"],
+    "question": "Is the missing step an observation, an inference or execution?",
+    "diagnose": "Ask players to describe the facts they have found and the rule they predict. Log a correct prediction with a failed action separately from a missing inference.",
+    "prototype": "Add a voluntary three-step hint ladder. Name the relevant location, then the relationship, then demonstrate an equivalent example. Persist the requested tier per puzzle ID.",
+    "test": "Offer an unseen puzzle using the same rule. Drop the strongest early hint if first-room clears rise but explanations or independent transfer decline.",
+    "examples": [{"game": "Indiana Jones and the Great Circle", "transfer": "Let the player request progressively stronger hints."}, {"game": "The Witness", "transfer": "Offer a nearby problem to try instead of giving away the solution."}]
+  },
+  {
+    "id": "combat-read",
+    "terms": ["combat", "kampf", "boss", "bosskampf", "telegraph", "telegraphing", "vorwarnung", "unfair", "attacke", "angriffe", "ausweichen", "parieren", "parry", "unreadable", "unlesbar", "trefferfenster", "bossfight", "angriff", "dodging", "dodges", "counter", "konter", "warnzeichen", "windup", "nicht lesbar", "gegner lesen", "schlecht lesbar", "reagieren"],
+    "question": "Did the player miss the threat, choose the wrong counter or commit too late?",
+    "diagnose": "Pause just before commitment and ask for the target and a legal response. Compare the answer with input time and action lockout. Late input alone does not establish a short window.",
+    "prototype": "Use one attack timeline for target lock, warning, contact and recovery. Vary only the warning silhouette first. Provide a persistent ground shape and test off-screen and overlapping attacks.",
+    "test": "At fixed damage, log correct predictions, timely inputs and unexpected hits separately. Reject a clearer warning if a correct legal response still loses because the hit resolves against a different target.",
+    "examples": [{"game": "Into the Breach", "transfer": "Disclose the consequence before resolution."}, {"game": "Metroid Dread", "transfer": "Signal the moment when a moving defender can counter."}]
+  },
+  {
+    "id": "movement",
+    "terms": ["game feel", "movement", "bewegung", "springen", "sprung", "jump", "steuerung", "schwammig", "trägheit", "input lag", "verzögerung", "buffer", "coyote time", "plattform", "plattformspiel", "platformer", "floaty", "sprünge", "jumping", "jump buffer", "jumping feels bad", "springt nicht", "zu spät", "floaty controls", "plattforming", "sich träge", "steuert sich", "bewegungsgefühl"],
+    "question": "Does the controller lose intent, or does the player misread the motion?",
+    "diagnose": "Time stamp input, last eligibility, execution and first visible response. Separate a press just before landing from a late ledge press and a valid jump hidden by camera smoothing.",
+    "prototype": "Buffer one press until the next eligible landing. Consume it once and clear on expiry, menu entry and respawn. Test a post-ledge grace interval in a separate build.",
+    "test": "Replay early, on-time and late presses at multiple frame rates. Reject if a spent press triggers twice or unintended jumps rise. Check perceived control separately with new players.",
+    "examples": [{"game": "Celeste", "transfer": "Separate forgiving a late press from remembering an early one."}, {"game": "Shovel Knight: Plague of Shadows", "transfer": "Offer a mid-flight decision when steering is limited."}]
+  },
+  {
+    "id": "impact",
+    "terms": ["hitstop", "hit stop", "treffergefühl", "trefferfeedback", "impact", "wucht", "juice", "hit feedback", "schlag", "schläge", "kraftlos", "feedback", "haptik", "screen shake", "gewichtslos", "hits feel weak", "weak hits", "punchy", "punch", "treffer", "treffer wirken", "wackeln", "kamerawackeln", "hit pause", "hit feel"],
+    "question": "Can a player tell hit, block and miss apart before the next decision?",
+    "diagnose": "Disable camera shake, damage numbers and sound one at a time. If contact itself changes between runs, check collision and resolution order before polishing the presentation.",
+    "prototype": "Publish one resolved contact result with a unique ID. Route hit, blocked and miss to different poses and optional cues. Keep damage and the next legal input tick fixed while varying one cue.",
+    "test": "Ask players to classify short clips with sound off and motion reduced. Keep a cue only if confusion falls without obscuring the next threat or producing duplicate contact events.",
+    "examples": [{"game": "Monster Hunter Wilds", "transfer": "Test a short contact pause separately from damage."}, {"game": "Astro Bot", "transfer": "Differentiate events through optional tactile feedback."}]
+  },
+  {
+    "id": "difficulty",
+    "terms": ["schwierigkeit", "difficulty", "schwierigkeitsgrad", "zu schwer", "zu leicht", "difficulty spike", "frust", "frustration", "schadensschwamm", "bullet sponge", "ttk", "health", "leben", "schaden", "damage", "balance", "difficulty curve", "schwierigkeitskurve", "schaden erhöhen", "zu einfach", "zu hart", "time to kill", "trefferpunkte", "hit points", "zu lange zum töten"],
+    "question": "Is the failure caused by insufficient information, execution pressure or attrition?",
+    "diagnose": "Compare first and fifth attempts. Count required successful actions, opportunities to recover and how often players repeat the same error. Check damage breakpoints before adjusting percentages.",
+    "prototype": "Replay one encounter with fixed equipment and spawn order. Add one recovery opportunity after a specific mistake. Keep health fixed and preserve an optional high-pressure route.",
+    "test": "Compare repeated-error rates and successful recoveries, split by experience. Reject if the encounter only gets longer or experts can now ignore its central decision.",
+    "examples": [{"game": "Risk of Rain 2", "transfer": "Examine enemy pressure and player growth together."}, {"game": "Tekken 8", "transfer": "Tie recovery to taking a calculated initiative."}]
+  },
+  {
+    "id": "build-variety",
+    "terms": ["build", "builds", "meta", "dominant", "dominante strategie", "immer dieselbe waffe", "best in slot", "vielfalt", "variation", "synergie", "synergy", "deckbuilding", "dominant strategy", "waffenbalance", "dominant build", "gleiche waffe", "gleiche karte", "overpowered", "übermächtig", "alternativlos", "pick rate", "pickrate", "dominante waffe"],
+    "question": "Is one option dominant or simply better explained and easier to acquire?",
+    "diagnose": "Separate offered, eligible, chosen, equipped and used counts. Swap label position and access cost before interpreting pick rate. Check whether a late unlock is offered only to survivors.",
+    "prototype": "Give two equal-cost tools distinct jobs. One opens a short path in dense terrain, one controls a long lane. Author both encounters as repeatable seeds with identical starting resources.",
+    "test": "Cross both tools with both encounters. Keep the change only if a real trade-off appears in outcomes and players can explain when they would switch. Do not force equal popularity.",
+    "examples": [{"game": "Hades II", "transfer": "Inspect how base tools interact with later modifiers."}, {"game": "Balatro", "transfer": "Inspect how a scoring modifier changes which base action becomes attractive."}]
+  },
+  {
+    "id": "economy",
+    "terms": ["economy", "wirtschaft", "ökonomie", "gold", "währung", "preise", "inflation", "ressourcen", "kosten", "currency", "sink", "resource", "geld", "arm", "softlock", "pleite", "münzen", "kaufen", "pleitegehen", "kann mir nichts leisten", "bezahlbar", "bankrupt", "coins", "prices", "can't afford", "resource costs", "einnahmen", "ausgaben"],
+    "question": "Can a weak run still finance another meaningful attempt?",
+    "diagnose": "Write balances before and after each transaction for a bad, median and strong route. Separate mandatory upkeep, optional spending and one-time rewards. Check the lowest intermediate balance.",
+    "prototype": "Expose one low-yield recovery job with zero entry cost. Use the same price and inventory checks for preview and commit. Simulate a failed purchase and a reload before adding new currency sources.",
+    "test": "Start from zero and from a prosperous save. Accept if the weakest state has a reachable recovery and experts still prefer the intended route for income per minute.",
+    "examples": [{"game": "Age of Empires II: Definitive Edition", "transfer": "Permit occasional costly conversion to recover from imbalances."}, {"game": "Frostpunk", "transfer": "Consider the non-monetary consequences of resource policies."}]
+  },
+  {
+    "id": "progression",
+    "terms": ["progression", "fortschritt", "grind", "grinding", "grinden", "grindy", "upgrades", "aufstieg", "freischalten", "neustart", "restart", "metaprogression", "roguelite", "roguelike", "belohnung", "scheitern", "motivation", "sterben", "retry", "unlock", "unlocks", "jedes mal von vorne", "alles verloren", "nach dem tod", "verlust", "level up", "leveln", "reset"],
+    "question": "Does the next attempt offer a new decision or merely repay lost time?",
+    "diagnose": "Ask what changed after defeat. Track the first meaningful decision on the next attempt, including time spent replaying trivial steps. Compare rewards per minute for failing fast and playing well.",
+    "prototype": "Offer one route clue after a setback. Persist the discovery once per run ID. Leave base power unchanged and provide a short retry from the last committed state.",
+    "test": "Compare a fresh and a returning player on the same seed. Keep the rule if retries include a different informed action without making deliberate early loss the optimal strategy.",
+    "examples": [{"game": "Against the Storm", "transfer": "Keep selected gains across unsuccessful attempts."}, {"game": "Outer Wilds", "transfer": "Let knowledge of a changing world alter the next route."}]
+  },
+  {
+    "id": "loot",
+    "terms": ["loot", "drop", "drops", "drop rate", "droprate", "pity", "zufall", "rng", "pech", "würfel", "glück", "drought", "bad luck", "random rewards", "beute", "garantie", "garantiert", "garantieren", "dropchance", "dropchancen", "garantierter drop", "fundchance", "leer aus", "prozent chance", "drop chance", "guarantee", "guaranteed", "bad luck protection", "no drops", "drop rates", "nothing drops", "zufallsbeute"],
+    "question": "What is the longest plausible wait for a useful reward in this player's build?",
+    "diagnose": "Define eligible attempts, duplicates and the condition for usefulness. Compare the median and long tail. A high average reward value can coexist with long unusable streaks.",
+    "prototype": "Record eligible misses in the save. After a declared limit offer a choice from missing utility categories. Handle an already complete collection explicitly and avoid paid rerolls.",
+    "test": "Compare fixed seeds with and without the guarantee. Check time to first useful reward, duplicate streaks and save restoration. Reject if reloading resets progress or the protection erases meaningful choices.",
+    "examples": [{"game": "Blue Prince", "transfer": "Turn one random outcome into a constrained choice."}, {"game": "Animal Crossing: New Horizons", "transfer": "Make availability legible through conditions players can plan around."}]
+  },
+  {
+    "id": "cooperation",
+    "terms": ["coop", "co op", "koop", "kooperation", "kooperativ", "leerlauf", "downtime", "warten", "wartet", "teamwork", "skill gap", "skillgap", "teammate", "untätig", "idle partner", "zweispieler", "kooperatives spiel", "wartezeit", "wartet immer", "sitzt herum", "zuschauen", "nutzlos", "idle time", "waiting", "partner waits", "left behind", "two player"],
+    "question": "Does one role wait for a resource, an instruction or a slower player?",
+    "diagnose": "Log time from each completed action to the next available meaningful action per role. Swap people while keeping the route fixed. Waiting that follows the role suggests a dependency problem.",
+    "prototype": "Let the first explorer open a safer path from above. The follower chooses whether to take it. Bind the shortcut to the checkpoint so a disconnect cannot remove the only route.",
+    "test": "Compare the longer idle interval of each pair and count independent decisions by role. Reject if the follower simply watches the leader play or cannot recover after a disconnect.",
+    "examples": [{"game": "PEAK", "transfer": "Let the quicker player spend the lead assisting a later arrival."}, {"game": "Overcooked! 2", "transfer": "Shorten a resource dependency with a deliberate handoff."}]
+  },
+  {
+    "id": "communication",
+    "terms": ["asymmetry", "asymmetrie", "kommunikation", "communication", "voice chat", "sprachchat", "mikrofon", "pings", "information gap", "rollen", "roles", "asymmetrisch", "ohne sprache", "ohne sprachchat", "verständigen", "absprache", "absprechen", "no voice", "voice free", "nonverbal", "mute", "kommunizieren"],
+    "question": "What must one player tell another, and how can the recipient confirm the meaning?",
+    "diagnose": "Write the facts each role can see at a decision point. Check what happens if a speaker is muted or a teammate knows the solution already. Missing facts and missing vocabulary need different fixes.",
+    "prototype": "Give each role one private fact and a shared set of numbered symbols. Show the proposed pairing to both before committing. Keep a resend action and a timeout-free route.",
+    "test": "Try first with speech and then only pings, reversing order for other pairs. Count unresolved references and confirmations by role. Reject if one person solves both panels unaided or voice becomes mandatory.",
+    "examples": [{"game": "Keep Talking and Nobody Explodes", "transfer": "Separate observation from interpretation."}, {"game": "It Takes Two", "transfer": "Give each participant a distinct way to act on a shared solution."}]
+  },
+  {
+    "id": "social",
+    "terms": ["social", "sozial", "multiplayer", "gemeinschaft", "community", "asynchron", "asynchronous", "griefing", "toxisch", "sabotage", "vertrauen", "trust", "bluff", "betrug", "gemeinsam", "shared world", "other players", "betrügen", "stören", "troll", "belästigung", "online", "sabotieren", "teamkiller", "friendly fire"],
+    "question": "What can one participant change for another, and who bears the cost of a bad interaction?",
+    "diagnose": "Map public facts, private state, reversible actions and the authority that settles them. Inspect visibility through audio, UI labels and reconnection as well as the primary view.",
+    "prototype": "Queue a proposed route change rather than overwriting the active route. Give each traveller an independent fallback. Publish the outcome once per action ID after the decision.",
+    "test": "Run a helpful session, an empty world and a deliberately obstructive partner. Reject if a player can be trapped, duplicate a reward by reconnecting or infer hidden state from a side channel.",
+    "examples": [{"game": "Death Stranding 2: On the Beach", "transfer": "Let voluntary help persist across sessions."}, {"game": "Among Us", "transfer": "Use ambiguous public behavior only when interpreting intent is the point."}]
+  },
+  {
+    "id": "pacing",
+    "terms": ["pacing", "tempo", "rhythmus", "spieltempo", "spannungskurve", "atmung", "pausen", "pause", "dramaturgie", "erschöpfung", "fatigue", "monoton", "abwechslung", "intensity", "paced", "pace", "pacing problem", "too slow", "zu langsam", "zu schnell", "anstrengend", "hektisch", "zu hektisch", "verschnaufpause", "ruhephase", "stressig"],
+    "question": "Where does anticipation become work without another decision?",
+    "diagnose": "Mark a recording at each new decision, repeated action, reveal and chance to recover. Ask what the player expects next. A quiet interval with an active prediction can still hold attention.",
+    "prototype": "After one demanding encounter offer a short optional route that reuses the same controls for a new purpose. Return to the same checkpoint and preserve party state on skip.",
+    "test": "Compare the next encounter's opening mistakes and voluntary detours. Reject if the detour becomes compulsory for resources, breaks a pair's pacing or postpones the next decision without payoff.",
+    "examples": [{"game": "Split Fiction", "transfer": "Insert a voluntary change of activity with a clear way back."}, {"game": "Hi-Fi RUSH", "transfer": "Change the tempo of an established action rather than teaching a new one."}]
+  },
+  {
+    "id": "visual-identity",
+    "terms": ["ui", "ux", "interface", "art direction", "stil", "designsprache", "farben", "farbe", "palette", "farbpalette", "farbthema", "color theme", "colour", "color", "lesbarkeit", "contrast", "kontrast", "menü", "menu", "typography", "typografie", "farbschema", "farbstil", "farbkombination", "color scheme", "colour palette", "lesbar", "readability", "font", "schrift", "farben passen", "optik", "optisch", "gestaltung", "farbwahl"],
+    "question": "Which visual role must be recognized first, and which must never be confused with it?",
+    "diagnose": "Name background, content, focus, committed state and danger on a rendered frame. View a grayscale thumbnail, then muted footage. Distinguish poor contrast from moving targets and uncertain focus.",
+    "prototype": "Keep text and comparison columns stationary. Bind a shape to focused ID and a persistent word to committed ID. Use a reserved danger color only for threats. Check the actual composite at the smallest target size.",
+    "test": "Compare current focus styling against one changed cue with identical labels. Count wrong confirmations after sorting. Reject if errors increase in muted, high-contrast or reduced-motion conditions.",
+    "examples": [{"game": "Persona 5", "transfer": "Choose color roles and which elements react to input together."}, {"game": "The Last of Us Part II", "transfer": "Offer independent ways to strengthen a weak information channel."}]
+  },
+  {
+    "id": "inventory",
+    "terms": ["inventory", "inventar", "sortieren", "sorting", "auswahl", "selection", "fokus", "focus", "ausrüsten", "equip", "controller", "gamepad", "vergleich", "preview", "bestätigen", "cancel", "abbrechen", "gegenstände", "weapons menu", "vergleichen", "fehlkäufe", "falsches item", "versehentlich", "verliert den fokus", "lost focus", "accidental confirmation", "wechseln", "ausgewählt"],
+    "question": "Can players predict the difference between browsing, previewing and committing?",
+    "diagnose": "After a reorder, ask for the currently equipped item and the one that would be equipped on confirmation. Verify stable identity as well as readable focus and button labels.",
+    "prototype": "Track separate focused, previewed and equipped IDs. Rebind by ID after filtering. Disable confirmation on an empty list. Cancel restores the prior selection without applying a preview.",
+    "test": "Ask players to compare two similar items, sort and cancel, then equip one. Reject any accidental mutation, lost focus or newly ambiguous state with keyboard or gamepad.",
+    "examples": [{"game": "Resident Evil 2", "transfer": "Separate a status indicator from the destructive action it may inform."}, {"game": "Resident Evil Requiem", "transfer": "Check how layout and sorting affect space management, keeping preview evidence provisional."}]
+  },
+  {
+    "id": "accessibility",
+    "terms": ["accessibility", "barrierefreiheit", "zugänglichkeit", "accessible", "farbenblind", "colorblind", "sehschwäche", "untertitel", "subtitles", "audio", "ton aus", "stumm", "lautlos", "reduced motion", "motion sickness", "remapping", "assist", "assistenz", "ohne ton", "ohne farbe", "farbenblindheit", "farbfehlsichtigkeit", "hörbehinderung", "sehbehinderung", "motorik", "remap", "color blind", "colour blind", "low vision", "muted", "motion off"],
+    "question": "Which essential decision becomes unavailable if a single sensory or motor channel is removed?",
+    "diagnose": "List the earliest usable warning and latest legal response for each channel. Compare device, subtitle, remapping and hold requirements. Separate an unavailable cue from a response that requires more dexterity.",
+    "prototype": "Expose the same resolved event through an adjustable visual cue and an optional independent signal. Add a preview using current bindings and a way to undo conflicting rebinds.",
+    "test": "Repeat the decision with each channel unavailable. Check users of the relevant options, simultaneous cues and smallest screens. Reject if an option arrives too late or conceals another critical signal.",
+    "examples": [{"game": "Forza Motorsport", "transfer": "Make the timing of an alternative cue adjustable."}, {"game": "The Last of Us Part II", "transfer": "Offer controls and presentation options separately."}]
+  },
+  {
+    "id": "world-hud",
+    "terms": ["hud", "diegetic", "diegetisch", "immersion", "world space", "interface im spiel", "statusanzeige", "lebensanzeige", "warnung", "waypoint", "marker", "immersiv", "immersive", "anzeige", "hud elements", "sightlines", "lebensbalken", "health bar", "healthbar", "status indicator", "bildschirmrand"],
+    "question": "Where is the player already looking when this information becomes critical?",
+    "diagnose": "Sample the second before the decision. Check whether the indicator exists, fits the field of view, is visible through effects and remains readable against bright and dark scenes.",
+    "prototype": "Drive a world gauge and optional edge marker from the same state. Keep units consistent. Show a persistent fallback when the object leaves the camera or is occluded.",
+    "test": "Trigger the warning from both directions during a busy encounter. Compare missed warnings and gaze switches. Reject if the clean view hides an urgent state or duplicates disagree.",
+    "examples": [{"game": "Dead Space", "transfer": "Place a status cue in the space the player acts on."}, {"game": "Ghost of Tsushima", "transfer": "Offer a directional hint on request to preserve a quiet view."}]
+  },
+  {
+    "id": "narrative",
+    "terms": ["narrative", "story", "geschichte", "dialog", "dialogue", "entscheidung", "choices", "branching", "verzweigung", "quest", "consequences", "konsequenzen", "storytelling", "beziehung", "entscheidungen", "entscheidungsfreiheit", "gespräch", "dialoge", "konsequenz", "auswirkungen", "choices matter", "story choices", "player agency", "zweige", "quests", "questdesign"],
+    "question": "Can the player connect a later change to the choice that caused it?",
+    "diagnose": "Draw a branch and its first visible consequence. Separate changes in relationship, access and world state. Flag a costly branch whose only consequence is invisible or misunderstood.",
+    "prototype": "Store one promise by stable ID with its target and status. Rejoin the main route but vary one later action the player can perform. Surface the change on return from a save.",
+    "test": "Ask players what changed and which decision caused it after a delay. Keep the branch only if consequences can be identified without a leading question and a reload preserves them.",
+    "examples": [{"game": "Detroit: Become Human", "transfer": "Let the consequences of one choice appear in another perspective."}, {"game": "Football Manager 2024", "transfer": "State a promise in measurable terms so progress remains legible."}]
+  },
+  {
+    "id": "tension",
+    "terms": ["horror", "fear", "angst", "spannung", "tension", "panic", "panik", "scary", "atmosphere", "atmosphäre", "dread", "survival", "risiko", "risk", "extraction", "heimweg", "gruselig", "angsteinflößend", "grusel", "scare", "tension curve", "rückweg", "risk reward", "push your luck", "atmospheric"],
+    "question": "Can the player anticipate a cost while remaining uncertain about its exact arrival?",
+    "diagnose": "Ask when players last felt safe, when they considered retreat and what they thought they could lose. Distinguish a hidden rule from an uncertain event within a known rule.",
+    "prototype": "Place a reliable refuge before a risky corridor. Preview the cost of retreat through a changing landmark and a static alternative. Vary only the timing of one disturbance inside that boundary.",
+    "test": "Compare voluntary retreats and correct loss predictions across first and repeat visits. Reject if deaths feel arbitrary, waiting removes all risk or a muted player misses the only warning.",
+    "examples": [{"game": "DREDGE", "transfer": "Tie rising danger to an observable condition and a choice to return."}, {"game": "Dead Space", "transfer": "Keep status readable while a player watches the threatening space."}]
+  },
+  {
+    "id": "production",
+    "terms": ["logistics", "logistik", "supply chain", "produktion", "production", "factory", "fabrik", "bottleneck", "engpass", "durchsatz", "throughput", "automation", "automatisierung", "stau", "traffic", "simulation", "management", "lieferkette", "supply", "lieferung", "produktionskette", "produzieren", "überlastet", "kapazität", "capacity", "stalled", "bottlenecks"],
+    "question": "Can players tell shortage, blockage and transport loss apart?",
+    "diagnose": "Compare produced, shipped and received units per interval. Take a snapshot before and after the first saturated station. Identify whether the bottleneck propagates upstream or leaves downstream work idle.",
+    "prototype": "On one selected route show the last complete interval for each stage and the first blocked link. Keep a drill-down to one item with a reason for waiting. Sample all counters on the same tick.",
+    "test": "Seed three faults with identical end stock and different causes. Ask players to fix one link. Reject if a view speeds inspection yet increases purchases of irrelevant capacity.",
+    "examples": [{"game": "Transport Fever 2", "transfer": "Distinguish production, shipment and delivery losses."}, {"game": "Planet Coaster 2", "transfer": "Connect an aggregate view with one concrete affected individual."}]
+  },
+  {
+    "id": "strategy-map",
+    "terms": ["strategy", "strategie", "taktik", "tactics", "grid", "raster", "cities", "stadtbau", "positioning", "platzierung", "placement", "tiles", "felder", "hex", "rundenbasiert", "turn based", "tactical", "map control", "map layout", "karte planen", "rundenstrategie", "taktisch", "bauen", "gebäude", "platzieren", "positionieren"],
+    "question": "Does the map express opportunity cost before a placement becomes permanent?",
+    "diagnose": "Ask a player to point at the space they are giving up. Check whether terrain, future access and temporary reach are distinguishable before adding more symbols.",
+    "prototype": "Let players hover one location, show the next two legal connections and ghost the blocked path. Share a pure placement query between preview and commit. Require explicit confirmation for permanent costs.",
+    "test": "Offer two similar sites with distinct future routes. Count invalid commitments and reasons for site choice. Reject if the preview implies an impossible route or dictates the same site under both goals.",
+    "examples": [{"game": "Sid Meier's Civilization VI", "transfer": "Make permanent uses of limited land compete visibly."}, {"game": "Into the Breach", "transfer": "Show the consequence of a tactical commitment before resolution."}]
+  },
+  {
+    "id": "procedural",
+    "terms": ["procedural", "prozedural", "prozedurale", "generierung", "generation", "zufällig", "random map", "replayability", "wiederspielwert", "seeds", "seed", "variation", "dungeon", "prozedural generiert", "randomized", "zufallskarten", "zufallslevel", "random level", "map generation", "generated", "räume", "biome"],
+    "question": "Does each generated layout change a decision while preserving a viable route?",
+    "diagnose": "Classify seeds by the first real fork, safe exit and viable resource paths. A different tile arrangement can hide the same sequence of choices. Check with the weakest legal starting kit.",
+    "prototype": "Generate a small graph before dressing rooms. Validate reachability with keys, one-way doors and minimum resources. Log the seed and generation version and keep a validated fallback.",
+    "test": "Replay a fixed seed bank with both layouts. Reject any required goal that becomes unreachable. Ask players to explain a different choice on a second seed before increasing the room count.",
+    "examples": [{"game": "Blue Prince", "transfer": "Give players partial authorship of the route."}, {"game": "PEAK", "transfer": "Let a group discover and share a changing route."}]
+  },
+  {
+    "id": "deck",
+    "terms": ["deck", "karten", "kartenspiel", "card game", "card draw", "nachziehen", "draw pile", "handkarten", "draft", "starthand", "discard", "karten ziehen", "card draw order", "deckbuilder", "hand", "kartenstapel", "discard pile", "ablegen", "card order"],
+    "question": "When does the effect of a draft decision first become usable?",
+    "diagnose": "Track offer, purchase, draw, playable turn and use. Distinguish a poor choice from an upgrade that has no remaining chance to enter play. Check full hands and empty draw piles.",
+    "prototype": "Preview the destination pile and first possible turn. Test one visible immediate effect against a delayed card using the same deck order. Track card instance IDs across shuffle and save.",
+    "test": "Ask players to predict their next hand before and after buying. Keep a change if predictions improve without turning every late purchase into an automatic pick.",
+    "examples": [{"game": "Dominion", "transfer": "Use discard and reshuffle timing to expose delayed value."}, {"game": "Neon White", "transfer": "Make consuming the same card for a different action a visible sacrifice."}]
+  },
+  {
+    "id": "mastery",
+    "terms": ["skill ceiling", "mastery", "meisterschaft", "skill floor", "drift", "racing", "rennen", "lenkung", "training", "timing", "charge", "aufladen", "können", "experten", "steigerung", "lernkurve", "fahrgefühl", "fahrverhalten", "fahren", "erlernen", "perfektion", "advanced moves"],
+    "question": "What extra decision can an expert make without taking away a novice's safe action?",
+    "diagnose": "Compare the same route at three skill levels. Distinguish learning to read a threshold from simply finding the required button. Verify which assists change the available moves.",
+    "prototype": "Offer an optional charged turn. Bind each stage to its underlying charge and give the early release a safe exit. Teach one threshold at a time in a repeatable corner.",
+    "test": "Compare first successful turns and expert route diversity. Reject if a novice must master the bonus to finish or an assist hides why a charge cannot advance.",
+    "examples": [{"game": "Mario Kart 8 Deluxe", "transfer": "Make additional commitment visible in stages and expose assist restrictions."}, {"game": "Super Mario World", "transfer": "Signal a speed threshold through the character's pose."}]
+  },
+  {
+    "id": "environment",
+    "terms": ["environmental storytelling", "worldbuilding", "weltenbau", "umgebung", "environment", "lore", "ambient", "umgebungsstorytelling", "ohne dialog", "geschichte erzählen", "world building", "exploration", "environmental narrative", "ohne text", "objekte", "requisiten", "räume erzählen", "umgebung erzählt", "spuren", "set dressing", "environment design"],
+    "question": "What should a player infer from this place without an explanation?",
+    "diagnose": "Hide captions and ask for one observation and one inference. A missed detail needs framing. A visible object with several equally likely readings needs a second piece of evidence.",
+    "prototype": "Show an ordinary object in its familiar use, then in a changed context after an event. Drive both states from the same world flag. Add a readable description for inspection.",
+    "test": "Ask for a retelling after an unrelated task. Keep the staging if players connect both clues and can find the route. Drop extra props if they compete with interaction cues.",
+    "examples": [{"game": "Unpacking", "transfer": "Let the presence or absence of carried objects suggest life changes."}, {"game": "What Remains of Edith Finch", "transfer": "Let a change in activity reveal a different perspective."}]
+  },
+  {
+    "id": "discovery",
+    "terms": ["discovery", "neugier", "entdecken", "entdeckung", "geheimnis", "secrets", "hidden", "secret", "optional", "collectibles", "sammeln", "erkunden", "open world", "explore", "exploring", "side path", "side quest", "nebenwege", "geheimnisse", "abstecher", "neugierig", "sammelobjekte", "open world exploration"],
+    "question": "Why would someone leave the critical path and how will they find their way back?",
+    "diagnose": "Mark the first moment a side route becomes visible, the first hint of its value and the return view. Separate failure to notice a path from deciding its reward is not worth it.",
+    "prototype": "Reveal a distant moving silhouette through one gap. Place the optional discovery on a loop that rejoins the path near a familiar landmark. Give the same hint through a static trace.",
+    "test": "Compare voluntary departures, correct predictions and unaided returns. Reject if extra visits come from mistaking the detour for a mandatory objective.",
+    "examples": [{"game": "A Short Hike", "transfer": "Keep a recognizable destination while inviting deviations."}, {"game": "Chants of Sennaar", "transfer": "Give discoveries a continuing role in interpreting earlier observations."}]
+  },
+  {
+    "id": "session",
+    "terms": ["session", "session length", "spiellänge", "spieldauer", "pause machen", "speichern", "checkpoint", "save point", "rückkehr", "returning players", "retention", "wiedereinstieg", "daily", "dailies", "spielsitzung", "sitzung", "spielstand", "pause", "fortsetzen", "wiederkommen", "jeden tag", "daily rewards", "resume", "save game", "session time", "come back", "quit"],
+    "question": "Can someone stop after a satisfying decision and resume with the right next goal?",
+    "diagnose": "Interrupt a run after an irreversible choice. Ask what is saved, what remains and what can be done without waiting. Distinguish lost context from lost progress.",
+    "prototype": "At the next safe stop, persist the last committed result and one current objective. On return, display a dismissible recap with an immediate alternative when a timed activity is unavailable.",
+    "test": "Resume after a day and after a missed schedule. Measure time to an intentional action and repeated work. Reject if a player feels forced to log in at a fixed hour or can settle the same reward twice.",
+    "examples": [{"game": "Animal Crossing: New Horizons", "transfer": "Make alternative activities available when an opportunity is time-bound."}, {"game": "Against the Storm", "transfer": "Separate the end of one attempt from longer-term continuity."}]
+  }
+]

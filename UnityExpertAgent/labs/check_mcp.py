@@ -41,6 +41,8 @@ def verify(binary, project):
     (version_dir / "package.json").write_text('{"name":"com.example.tools","version":"1.2.3"}')
     (docs / "tools.md").write_text("# Survey instruments\n\nThe dial uses meters.\n\n  ## Next\nOther section.\n")
     (docs / "units.md").write_text("Survey units\n===\nRead in meters.\n\nNext\n---\nOther section.\n")
+    (project / "Design").mkdir()
+    (project / "Design/game-profile.json").write_text(json.dumps({"exclude_games": ["PEAK"]}))
     calls = {
         "unity_context": {"package": "com.example.local"},
         "unity_profile": {"scene": SCENE},
@@ -48,6 +50,7 @@ def verify(binary, project):
         "unity_lookup": {"term": "survey", "package": "com.example.tools"},
         "unity_editor": {}, "unity_performance": {"fps": 50},
         "unity_topic": {"query": "348"}, "unity_games": {"game": "Persona 5"},
+        "unity_design": {"query": "Koop Leerlauf", "limit": 1},
         "unity_csharp": {},
     }
     meta = {"io.modelcontextprotocol/protocolVersion": "2026-07-28",
@@ -84,6 +87,10 @@ def verify(binary, project):
         answer = replies[name]["result"]
         check(not answer["isError"] and answer["content"][0]["type"] == "text", name)
     check("file:../local" not in str(replies["unity_context"]), "Dependency redaction")
+    review = json.loads(replies["unity_design"]["result"]["content"][0]["text"])
+    case = review["matches"][0]
+    check(case["id"] == "cooperation" and [c["game"] for c in case["examples"]] == ["Overcooked! 2"],
+          "Design diagnosis or project exclusions")
     excerpt = replies["unity_lookup"]["result"]["content"][0]["text"]
     check("The dial uses meters." in excerpt and "Read in meters." in excerpt
           and "Other section." not in excerpt and "Next" not in excerpt, "Manual section boundary")

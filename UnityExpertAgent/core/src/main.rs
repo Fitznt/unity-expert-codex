@@ -30,6 +30,16 @@ enum Command {
         #[arg(long, default_value_t = 5)]
         limit: usize,
     },
+    /// Explore a design problem, contrasting precedents and a playtest. Omit query for the index.
+    Design {
+        query: Vec<String>,
+        #[arg(long)]
+        project: Option<PathBuf>,
+        #[arg(long, conflicts_with = "project")]
+        profile: Option<PathBuf>,
+        #[arg(long, default_value_t = 2)]
+        limit: usize,
+    },
     /// Search sourced game references using tags, an exact title, or no arguments to list.
     Games {
         query: Vec<String>,
@@ -111,6 +121,19 @@ fn run(command: Command) -> Result<ExitCode, String> {
             return Ok(ExitCode::SUCCESS);
         }
         Command::Topic { query, limit } => knowledge::topics(&query.join(" "), limit)?,
+        Command::Design {
+            query,
+            profile,
+            project,
+            limit,
+        } => {
+            let path = if let Some(project) = project {
+                knowledge::project_profile(&project)?
+            } else {
+                profile
+            };
+            knowledge::design_review(&query.join(" "), path.as_deref(), limit)?
+        }
         Command::Games {
             query,
             game,

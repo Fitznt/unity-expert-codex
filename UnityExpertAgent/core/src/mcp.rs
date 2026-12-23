@@ -34,6 +34,7 @@ static TOOLS: LazyLock<Vec<Value>> = LazyLock::new(|| {
         tool("unity_performance","Analyze the last exported Play Mode frame intervals against a target FPS.",json!({"fps":{"type":"integer","minimum":1,"maximum":1000}}),&[]),
         tool("unity_topic","Find Unity checks and lab evidence by topic number or keywords.",json!({"query":text,"limit":limit}),&["query"]),
         tool("unity_games","Use keywords or one exact game title. Applies project preferences. Omit both to list titles.",json!({"query":text,"game":text,"limit":limit}),&[]),
+        tool("unity_design","Diagnose a design problem using English or German keywords. Returns a prototype, test and sourced precedents. Omit query for an index.",json!({"query":text,"limit":limit}),&[]),
     ]
 });
 
@@ -100,6 +101,11 @@ fn call(project: &Path, name: &str, args: &Value) -> Result<String, String> {
         "unity_editor" => reports::editor(project)?,
         "unity_performance" => reports::performance(project, number("fps", 60) as u32)?,
         "unity_topic" => knowledge::topics(string("query").unwrap(), number("limit", 5))?,
+        "unity_design" => knowledge::design_review(
+            string("query").unwrap_or(""),
+            knowledge::project_profile(project)?.as_deref(),
+            number("limit", 2),
+        )?,
         "unity_games" => knowledge::games(
             string("query").unwrap_or(""),
             string("game"),
