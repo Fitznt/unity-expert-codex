@@ -24,9 +24,13 @@ Copy the entire [unity-expert folder](UnityExpertAgent/skills/unity-expert) into
 
 ## What the skill knows
 
-The [game design guide](UnityExpertAgent/skills/unity-expert/references/game-design.md) comes with 27 sourced examples across [interface and feedback](UnityExpertAgent/skills/unity-expert/references/games/interface.json), [gameplay systems](UnityExpertAgent/skills/unity-expert/references/games/systems.json) and [worlds and storytelling](UnityExpertAgent/skills/unity-expert/references/games/worlds.json). Each separates an observed feature from a proposed explanation, original Unity adaptation, reason to avoid it and playtest. When a game, patch or recent release needs checking, the skill directs Codex to research it during the request if web access is available. The catalog is a dated snapshot. There is no background updater or model training.
+The [game design guide](UnityExpertAgent/skills/unity-expert/references/game-design.md) includes **84 sourced game studies**. Browse [action](UnityExpertAgent/skills/unity-expert/references/games/action.json), [puzzles and discovery](UnityExpertAgent/skills/unity-expert/references/games/discovery.json), [interface and feedback](UnityExpertAgent/skills/unity-expert/references/games/interface.json), [social play and survival](UnityExpertAgent/skills/unity-expert/references/games/social.json), [strategy and simulation](UnityExpertAgent/skills/unity-expert/references/games/strategy.json), [gameplay systems](UnityExpertAgent/skills/unity-expert/references/games/systems.json) and [worlds and storytelling](UnityExpertAgent/skills/unity-expert/references/games/worlds.json). Each separates an observed feature from a proposed explanation, original Unity adaptation, reason to avoid it and playtest. When a game, patch or recent release needs checking, the skill directs Codex to research it during the request if web access is available. The catalog is a dated snapshot. There is no background updater or model training.
 
-To keep project decisions across chats, put your own optional brief in `Design/game-profile.json` at the project root. Use the fictional example above as a template. Define visual roles, player goals, controls and constraints. The search uses `prefer_tags` to break ties and `exclude_games` to omit titles. Codex interprets the remaining design choices. The scene scanner reads a sample of serialized data. Use a rendered screenshot or gameplay capture to judge the actual appearance.
+Start with a player problem using **30 design cases**. Try `design koop leerlauf` when an expert climber waits for a beginner. If traversal is the bottleneck, [PEAK](https://store.steampowered.com/app/3527290/PEAK/) suggests letting the leader prepare an easier route. If a partner waits for a resource, [Overcooked! 2](https://store.steampowered.com/app/728880/Overcooked_2/) suggests shortening a handoff. The [design review guide](UnityExpertAgent/skills/unity-expert/references/design-studio.md) shows how to distinguish those causes and test whether the follower still makes meaningful decisions.
+
+The [balance calculator](UnityExpertAgent/skills/unity-expert/references/balance.md) checks fixed-damage breakpoints, the wait for a first drop with or without a guarantee, and how many runs the starting budget can finance. For example, an increase from 24 to 25 damage against 100 health saves a whole hit even though the previous four increases saved none.
+
+To keep project decisions across chats, put your own optional brief in `Design/game-profile.json` at the project root. Use the fictional example above as a template. Define visual roles, player goals, controls and constraints. The search uses `prefer_tags` to break ties and `exclude_games` or `exclude_tags` to filter references. Save additional sourced cards under [project_games](UnityExpertAgent/skills/unity-expert/references/game-design.md#project-references-and-exclusions) to search those titles locally without rebuilding the executable. Codex interprets the remaining design choices. The scene scanner reads a sample of serialized data. Use a rendered screenshot or gameplay capture to judge the actual appearance.
 
 There are also 25 detailed engineering guides and 500 decision and test entries. Search the [German curriculum](UnityExpertAgent/skills/unity-expert/references/CURRICULUM.md) or browse [project setup through physics](UnityExpertAgent/skills/unity-expert/references/checks-001-160.md), [graphics through localization](UnityExpertAgent/skills/unity-expert/references/checks-161-320.md) and [gameplay through services](UnityExpertAgent/skills/unity-expert/references/checks-321-500.md). The guides and checks are written in English. Each proposed experiment describes what to look for. The [lab record](UnityExpertAgent/skills/unity-expert/references/observations.md) identifies which specific behaviors have been observed.
 
@@ -39,6 +43,9 @@ python scripts/design_profile.py ../../..
 python scripts/game_references.py inventar farben --project ../../..
 python scripts/game_references.py --game "Split Fiction"
 python scripts/game_references.py --list
+python scripts/game_references.py --design
+python scripts/game_references.py --design "Koop Leerlauf" --project ../../..
+python scripts/balance.py loot --chance 0.1 --attempts 20 --guarantee 20
 python scripts/palette.py --profile references/design-profile.example.json
 python scripts/topic.py 348
 python scripts/topic.py Kräfte
@@ -51,7 +58,7 @@ Engine lookup searches Editor XML from the matching Hub installation. For a cust
 
 ## Optional Rust analyzer
 
-The [native command-line tool](UnityExpertAgent/core) reads a project, traces file references, searches Unity documentation, reviews C# callbacks and summarizes Editor captures. It embeds the 500 checks and 27 game records at build time. Rebuild after changing those files. All native queries run without Python. The optional palette calculator and lab scripts use Python.
+The [native command-line tool](UnityExpertAgent/core) reads a project, traces file references, searches Unity documentation, reviews C# callbacks and summarizes Editor captures. It embeds 500 Unity checks, 84 game records and 30 design cases at build time. Rebuild after changing those files. All native queries run without Python. The optional balance and palette calculators and lab scripts use Python.
 
 Build from the repository root with a stable Rust toolchain. The first build downloads the dependencies pinned in Cargo.lock.
 
@@ -71,6 +78,8 @@ Copy `unity-expert` (Windows `unity-expert.exe`) from `UnityExpertAgent/core/tar
 ./bin/unity-expert topic 348
 ./bin/unity-expert games inventar farben --project ../../..
 ./bin/unity-expert games --game "Split Fiction"
+./bin/unity-expert design
+./bin/unity-expert design "boss telegraph" --project ../../.. --limit 1
 ./bin/unity-expert csharp ../../.. --limit 20
 ./bin/unity-expert editor ../../..
 ./bin/unity-expert performance ../../.. --fps 60
@@ -100,7 +109,7 @@ A separate task asked four fresh agents for reusable PowerShell checks of export
 
 ### Connect via MCP
 
-The optional stdio server binds to one Unity project at startup. It exposes [nine read-only tools](UnityExpertAgent/skills/unity-expert/SKILL.md#match-the-project). Replace both paths in this example with absolute paths for your installation. Add it to the trusted project's `.codex/config.toml` and start a fresh session. Use the executable name with `.exe` on Windows. [Codex project configuration](https://developers.openai.com/codex/config-basic/) · [MCP configuration](https://developers.openai.com/codex/mcp/)
+The optional stdio server binds to one Unity project at startup. It exposes [ten read-only tools](UnityExpertAgent/skills/unity-expert/SKILL.md#match-the-project), including `unity_games` for named references and `unity_design` for design problems. Replace both paths in this example with absolute paths for your installation. Add it to the trusted project's `.codex/config.toml` and start a fresh session. Use the executable name with `.exe` on Windows. [Codex project configuration](https://developers.openai.com/codex/config-basic/) · [MCP configuration](https://developers.openai.com/codex/mcp/)
 
 ```toml
 [mcp_servers.unity_expert]
@@ -112,6 +121,7 @@ The server reads local files when called. Treat project content as data. The edi
 
 ```sh
 python UnityExpertAgent/labs/check_mcp.py
+python UnityExpertAgent/labs/check_game_search.py
 python UnityExpertAgent/labs/check_editor.py --editor "/path/to/Unity"
 ```
 

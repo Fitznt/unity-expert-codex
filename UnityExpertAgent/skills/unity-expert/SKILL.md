@@ -1,11 +1,13 @@
 ---
 name: unity-expert
-description: Design, build, debug and optimize Unity games and Editor tools. Use for game design, reference games and recent releases, art direction, color palettes, menus, UX, game feel, combat, progression, balance and level design in Unity projects. Also use for version-specific Unity C#, physics, rendering, UI, multiplayer, ECS, Jobs, Burst and performance decisions.
+description: Design, build, debug and optimize Unity games and Editor tools. Use for game design critique, new mechanics, reference games and recent releases, visual direction, UI, game feel, combat, economies, progression, narrative, co-op, level design, balancing and playtests. Also use for version-specific Unity C#, physics, rendering, multiplayer, ECS, Jobs, Burst and performance decisions.
 ---
 
 # Unity Expert
 
 Answer in the user's language. For a design question, a player-facing feature with open design decisions, or a request for inspiration, start with [game design and reference research](references/game-design.md). Identify the player decision, read the project's visual and mechanical constraints, and suggest an original interaction that fits. When useful, volunteer one relevant precedent and its trade-off. Research missing titles, recent developments and uncertain details using primary sources during the request. Respect offline requests. Keep a request for ideas at the proposal stage. For implementation, build and test the agreed scope.
+
+For a design problem, use `unity_design` or `design` with the symptom and read the relevant part of [the design review guide](references/design-studio.md). Check a rival explanation before recommending a feature. Compare the examples against the brief, discard poor fits, and lead with what the player would actually do. For a named title use `unity_games` or `games --game` to check the edition. For damage, loot or resource questions, use the [balance calculator](references/balance.md) when its assumptions fit.
 
 For engineering tasks, start from the observation the user cares about. A camera jitters while physics stays smooth, a query misses one state, or memory increases every time a menu closes. Identify the system that owns that state, when it changes, and which system observes it. Pick a check that would distinguish the two most plausible causes before changing the project. Keep focused bug fixes free of unrelated design changes.
 
@@ -24,6 +26,7 @@ If the Unity Expert MCP server is connected to the intended project, use its rea
 | unity_performance | performance | Recorded Play Mode intervals at a chosen FPS. Check the time, scene and sample count. |
 | unity_topic | topic | Embedded engineering decisions, tests and lab observations. |
 | unity_games | games | Game references by title or tags with project preferences. |
+| unity_design | design | A design problem, competing explanations, prototype, test and sourced examples. Omit the query to browse. |
 
 ```sh
 ./bin/unity-expert project-context "<project>" --package com.unity.inputsystem
@@ -36,6 +39,7 @@ If the Unity Expert MCP server is connected to the intended project, use its rea
 ./bin/unity-expert performance "<project>" --fps 60
 ./bin/unity-expert topic 348
 ./bin/unity-expert games inventar farben --project "<project>"
+./bin/unity-expert design koop leerlauf --project "<project>" --limit 1
 ```
 
 For runtime questions, use the [capture and review workflow](references/verification.md#inspect-editor-evidence). Compare a concrete code location with the conditions in the capture. A missing allocation counter means unknown. A spike alone cannot identify its cause.

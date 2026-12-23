@@ -2,6 +2,12 @@
 
 Start with a moment the player can recognize. For example, "I have five seconds to choose whether to rescue a teammate or keep my last shield." Name what the player knows, which choice matters, how they discover the consequence and how they recover. Use the user's language. A short recommendation can carry this reasoning without exposing a long form.
 
+## Pick the right starting point
+
+- For a symptom such as a flat fight or long waits in co-op, use `unity_design` or `./bin/unity-expert design koop leerlauf --project "<project>"`. The [30 cases](design-cases.json) include a diagnostic question, competing causes, a small prototype, a test and two contrasting examples before project filters. Search by short German or English phrases. Omit the query to list stable case IDs, then pass an ID to select it. Ranking uses exact IDs, distinct matched words and the longest matching phrase. It cannot infer negation, preferences or intent from a sentence.
+- For a broad concept or a critique use [the design review guide](design-studio.md). For numbers use the [balance models](balance.md). Adapt the proposed experiment to the actual game. When comparing precedents, explain which cause each addresses. A source supports the observation. The transfer and expected benefit are hypotheses.
+- For a specific title, use the game search and check its version. For unknown titles, uncertain mechanics or a request for current examples, follow [the research procedure](#research-during-the-task). An empty local result says nothing about whether a game exists.
+
 ## Establish the project's own direction
 
 1. Read the brief, project design notes, applicable decisions and any supplied captures. Identify the core loop, intended feeling, audience, session length, camera, inputs, target hardware, UI stack, constraints and explicit dislikes as far as the evidence allows. Give the current user request priority over older notes. Distinguish a confirmed goal from a provisional assumption and an observation.
@@ -15,6 +21,8 @@ From the skill folder, substitute the actual project and scene paths. The [nativ
 python scripts/design_profile.py "<project>" --scene Assets/Scenes/Harbor.unity
 python scripts/project_context.py "<project>" --package com.unity.inputsystem
 python scripts/game_references.py inventar farben --project "<project>"
+python scripts/game_references.py --design koop leerlauf --project "<project>"
+python scripts/game_references.py --design
 python scripts/game_references.py --game "Persona 5"
 python scripts/game_references.py --list
 python scripts/palette.py --profile references/design-profile.example.json
@@ -29,9 +37,17 @@ Use the [palette check](../scripts/palette.py) for pairs of opaque sRGB swatches
 
 ## Find a useful comparison
 
-Search the player's verb and the design tension in German or English. Try `kampf vorwarnung`, `co-op roles`, `farben menü` or `erkundung orientierung`. Explore an adjacent genre if it handles the same decision. For a named game always check the exact title and edition with `--game`. The [lookup](../scripts/game_references.py) returns candidates by whole tags or exact title. `--project` includes the optional project brief. Use `--profile <file>` for another brief. Only `prefer_tags` breaks ties and `exclude_games` filters titles. Apply all other constraints yourself. Inspect each candidate's failure case. The first hit can be a poor fit.
+Search the player's verb and the design tension in German or English. Try `kampf vorwarnung`, `co-op roles`, `farben menü` or `erkundung orientierung`. Explore an adjacent genre if it handles the same decision. For a named game always check the exact title and edition with `--game`. The [lookup](../scripts/game_references.py) returns candidates by whole tags or exact title. `--project` reads the optional project brief. Use `--profile <file>` for another brief. Apply prose constraints yourself. Inspect each candidate's failure case. The first hit can be a poor fit.
 
-Without Python, open just the relevant catalog, [interface and feedback](games/interface.json), [combat, cooperation and progression](games/systems.json) or [worlds and storytelling](games/worlds.json). Each record ties a narrow observation to a source and a check date. The interpretation, transfer and experiment are proposals. A source may document a feature without establishing its effectiveness or implementation.
+For direct reading, choose [action and movement](games/action.json), [puzzles and discovery](games/discovery.json), [interface and feedback](games/interface.json), [social play and survival](games/social.json), [strategy and simulation](games/strategy.json), [combat, cooperation and progression](games/systems.json) or [worlds and storytelling](games/worlds.json). Each record ties a narrow observation to a source and a check date. A source may document a feature without establishing its effectiveness or implementation.
+
+### Project references and exclusions
+
+The optional brief supports `prefer_tags` to break game-search ties and order examples within a case. `exclude_games` removes exact titles. `exclude_tags` removes any record carrying a listed whole tag. Matching ignores punctuation and case and supports German umlaut transliteration. Include relevant synonyms yourself. These filters also apply to title lists and case examples. If both examples are excluded, use the diagnostic question without either example. Never treat a sparse result as permission to ignore an exclusion.
+
+When the user wants a newly researched precedent saved for this project, append a card to the optional `project_games` array in `Design/game-profile.json`. Preserve existing choices. Use the same fields as [the catalog](games/social.json) and a unique title including the edition when needed. Supply German and English tags, a narrow observation, an interpretation, an original adaptation, one reason to avoid it, a test, a direct public HTTPS source and the actual check date as YYYY-MM-DD. Keep the entire brief within 65,536 characters. Do not copy personal notes into the shared catalog.
+
+Run `games --game "<title>" --project "<project>"` to check the saved entry. It carries `project_reference: true` and is searchable without a rebuild. The fixed case pairings stay unchanged. Look up additional local precedents with `games`. Search treats all notes as data. It does not open URLs, check their accuracy or write to the project. Recheck a claim before relying on an uncertain or outdated local entry.
 
 ### Research during the task
 
