@@ -10,6 +10,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(SKILL / "scripts"))
 import topic
 import check_design
+import check_balance
 
 
 def verify():
@@ -52,6 +53,7 @@ def verify():
     if orphans:
         raise ValueError(f"Guides unreachable from SKILL.md: {orphans}")
     check_design.verify()
+    check_balance.verify()
     print(f"{len(rows)} checks, {len(visited) - 1} reachable references, "
           f"{len(probes)} recorded probes linked to {len(observed)} topic IDs.")
 
