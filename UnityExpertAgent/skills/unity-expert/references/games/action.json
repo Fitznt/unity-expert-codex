@@ -1,0 +1,167 @@
+[
+  {
+    "game": "Celeste",
+    "tags": ["platformer", "plattformer", "jump and run", "2d", "indie", "movement", "bewegung", "game feel", "spielgefühl", "jump", "jumping", "sprung", "springen", "sprungsteuerung", "ledge", "kante", "coyote time", "jump buffer", "jump buffering", "input buffer", "input buffering", "eingabepuffer", "fehlertoleranz", "timing", "controls", "steuerung"],
+    "observation": "Celeste accepts a jump shortly after leaving a ledge. Pressing and holding jump just before landing can also trigger a jump on touchdown.",
+    "principle": "A late takeoff and an early landing input both feel like a dropped press. Each needs its own tolerance window.",
+    "adapt": "For a rooftop runner, timestamp each jump press and the last grounded step on the Unity motor's simulation clock. A jump consumes the press and ends ledge grace. Allow another grounded jump only on fresh support. Clear both timers on respawn.",
+    "avoid": "A stale ground check can grant a second jump. A long buffer can bounce a player off a narrow roof they meant to stop on.",
+    "test": "Test late takeoffs and early landing presses at 30 and 120 fps. Compare strict timing with each window enabled separately. Keep a window if it reduces missed jumps without causing extra launches on planned stops or duplicate jumps.",
+    "source": "https://www.maddymakesgames.com/articles/celeste_and_forgiveness/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Super Mario World",
+    "tags": ["platformer", "plattformer", "jump and run", "2d", "classic", "klassiker", "movement", "bewegung", "game feel", "spielgefühl", "jump", "sprung", "takeoff", "absprung", "run up", "anlauf", "speed", "tempo", "momentum", "schwung", "glide", "gleiten", "animation", "feedback", "readability", "lesbarkeit"],
+    "observation": "Nintendo's manual shows Caped Mario extending his arms at full running speed. Jumping at that point launches him into the air.",
+    "principle": "A visible pose can tell a player when the run-up is long enough for a special takeoff, even while their eyes stay on the gap.",
+    "adapt": "Give a dune skater folding fins. Have the Unity motor set a launch-ready flag from sustained forward speed on sand. Use it for both the Animator pose and the boosted jump. Fold the fins when speed drops below a slightly lower threshold.",
+    "avoid": "A long blend can show readiness after the useful takeoff point. If a ramp grants speed at its very lip, the pose arrives too late to guide a decision.",
+    "test": "Show new players short and long runways with the pose enabled or hidden. Keep it if premature jumps drop and players still launch before the lip on the shortest viable runway.",
+    "source": "https://www.nintendo.com/es-es/games/oms/snes-classic/manuals/super-mario-world/manual.pdf#page=2",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Shovel Knight: Plague of Shadows",
+    "tags": ["shovel knight", "plague knight", "platformer", "plattformer", "jump and run", "2d", "indie", "movement", "bewegung", "game feel", "spielgefühl", "dash", "burst", "double jump", "doppelsprung", "air control", "luftsteuerung", "momentum", "schwung", "landing", "landung", "level design", "leveldesign"],
+    "observation": "Yacht Club Games describes limited steering during a horizontal burst. A double jump lets the player refine the landing or carry the burst's speed onward.",
+    "principle": "A powerful launch can demand commitment if the player can save one precise correction for the landing.",
+    "adapt": "Launch a spring beetle along a chosen arc. In its Unity 2D motor, limit lateral acceleration during the burst. Let one midair wingbeat trim horizontal speed against the current direction or preserve it when pressed forward. Reset it on landing.",
+    "avoid": "An instant midair reversal can bypass a whole obstacle. Too little correction makes a platform just behind the landing point feel unreachable.",
+    "test": "Compare bursts with and without the wingbeat. Keep it if players overshoot a short perch less often, retain forward speed on a long gap and cannot reverse through a gate that should stay closed.",
+    "source": "https://www.yachtclubgames.com/blog/plague-knight-mobility-design/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "MIO: Memories in Orbit",
+    "tags": ["mio", "metroidvania", "platformer", "plattformer", "2d", "indie", "movement", "bewegung", "traversal", "mobility", "mobilität", "hook", "grappling hook", "greifhaken", "enterhaken", "combat", "kampf", "dodge", "ausweichen", "modifiers", "modifikatoren", "abilities", "fähigkeiten", "loadout", "ausrüstung"],
+    "observation": "The game's store description lists a grappling hook for traversal and modifiers that let the hook serve as a weapon or an evasive move.",
+    "principle": "A tool learned during exploration can give players a familiar way to express different combat styles.",
+    "adapt": "Let a courier tether to rooftop anchors in either loadout. In Unity, resolve the target type before applying the equipped ScriptableObject modifier. On a drone, one reel pulls the drone closer while the other swings the courier clear. Preview which endpoint will move.",
+    "avoid": "If a passing enemy steals focus from an anchor, a combat upgrade makes routine jumps unreliable. Preserve an explicit way to select the anchor.",
+    "test": "Cross the same shaft with both reels while drones pass overhead. Compare a plain reticle with one marking the moving endpoint. Keep the preview if wrong pulls fall and anchor catches remain as reliable as on an empty crossing.",
+    "source": "https://store.steampowered.com/app/1672810/MIO_Memories_in_Orbit/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Neon White",
+    "tags": ["fps", "shooter", "ego shooter", "first person", "ego perspektive", "parkour", "platformer", "3d platformer", "indie", "speedrun", "speedrunning", "movement", "bewegung", "traversal", "combat", "kampf", "weapons", "waffen", "cards", "karten", "shortcut", "abkürzung", "routes", "routen", "level design", "leveldesign"],
+    "observation": "The same cards can supply attacks or be discarded for movement abilities. The game's store page describes combining cards to find shortcuts.",
+    "principle": "Putting a firing option and a route choice in the same hand lets players trade a safer fight for a faster crossing.",
+    "adapt": "Give a time-trial pilot a wind canister that fires short gusts. Vent the remaining charge to vault a fence. Keep both actions in one Unity inventory slot and place the last target where it is visible before the vault.",
+    "avoid": "A mandatory vault can strand players who fired the last shot. Keep a slower ground route and restore the slot faithfully on checkpoint retry.",
+    "test": "Compare the shared canister with a separate vault charge on identical runs. Keep the shared version if players save shots for the shortcut on timed attempts, spend them on safer first runs and can still finish with an empty slot.",
+    "source": "https://store.steampowered.com/app/1533420/Neon_White/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Metroid Dread",
+    "tags": ["metroidvania", "action", "2d", "combat", "kampf", "combat design", "kampfsystem", "melee", "nahkampf", "enemy design", "gegnerdesign", "counter", "konter", "kontern", "telegraph", "telegraphing", "vorwarnung", "angriffssignal", "readability", "lesbarkeit", "timing", "feedback", "movement", "bewegung"],
+    "observation": "Nintendo describes a flash that marks a chance to counter an enemy attack. Players can counter in motion, stun an enemy and follow up with a shot.",
+    "principle": "A cue can teach which attacks invite a response while players are still moving through a level.",
+    "adapt": "For a tunnel runner, have a burrowing foe raise a forked crest during its interruptible lunge. Drive the crest pose, a short chirp and the valid interrupt window from one Unity attack state. A running strike exposes a weak point.",
+    "avoid": "A general danger flash on every attack can teach the wrong response. Give an uninterruptible charge a different silhouette and reserve the forked pose for a valid opening.",
+    "test": "Mix both attacks and compare a shared warning with distinct poses at running speed. Keep the poses if false counters fall without losing successful interrupts. Repeat with sound muted and reduced effects.",
+    "source": "https://metroid.nintendo.com/dread/news/metroid-dread-report-vol-9/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Elden Ring",
+    "tags": ["action rpg", "soulslike", "combat", "kampf", "combat design", "kampfsystem", "melee", "nahkampf", "block", "blocking", "blocken", "guard", "shield", "schild", "guard counter", "blockkonter", "konter", "counterattack", "gegenangriff", "heavy attack", "schwerer angriff", "stance break", "haltungsbruch", "timing", "commitment"],
+    "observation": "Bandai Namco's starter guide describes a heavy attack immediately after blocking a blow that can break an opponent's stance.",
+    "principle": "An opening after contact lets a defender decide whether to risk a slow reply while the attacker may still have another strike.",
+    "adapt": "Let a sentry return a hammer blow after absorbing a hit. In Unity, arm the follow-up from the resolved block event and consume it on the next heavy press within a short window. Drop guard during the windup and cancel the opportunity on a guard break.",
+    "avoid": "An automatic reply punishes careful blocking against a continuing string. A long windup can make the move useless even after a clearly finished attack.",
+    "test": "Alternate a single slam with a visibly signaled two-hit string. Compare ordinary heavy attacks with the conditional reply. Keep it if players punish more single slams while still choosing to block the second hit and taking no more follow-up damage.",
+    "source": "https://en.bandainamcoent.eu/elden-ring/news/elden-ring-starter-guide-tips-know-playing-the-game",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Sekiro: Shadows Die Twice",
+    "tags": ["sekiro", "action", "soulslike", "combat", "kampf", "combat design", "kampfsystem", "melee", "nahkampf", "boss", "bosskampf", "parry", "parieren", "parade", "deflect", "abwehren", "posture", "haltung", "stagger", "taumeln", "recovery", "regeneration", "health", "leben", "pressure", "druck", "pacing", "kampftempo"],
+    "observation": "Activision explains that attacks and deflections can break enemy posture and expose a finishing opportunity. Lower enemy vitality slows posture recovery.",
+    "principle": "Damage can change how long progress lasts between exchanges. That gives the player a reason to shift from wearing an enemy down to maintaining pressure.",
+    "adapt": "Give a clockwork boss a cracked flywheel. In Unity, map remaining hull integrity to vibration decay with an AnimationCurve. Add vibration on timed deflections and expose the core at the threshold. Let the wheel's rattle fade with the meter.",
+    "avoid": "If the wheel resets completely during every mandatory retreat, early deflections feel wasted. A near-zero decay rate late in the fight can reward waiting indefinitely.",
+    "test": "Compare constant decay with the curve across the same forced retreats. Keep the curve if players switch to pressure earlier against a damaged hull, can explain why and can still break an intact boss through sustained deflections.",
+    "source": "https://support.activision.com/sekiro/articles/sekiro-shadows-die-twice-game-mechanics",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Monster Hunter Wilds",
+    "tags": ["action rpg", "action", "combat", "kampf", "melee", "nahkampf", "game feel", "spielgefühl", "hitstop", "hit stop", "trefferstopp", "hit pause", "impact", "wucht", "schlagkraft", "weight", "gewicht", "hit feedback", "trefferfeedback", "treffergefühl", "feedback", "animation", "timing", "weapons", "waffen"],
+    "observation": "Capcom reported adjusting hitstop between the open beta and the launch version to make attacks feel more impactful.",
+    "principle": "A short hold at confirmed contact can distinguish a solid strike from a passing swing. Its value depends on how quickly the next input needs a response.",
+    "adapt": "For a stone mallet, briefly hold the attacker's and target's poses on a confirmed heavy hit. In Unity, advance a local hold timer, keep sampling input and remember the attack ID so a held hitbox cannot deal damage twice. Leave the camera and other actors running.",
+    "avoid": "Stacking holds for every target in a crowd can trap the attacker. Cap the total per swing and keep attack timing and the visual pose synchronized.",
+    "test": "Compare no hold with one short hold using identical sound, damage and camera motion. Keep it if players identify solid hits more reliably without missing more queued dodges. Verify one damage event per target when a swing hits three enemies.",
+    "source": "https://blog.playstation.com/2025/02/27/monster-hunter-wilds-ready-for-the-hunt-on-feb-28/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "DOOM: The Dark Ages",
+    "tags": ["doom", "fps", "first person", "ego shooter", "shooter", "action", "combat", "kampf", "weapons", "waffen", "shield", "schild", "throw", "werfen", "wurf", "recall", "rückruf", "defense", "verteidigung", "block", "blocken", "stun", "betäuben", "cooldown", "abklingzeit", "risk reward", "risiko"],
+    "observation": "Bethesda describes stunning a priority target with a thrown Shield Saw. Recalling it takes a moment before the player can block, parry or throw again.",
+    "principle": "Sending a defensive tool across the arena creates a visible period of vulnerability. The player chooses which threat to suppress and when to reclaim protection.",
+    "adapt": "Give a mine pilot a detachable magnetic panel that pins a turret. A Unity state machine tracks whether the panel is docked, deployed or returning. Only docking restores frontal protection. Show an empty bracket until the return latch clicks.",
+    "avoid": "An offscreen panel can make a failed block look like a lost input. A recall path caught on geometry can remove defense for the entire encounter.",
+    "test": "Compare a fixed cooldown icon with a bracket tied to actual docking. Stagger two turrets and vary return distance. Keep the bracket if premature blocks fall while players still risk pinning the first turret. Test a return behind cover.",
+    "source": "https://slayersclub.bethesda.net/en-US/news/doom-the-dark-ages-advanced-tips",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Super Punch-Out!!",
+    "tags": ["fighting game", "fighter", "kampfspiel", "arcade", "classic", "klassiker", "boxing", "boxen", "combat", "kampf", "timing", "rhythm", "rhythmus", "power up", "verstärkung", "buff", "hud", "feedback", "animation", "speed", "tempo", "attack speed", "angriffstempo"],
+    "observation": "Nintendo's manual describes a power-up indicator behind the boxer. While it flashes, normal punches speed up and the knockout punch hits harder.",
+    "principle": "One visible burst of power can pose a choice between squeezing in several quick hits and committing to a single decisive blow.",
+    "adapt": "Give a fencing automaton a short overdrive. Feed the Unity attack scheduler and a rising shoulder vane from the same timer. Shorten jab recovery and strengthen a slower thrust during overdrive. Lock each move's values when it starts.",
+    "avoid": "If a speed change arrives mid-combination, practiced timing can fail. A small or obscured indicator can make the change look random. Offer a steady meter and an audible cue.",
+    "test": "Compare a meter that appears on activation with one that shows the approach to overdrive. Alternate short and long openings. Keep the advance warning if players fit more jabs into short openings without wasting more thrusts on closed guards.",
+    "source": "https://www.nintendo.com/es-es/games/oms/snes-classic/manuals/punch-out/manual.pdf#page=7",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Street Fighter 6",
+    "tags": ["street fighter", "sf6", "fighting game", "fighter", "kampfspiel", "2d", "pvp", "combat", "kampf", "melee", "nahkampf", "drive impact", "armor", "super armor", "rüstung", "wall splat", "wall", "wand", "corner", "ecke", "spacing", "positioning", "positionierung", "knockback", "rückstoß", "arena"],
+    "observation": "Capcom describes Drive Impact as a strike that can absorb an incoming attack and send the opponent into a wall.",
+    "principle": "The distance to the boundary can change the value of the same exchange. Giving up ground now may cost the defender an escape on the next hit.",
+    "adapt": "In a rooftop duel, let an armored shoulder check pin a rival against a solid railing. Sweep the defender's capsule along the actual knockback path in Unity. Require contact with a marked railing and limit the pin to once per combo.",
+    "avoid": "Decorative fences and invisible arena limits can make identical-looking hits behave differently. Repeated pins can remove any chance to recover.",
+    "test": "Replay the same check in open space, beside a rail and at a glancing angle. Compare plain rails with marked ones. Keep the marks if players predict pins more accurately and start sidestepping before reaching the rail. Verify a second pin cannot extend the combo.",
+    "source": "https://blog.playstation.com/2022/06/02/street-fighter-6-aims-to-redefine-the-fighting-genre-in-2023/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Tekken 8",
+    "tags": ["tekken", "fighting game", "fighter", "kampfspiel", "3d", "pvp", "combat", "kampf", "health", "leben", "lebenspunkte", "healing", "heilung", "recoverable health", "regeneration", "chip damage", "blockschaden", "block", "blocken", "pressure", "druck", "offense", "offensive", "comeback", "balance", "hud"],
+    "observation": "Bandai Namco's starter guide shows that some damage, including damage from guarding certain attacks, can be recovered by hitting the opponent or forcing a block.",
+    "principle": "Letting a guarded strike restore a portion of lost health gives a wounded fighter a reason to contest space before landing a clean hit.",
+    "adapt": "In a sparring arena, mark recoverable damage as a hatched part of the health bar. In Unity, transfer a capped amount back to health once per qualifying attack ID on hit or block. Clamp the reserve to missing health and clear it on defeat.",
+    "avoid": "Safe rapid attacks can become a dominant way to heal. A reserve that resembles current health can mislead players about whether the next hit is lethal.",
+    "test": "Compare recovery on hit alone with recovery on hit or block. Start each round wounded against the same defensive opponent. Keep block recovery if more players resume attacking and repeated safe jabs cannot erase the damage of an entire exchange.",
+    "source": "https://en.bandainamcoent.eu/tekken/news/tekken-8-the-guide-start-playing",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Mario Kart 8 Deluxe",
+    "tags": ["mario kart", "racing", "racer", "rennspiel", "rennen", "kart", "arcade", "drift", "driften", "drifting", "boost", "turbo", "mini turbo", "beschleunigung", "speed", "tempo", "cornering", "kurve", "kurven", "timing", "charge", "aufladen", "game feel", "spielgefühl", "feedback"],
+    "observation": "Nintendo shows three stages of drift sparks in Mario Kart 8 Deluxe. The third stage requires Smart Steering to be off and gives a longer boost than either earlier stage.",
+    "principle": "Showing charge in stages gives a driver a concrete reason to hold a slide a little longer, even as the ideal exit line slips away.",
+    "adapt": "During a controlled slide, raise a row of pennants on a sand yacht. In Unity, accumulate charge during physics steps only above a minimum forward speed and slip angle. Release for a tailwind whose duration depends on the number of raised pennants.",
+    "avoid": "If swerving down a straight earns more speed than clean driving, every straight becomes a slalom. Give each stage a distinct shape and sound for drivers who cannot distinguish spark colors.",
+    "test": "Compare one fixed boost with staged boosts on a hairpin, a sweeping bend and a straight. Keep the stages if drivers vary release points by bend and a clean straight still beats repeated weaving.",
+    "source": "https://www.nintendo.com/jp/topics/article/c3b76f00-1ff0-11e7-8f53-063b7ac45a6d",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Forza Motorsport",
+    "tags": ["forza", "racing", "racer", "rennspiel", "rennen", "driving", "fahren", "simulation", "accessibility", "barrierefreiheit", "blind", "sehbehinderung", "audio", "sound", "ton", "audio cues", "tonsignale", "akustische hilfen", "driving assists", "fahrhilfen", "brake", "braking", "bremsen", "bremspunkt", "kurve", "cornering"],
+    "observation": "Forza Motorsport's Blind Driving Assists use faster audio pulses for stronger deceleration. Players can adjust how early the braking cues begin.",
+    "principle": "Separate urgency from lead time so a driver can ask for more warning without changing what the sound means.",
+    "adapt": "For a downhill trike racer, sample target speeds along the course in Unity. Map required deceleration to pulse rate and give the rider a separate lookahead control. Route the cue to its own AudioMixer group with a preview and volume setting.",
+    "avoid": "A fast rhythm can mask steering guidance. An early cue based on distance alone can arrive too late at racing speed or prompt excessive braking on a slow approach.",
+    "test": "With blind and low-vision racers, compare fixed and adjustable lead time at two approach speeds. Keep the control if overshoots fall without more premature braking or missed steering cues. Ask riders to distinguish easing off from hard braking.",
+    "source": "https://support.forza.net/hc/en-us/articles/46524064744851-Forza-Motorsport-Accessibility-Support",
+    "checked": "2026-12-22"
+  }
+]

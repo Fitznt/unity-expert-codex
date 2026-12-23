@@ -1,0 +1,134 @@
+[
+  {
+    "game": "DREDGE",
+    "tags": ["fishing", "angeln", "risk", "risiko", "heimkehr", "tension", "spannung", "exploration", "erkundung", "horror", "harbor", "hafen", "dunkelheit", "nacht", "night", "extraction", "rückkehr", "upgrade", "profit", "beute", "loot"],
+    "observation": "The trawler can sell its catch and equip better gear for more distant waters. At night, fog brings additional dangers.",
+    "principle": "A trip acquires a turning point when another profitable stop consumes some of the margin for getting home.",
+    "adapt": "For a desert courier, mark how many shade shelters remain on each route. On the Unity map preview the return cost before the player takes an optional detour. Advance heat only on travel.",
+    "avoid": "An invisible return cost turns prudence into memorization. A real-time countdown would also undermine a reflective route planner.",
+    "test": "Hold payouts fixed and compare with and without the cost preview. Ask when players would turn back. Keep it if fewer strand themselves by surprise and some still choose the detour.",
+    "source": "https://store.steampowered.com/app/1562430/DREDGE/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Overcooked! 2",
+    "tags": ["coop", "co-op", "kooperation", "kooperativ", "koop", "handoff", "übergabe", "teamwork", "teamarbeit", "coordination", "koordination", "downtime", "leerlauf", "kitchen", "küche", "transport", "timing", "couch", "multiplayer"],
+    "observation": "Players can throw ingredients across kitchens that reconfigure during play.",
+    "principle": "A resource handoff can let one player change another's route instead of simply completing their own station faster.",
+    "adapt": "In a floating print shop, send wet pages across a gap into a single drying rack. Model InHand, InTransit and OnRack as exclusive Unity states. Show a waiting page even when sound is muted.",
+    "avoid": "If the recipient cannot decline an item, one enthusiastic sender can flood the workspace. Keep a slower walkable route.",
+    "test": "Compare carrying with the optional handoff in the same layout. Track recipient idle seconds, lost pages and involuntary overwrites. Discard if time falls only because one person does everything.",
+    "source": "https://store.steampowered.com/app/728880/Overcooked_2/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Among Us",
+    "tags": ["social", "deduction", "deduktion", "täuschung", "bluff", "vertrauen", "trust", "deception", "sabotage", "team", "kommunikation", "information", "multiplayer", "voting", "abstimmung", "roles", "rollen"],
+    "observation": "Crew can finish ship tasks or eject impostors. Impostors can imitate task work and cause disruptions.",
+    "principle": "An ordinary cooperative verb can double as cover. That creates room to argue about intent from partial evidence.",
+    "adapt": "In an archive mystery, two cataloguers may stamp the same index while a forger can misfile a page. Store the visible stamp event separately from the hidden destination. Reveal only the public log to other clients.",
+    "avoid": "A unique sound, score tick or accessibility label on the hidden branch gives the answer away. Keep public feedback equally informative across channels.",
+    "test": "Swap roles across two rounds. Check whether accusations use observable contradictions. Reject if a player can identify the forger from an unrelated interface cue or only guess.",
+    "source": "https://www.innersloth.com/games/among-us/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Keep Talking and Nobody Explodes",
+    "tags": ["coop", "co-op", "kooperation", "koop", "asymmetry", "asymmetrie", "information", "communication", "kommunikation", "rollen", "roles", "verständigung", "rätsel", "puzzle", "teamwork", "wissen"],
+    "observation": "One participant sees the device and the others have instructions but cannot see the device.",
+    "principle": "Dividing observation and interpretation between players makes the vocabulary they negotiate part of the challenge.",
+    "adapt": "Pair a stargazer with a tide keeper. One panel shows a constellation, the other a lookup table. Generate both from one seed. Allow symbol pings and repeatable text descriptions in place of speech.",
+    "avoid": "One vague symbol can stall both roles. Avoid color-only distinctions and give each partner a way to ask for a repeated clue.",
+    "test": "Give novice pairs the same puzzle with voice and then only pings, reversing order for other pairs. Record unresolved symbols and idle time per role. Redesign cues if a route becomes impossible.",
+    "source": "https://store.steampowered.com/app/341800/Keep_Talking_and_Nobody_Explodes/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Minecraft",
+    "tags": ["creative", "kreativ", "survival", "überleben", "bauen", "building", "sammeln", "gather", "sandbox", "freedom", "freiheit", "resources", "ressourcen", "crafting", "mode", "modus", "onboarding", "lernen"],
+    "observation": "Survival construction uses materials gathered by the player. Creative gives access to building blocks up front.",
+    "principle": "Removing acquisition changes the question from what can be afforded to what should be built. It can expose whether construction itself is satisfying.",
+    "adapt": "In a conservatory builder, offer a reversible tabletop sketch with unlimited parts. Share placement rules with the main game, but commit only an affordable blueprint through the real inventory.",
+    "avoid": "A free sketch can bypass discovery or create impossible plans. Clearly separate locked parts and never grant simulated items on exit.",
+    "test": "Give players an awkward plot and compare first builds with and without a sketch. Keep it if more players revise a plan before spending and an inventory diff stays zero after cancelling.",
+    "source": "https://www.minecraft.net/en-us/article/creative-vs-survival-mode",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Vampire Survivors",
+    "tags": ["roguelite", "progression", "metaprogression", "permanent", "upgrades", "progressionloop", "death", "tod", "restart", "neustart", "grind", "grindy", "reward", "belohnung", "snowball", "scheitern", "lernkurve"],
+    "observation": "Gold gathered during a run can fund upgrades for the next survivor.",
+    "principle": "A failed run can leave a concrete decision for the next attempt. Permanent power can also bury the skill the encounter was meant to teach.",
+    "adapt": "After a failed delivery, offer a route marker or one weather forecast for the next trip. Bank the reward once per run ID in the save model and show exactly which new action it enables.",
+    "avoid": "If fast intentional defeats earn the best currency per minute, the loop pays players to stop trying. Check restarts and duplicate settlement after reload.",
+    "test": "Compare rushing a loss and attempting the route in equal play time. Reject if deliberate failure buys more useful unlocks or players cannot name what changed on the retry.",
+    "source": "https://store.steampowered.com/app/1794680/Vampire_Survivors/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Risk of Rain 2",
+    "tags": ["scaling", "skalierung", "difficulty", "schwierigkeit", "endless", "endlos", "build", "synergy", "synergie", "progression", "power", "powercurve", "machtkurve", "snowball", "runaway", "endgame", "roguelike"],
+    "observation": "A run can continue beyond the route to the final boss. Both enemy and player power can grow as the run continues.",
+    "principle": "Escalation can support a voluntary endurance goal. Two rising numbers can still leave every encounter feeling identical.",
+    "adapt": "After each delivered caravan, offer a safe finish or a second circuit. On a continued circuit add one route hazard and a different tool slot. Record cycle index, hazard set and equipment in the same run state.",
+    "avoid": "Scaling health at the rate of damage growth hides progress. Unbounded effect stacking can also remove the need for input.",
+    "test": "Replay the same seed at cycles one and four. Log decisions per wave, time to clear and damage taken while idle. Rework the curve if the best action never changes or standing still wins.",
+    "source": "https://store.steampowered.com/app/632360/Risk_of_Rain_2/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Death Stranding 2: On the Beach",
+    "tags": ["asynchronous", "asynchron", "online", "coop", "koop", "multiplayer", "community", "gemeinschaft", "donation", "spenden", "social", "sozial", "persistent", "world", "hilfe", "infrastructure", "traversal", "reisen"],
+    "observation": "Players can contribute to community construction, leave equipment in shared storage and finish deliveries left behind by others.",
+    "principle": "Help can arrive after the helper leaves. A visible change to a later journey can communicate cooperation across sessions.",
+    "adapt": "In a flooded city, let travellers repair one step of a public stair. Apply contributions once by event ID. Show the previous watermark and remaining steps. Keep a longer solo route if the service is offline.",
+    "avoid": "A completed network can erase every interesting traversal choice for late arrivals. Never make a first visit depend on an active population.",
+    "test": "Compare an empty, half-built and mature save. Measure unaided arrivals and route variety. Reject if a new player gets trapped offline or complete stairs skip the teaching route.",
+    "source": "https://www.playstation.com/en-us/games/death-stranding-2-on-the-beach/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Helldivers 2",
+    "tags": ["friendly-fire", "eigenbeschuss", "teamdamage", "teamwork", "koordination", "griefing", "positioning", "positionierung", "communication", "kommunikation", "coop", "koop", "combat", "kollaboration"],
+    "observation": "The publisher describes friendly fire as always active during squad play.",
+    "principle": "When allies occupy the same threatened space as enemies, weapon placement also becomes a signal to teammates.",
+    "adapt": "In a rescue sim, foam temporarily seals a passage for everyone. Preview its footprint using the same grid cells that block movement. Allow an ally to reopen a cell from either side.",
+    "avoid": "Persistent blocking can become a grief tool. Preserve an independent exit and a short undo before making positioning costly.",
+    "test": "Run a corridor evacuation with coordinated pairs and with a deliberately obstructive partner. Reject if anyone can be locked out indefinitely. Check whether ordinary pairs predict blocked cells.",
+    "source": "https://www.playstation.com/en-us/games/helldivers-2/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "PEAK",
+    "tags": ["climbing", "klettern", "traversal", "bewegung", "movement", "koop", "coop", "co-op", "assistance", "hilfe", "rescue", "rettung", "teamwork", "leerlauf", "downtime", "leveldesign", "route", "skillgap", "spielstärke"],
+    "observation": "Climbers can help companions up ledges and place ropes or climbing spikes for later arrivals.",
+    "principle": "A skilled leader can spend their lead changing the route for a slower teammate. This can prevent waiting without removing the follower's turn.",
+    "adapt": "Give the first glider to reach a perch a wind vane that reveals a safer updraft. Store the vane on the perch until the group passes. Let the follower choose the line and launch.",
+    "avoid": "A mandatory rescue makes the slower player a passenger. Retain the solo route and recover the tool if the leader leaves.",
+    "test": "Swap leads between mixed-skill pairs on the same route. Compare unoccupied waiting and independent launches. Reject if waiting falls while the follower stops making route decisions.",
+    "source": "https://store.steampowered.com/app/3527290/PEAK/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Quiplash",
+    "tags": ["party", "couch", "local", "lokal", "multiplayer", "creativity", "kreativität", "audience", "zuschauer", "voting", "abstimmung", "social", "prompts", "humor", "participation", "beteiligung"],
+    "observation": "Player-written answers compete in pairs and other participants, including the audience, vote for a favorite.",
+    "principle": "A spectator can have a meaningful turn without needing to master the creation tools.",
+    "adapt": "In a local festival game, present two anonymous lantern arrangements. Let spectators award the next parade theme. Store one vote per participant per round and display a tie as a shared encore.",
+    "avoid": "A large audience can overwhelm the creators or reward popularity. Hide authors until voting closes and keep rewards cosmetic.",
+    "test": "Compare spectators with and without the vote across swapped presentation order. Check return participation, first-position bias and whether creators feel their own choices still matter.",
+    "source": "https://www.jackboxgames.com/games/quiplash",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Nintendo Switch Sports",
+    "tags": ["sports", "sport", "curve", "spin", "bowling", "motorik", "motion", "controller", "steering", "gesten", "bewegung", "feedback", "mastery", "lernen", "prediction", "vorhersage", "training"],
+    "observation": "Nintendo describes wrist twist affecting bowling curvature and more turn near the pins than at the start of the lane.",
+    "principle": "A delayed response can reward prediction when the player can separate the original input from the environment's later influence.",
+    "adapt": "For a leaf-skipping game, capture release direction and spin separately. In practice, overlay a short initial tangent and the previous landing point. Map stick input to the same spin value.",
+    "avoid": "A full predicted trajectory can solve the shot. Preserve adjustable input and avoid requiring a particular range of wrist motion.",
+    "test": "Hold the initial direction steady and vary spin. Remove the overlay after practice. Keep it only if players can predict the bend and improve on an unseen course using either input mode.",
+    "source": "https://www.nintendo.com/en-gb/News/2023/April/Nintendo-Switch-Sports-Tips-and-Tricks-2380312.html",
+    "checked": "2026-12-22"
+  }
+]

@@ -1,0 +1,167 @@
+[
+  {
+    "game": "Baba Is You",
+    "tags": ["puzzle", "rätsel", "logic", "logik", "rules", "regeln", "grid", "raster", "sokoban", "undo", "rückgängig", "experimentation", "experimentieren", "emergence", "emergenz"],
+    "observation": "Players can move blocks that represent the level's rules. Changing the arrangement can give existing objects new functions.",
+    "principle": "A rule becomes something players can reason about directly when they can see it, change one part and observe the consequences.",
+    "adapt": "Give a harbor master two interchangeable signal lenses. Every buoy with the fitted shape attracts boats, while the other shape repels them. Preview the next step for all boats, commit the swap on a single simulation tick and keep a snapshot for undo.",
+    "avoid": "Changing a shared rule can strand a boat far from the switch. Show offscreen effects on the chart and restore boat positions along with the lenses on undo.",
+    "test": "Before a swap, ask which boats will turn. Introduce a second harbor with the shapes reversed, record prediction errors and compare the full simulation state before the swap and after undo.",
+    "source": "https://store.steampowered.com/app/736260/Baba_Is_You/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Unpacking",
+    "tags": ["environmental storytelling", "umgebungserzählung", "storytelling", "geschichte", "narrative", "erzählung", "objects", "gegenstände", "decoration", "einrichtung", "puzzle", "rätsel", "cozy", "gemütlich", "nonviolent", "gewaltfrei"],
+    "observation": "Across eight moves, players place belongings in new homes. The items carried forward and the ones left behind offer clues about the unseen resident.",
+    "principle": "Handling a familiar object can make its later absence meaningful. Recognition depends on whether players have a reason to remember the object.",
+    "adapt": "In a traveling theater, have players prepare the same dressing table before three performances. A child's handmade crown gains repairs, then gives way to a full costume bearing its stitching. Keep a stable prop ID for each recurring object and save the player's arrangements by performance.",
+    "avoid": "A single missing prop can look like a loading error. Repeat the stitching on a second item and let players choose where the costume hangs.",
+    "test": "After the last performance, ask what changed in the troupe and which details suggest it. Compare recall with and without the matching stitches and count rejected placements.",
+    "source": "https://store.steampowered.com/app/1135690/Unpacking/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "A Short Hike",
+    "tags": ["exploration", "erkundung", "traversal", "fortbewegung", "non-combat", "kampflos", "nonviolent", "gewaltfrei", "navigation", "orientierung", "open world", "offene welt", "landmarks", "orientierungspunkte", "level design", "leveldesign", "cozy", "gemütlich"],
+    "observation": "Players can follow marked paths or leave them while heading for the summit. The mountain also holds treasures and other hikers.",
+    "principle": "A clear destination can give players enough confidence to choose a detour, especially when they can recognize where to rejoin the route.",
+    "adapt": "On a tidal flat, frame a distant lighthouse between pairs of guideposts. Let a trail of shells lead into a reed bed with a nesting colony. Place a raised boardwalk at its far end where both the lighthouse and the next guidepost are visible.",
+    "avoid": "Keeping the goal in view everywhere can spoil a surprise. Restore the sightline at each exit from the reeds and check it at the lowest supported camera height.",
+    "test": "Ask newcomers to reach the lighthouse with no waypoint. Record voluntary detours, time to rejoin the main path and how often players retrace the entire trail after finding the colony.",
+    "source": "https://store.steampowered.com/app/1055540/A_Short_Hike/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "What Remains of Edith Finch",
+    "tags": ["environmental storytelling", "umgebungserzählung", "exploration", "erkundung", "storytelling", "geschichte", "narrative", "erzählung", "first person", "ego-perspektive", "perspective", "perspektivwechsel", "vignette", "kurzgeschichte", "controls", "steuerung"],
+    "observation": "Exploring the family home reveals playable stories about different relatives. Each keeps a first-person viewpoint while the activities and tone change.",
+    "principle": "A consistent viewpoint can help players enter short stories with unfamiliar interactions. Each new action can reveal what mattered to the person performing it.",
+    "adapt": "Let visitors to a closed radio station step into a former employee's shift by touching a desk. The engineer tunes out interference and the host times an introduction. Keep look and exit controls constant, reuse one adjustable dial and restore the visitor's position when the shift ends.",
+    "avoid": "Learning fresh controls can consume a short scene. Offer an untimed first attempt and captions for tuning feedback so that the story remains accessible without sound.",
+    "test": "Play both shifts in either order. Measure time to the first purposeful dial movement, check that exit restores the correct desk and ask what each employee was trying to achieve.",
+    "source": "https://store.steampowered.com/app/501300/What_Remains_of_Edith_Finch/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "The Rise of the Golden Idol",
+    "tags": ["deduction", "deduktion", "schlussfolgern", "detective", "detektiv", "investigation", "ermittlung", "clues", "hinweise", "puzzle", "rätsel", "narrative", "erzählung", "recap", "rückblick", "mystery", "krimi"],
+    "observation": "Players collect terms from evidence and testimony. A puzzle at the end of each chapter asks them to revisit deductions and connect the cases.",
+    "principle": "Solving a small mystery can supply a reliable fact for a larger one. A chapter recap can ask a fresh question about the links between those facts.",
+    "adapt": "Investigate three failed weather forecasts. Each station yields a verified timestamp and a diary entry. At headquarters, let players pin the reports to a shared clock to identify which two stations used the same faulty signal. Link each pin to its original evidence by ID.",
+    "avoid": "A recap becomes a memory test when the player cannot revisit a detail. Keep solved reports readable and distinguish verified times from the player's tentative links.",
+    "test": "Resume a chapter after a day away. Ask players to explain the shared signal, record which reports they reopen and flag solutions reached by cycling through every pair without inspecting evidence.",
+    "source": "https://store.steampowered.com/app/2716400/The_Rise_of_the_Golden_Idol/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Chants of Sennaar",
+    "tags": ["language", "sprache", "translation", "übersetzung", "symbols", "symbole", "glyphs", "glyphen", "notebook", "notizbuch", "deduction", "schlussfolgern", "puzzle", "rätsel", "discovery", "entdeckung", "observation", "beobachtung"],
+    "observation": "Players record symbols in a notebook and use conversations and observations of their surroundings to decipher five interrelated languages.",
+    "principle": "Seeing a symbol in two different situations can separate its meaning from an accidental association. Revisable notes let players carry that hypothesis into a new encounter.",
+    "adapt": "In a river market, display one flag when a boat unloads and again when a cart delivers grain. Let players label the flag in their log, then use it to pick the arrival platform for a parcel. Save the label against the flag ID and update every sighting when it changes.",
+    "avoid": "Repeated scenes with identical cargo may teach that the flag means grain. Vary the cargo, include a departure using the same grain and accept any wording in the private log.",
+    "test": "After the boat scene, collect initial interpretations. Show the cart and departure, then measure correct platform choices for a shipment of pottery and check that revised notes survive a reload.",
+    "source": "https://store.steampowered.com/app/1931770/Chants_of_Sennaar/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "We Were Here",
+    "tags": ["co-op", "koop", "cooperative", "kooperativ", "multiplayer", "mehrspieler", "communication", "kommunikation", "voice chat", "sprachchat", "asymmetry", "asymmetrie", "escape room", "puzzle", "rätsel", "teamwork", "teamarbeit"],
+    "observation": "One player is confined to a small part of a castle while the other searches its halls. The separated partners solve puzzles through voice communication.",
+    "principle": "Different vantage points create a reason to describe what each person sees. Giving each partner a decision to make keeps the exchange reciprocal.",
+    "adapt": "At a flood barrier, a surveyor sees numbered channels and their depths. A pilot sees currents and boat clearance. Let the pilot request a channel and the surveyor open it after comparing readings. Send optional text or icon messages tagged with the same channel IDs.",
+    "avoid": "Mirrored viewpoints make left and right ambiguous. Paint the same numbers at both ends and let either partner ask for a repeat without spending a turn.",
+    "test": "Run a crossing with voice, then another with icons only. Swap roles, count wrong openings and measure how long each player waits without a meaningful decision.",
+    "source": "https://store.steampowered.com/app/582500/We_Were_Here/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Portal 2",
+    "tags": ["co-op", "koop", "cooperative", "kooperativ", "multiplayer", "mehrspieler", "puzzle", "rätsel", "campaign", "kampagne", "level design", "leveldesign", "teamwork", "teamarbeit", "coordination", "koordination", "planning", "planung"],
+    "observation": "Valve gives two-player co-op its own campaign with dedicated test chambers, playable characters and story.",
+    "principle": "A separate set of levels lets designers build a solution around two active participants while keeping solo challenges self-contained.",
+    "adapt": "In a stage lighting game, teach mirror rotation in solo rooms. For a duet, put mirrors on opposite balconies. Each player must first illuminate the other's controls, then redirect both beams onto the stage. Reuse the mirror component and give the duet scene its own completion conditions.",
+    "avoid": "Dedicated levels add authoring and testing costs. Prototype one room first and allow either beam to latch so a planning puzzle does not demand frame-perfect synchronization.",
+    "test": "Have solo veterans try the duet with a newcomer. Log which player changes each light path, check whether one can bypass the partner and verify that resetting mid-solution restores both balconies.",
+    "source": "https://store.steampowered.com/app/620/Portal_2/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Detroit: Become Human",
+    "tags": ["branching narrative", "verzweigte handlung", "story", "geschichte", "narrative", "erzählung", "choices", "entscheidungen", "consequences", "konsequenzen", "perspective", "perspektivwechsel", "characters", "figuren", "dialogue", "dialog"],
+    "observation": "Quantic Dream describes three playable protagonists whose stories intersect. Decisions made as one character can affect the fate of the others.",
+    "principle": "A consequence can become personal when the player later has to live with it from another character's perspective.",
+    "adapt": "As a night dispatcher, assign the last train to a hospital or a port. Play the next scene as a dock worker choosing how to get a sick colleague home. Read the dispatch decision from a shared save record to set the station board, available routes and dialogue together.",
+    "avoid": "Crossing every choice with every later scene quickly multiplies the writing. Let the routes converge at dawn while carrying one visible consequence forward, such as a colleague who missed a shift.",
+    "test": "Play both dispatch choices from a clean save and after loading at the role change. Check the board, routes and dialogue for contradictions and ask players why the available routes differ.",
+    "source": "https://blog.playstation.com/2018/03/22/detroit-become-human-three-characters-one-story/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Life is Strange: Reunion",
+    "tags": ["branching narrative", "verzweigte handlung", "dialogue", "dialog", "conversation", "gespräch", "choices", "entscheidungen", "rewind", "zurückspulen", "time", "zeit", "undo", "rückgängig", "consequences", "konsequenzen", "puzzle", "rätsel"],
+    "observation": "Square Enix describes Max using Rewind to revisit decisions, change conversations and manipulate the environment during puzzles.",
+    "principle": "Revisiting a conversation lets players try an interpretation, observe the response and make a more informed choice. The boundary between rehearsal and commitment needs to be clear.",
+    "adapt": "In a council simulator, let an interpreter rehearse two translations of a treaty with an adviser. Restore the adviser's trust and dialogue position between attempts, keep private notes and apply faction changes only when the player delivers the public translation.",
+    "avoid": "If every reply can be rehearsed indefinitely, players may exhaust all options before moving on. Keep rehearsal short, mark the public address clearly and offer a direct route to it.",
+    "test": "Rehearse both versions in both orders, save before speaking and deliver the same translation. Compare faction totals, verify a single public announcement and ask which details players expected to persist.",
+    "source": "https://na.store.square-enix-games.com/life-is-strange_-reunion",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Pokémon Pokopia",
+    "tags": ["exploration", "erkundung", "habitat", "lebensraum", "discovery", "entdeckung", "non-combat", "kampflos", "cozy", "gemütlich", "crafting", "herstellung", "building", "bauen", "life simulation", "lebenssimulation", "progression", "fortschritt"],
+    "observation": "The Pokémon Company describes learning moves from creatures and using them to build habitats that attract other species.",
+    "principle": "An encounter can teach a way to change the environment. The resulting landscape gives players a reason to look for the next encounter.",
+    "adapt": "Restore a rooftop garden by observing how a moth uncurls a flower at dusk. Let players use that gesture on other buds to create a nectar patch that draws a bat. Recheck nearby flower clusters when a bud opens and show fresh tracks beneath a qualifying patch.",
+    "avoid": "Hidden thresholds and long waits make a good experiment look unsuccessful. Give immediate signs of suitability and let players advance to dusk without losing their work.",
+    "test": "Ask players to attract a bat on a second roof without repeating the tutorial. Record how often they dismantle a valid patch while waiting and verify that advancing time or reloading never duplicates a visitor.",
+    "source": "https://press.pokemon.com/en-AU/Create-Your-Own-Pokemon-Paradise-with-Pokemon-Pokopia-Available-Now",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "LEGO Voyagers",
+    "tags": ["co-op", "koop", "cooperative", "kooperativ", "traversal", "fortbewegung", "puzzle", "rätsel", "building", "bauen", "movement", "bewegung", "physics", "physik", "nonverbal", "wortlos", "teamwork", "teamarbeit"],
+    "observation": "Two players control bricks that can tumble, jump and snap together as they build their way through a wordless adventure.",
+    "principle": "Making the playable character a useful part of a structure gives cooperation a physical form that partners can see and manipulate.",
+    "adapt": "Give each player a folding fan in a paper garden. One fan anchors to a post and opens into a ramp while the other glides across and lowers a ribbon for the first. Show an outline at valid anchor points and snap to a fixed local pose on confirmation.",
+    "avoid": "Serving as a platform can leave one partner waiting. Let the anchored player trim the ramp angle and release safely. Provide a recovery perch if the other player disconnects.",
+    "test": "Try a crossing without voice chat and swap roles. Count false attachments and periods of inactivity, then release the ramp mid-glide and disconnect each player in turn to check recovery.",
+    "source": "https://store.steampowered.com/app/1538550/lego_voyagers/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Super Mario Bros.",
+    "tags": ["onboarding", "einstieg", "einführung", "tutorial", "teaching", "lernen", "level design", "leveldesign", "platformer", "jump and run", "movement", "bewegung", "power-up", "bonus", "feedback", "rückmeldung", "first level", "erstes level"],
+    "observation": "Shigeru Miyamoto explains that a moving mushroom could look dangerous after the first enemy encounter. An early pipe sends the mushroom back toward the player, creating another chance to discover its benefit.",
+    "principle": "Anticipate a reasonable misreading of a new object. The first room can turn an avoidance attempt into a safe opportunity to discover what contact does.",
+    "adapt": "In a wind tunnel, a small glider may steer clear of a swirling updraft. Curve the tunnel so the outer lane crosses the edge of the current above a padded floor. Let the glider rise gently and show the extra height on a wall scale before offering a second, optional updraft.",
+    "avoid": "Forcing contact can teach players that steering has little effect. Keep a wide bypass and make the teaching current behave exactly like the later ones.",
+    "test": "Observe first-time players without prompts. Count who initially steers away, who experiences the lift and who deliberately enters the second current. Compare against a straight tunnel with the same controls.",
+    "source": "https://iwataasks.nintendo.com/interviews/wii/nsmb/0/3/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "Indiana Jones and the Great Circle",
+    "tags": ["puzzle", "rätsel", "hint system", "hinweissystem", "hints", "hinweise", "help", "hilfe", "difficulty", "schwierigkeit", "accessibility", "barrierefreiheit", "onboarding", "einstieg", "exploration", "erkundung", "adventure", "abenteuer", "diegetic", "diegetisch"],
+    "observation": "MachineGames describes an optional hint system. Photographing a puzzle requests a hint and taking more photos yields increasingly specific guidance.",
+    "principle": "An explicit request separates players who want assistance from those who are taking their time. Several levels of detail let players decide how much of the solution to uncover.",
+    "adapt": "At a broken water mill, let players ask a maintenance ledger for help. The first entry points to uneven wear, the next identifies the slipping belt and the last shows the repair sequence. Store the revealed entries per puzzle and offer separate actions to reread or reveal more.",
+    "avoid": "A hidden help action may never reach the people who need it. Show its availability quietly on first inspection and never reveal a new entry merely because the book reopened.",
+    "test": "Have one group inspect the mill at leisure and another request a single clue. Track unsolicited reveals and time to find help. Reopen the ledger after saving and check that later entries stay concealed.",
+    "source": "https://news.xbox.com/en-us/2024/12/02/indiana-jones-and-the-great-circle-puzzles-interview/",
+    "checked": "2026-12-23"
+  },
+  {
+    "game": "The Witness",
+    "tags": ["puzzle", "rätsel", "exploration", "erkundung", "open world", "offene welt", "nonlinear", "nichtlinear", "difficulty", "schwierigkeit", "pacing", "spieltempo", "level design", "leveldesign", "progression", "fortschritt", "discovery", "entdeckung", "stuck", "feststecken"],
+    "observation": "Jonathan Blow describes a compact island with several nearby routes, allowing players to leave a difficult puzzle and work elsewhere.",
+    "principle": "Nearby independent problems let players manage difficulty through movement. A recognizable route back makes a pause useful even when the solution comes much later.",
+    "adapt": "Arrange three workshops around a courtyard. If the bell foundry's rhythm puzzle stalls, the player can try balancing clay in the pottery or folding paper in the bindery. Keep each bench's state by workshop ID and frame its distinctive sign from the courtyard.",
+    "avoid": "Several doors offer little relief if all require the same insight. Check that the first task in each workshop has independent prerequisites and that returning players can recognize unfinished work.",
+    "test": "Give testers a deliberately difficult first bench. Measure how long they take to start a different task, how many return without a map and whether every partial arrangement survives a scene change.",
+    "source": "https://blog.playstation.com/archive/2013/02/21/jonathan-blows-the-witness-coming-to-playstation-4/",
+    "checked": "2026-12-23"
+  }
+]

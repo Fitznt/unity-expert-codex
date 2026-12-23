@@ -1,0 +1,167 @@
+[
+  {
+    "game": "Factorio",
+    "tags": ["automation", "automatisierung", "factory automation", "fabrikautomation", "factory", "fabrik", "fabrikbau", "logistics", "logistik", "production", "produktion", "förderband", "fließband", "conveyor", "belt", "circuit", "schaltung", "sensor", "network", "netzwerk", "throughput", "durchsatz", "resource management", "ressourcenmanagement"],
+    "observation": "In Friday Facts #405, Wube describes a sensor mode that counts items along one continuous belt line. Its reach extends through underground sections and stops at splitters or a side feed onto another belt.",
+    "principle": "A sensor can replace dozens of manual connections if players can tell where its measurement ends.",
+    "adapt": "In a pneumatic mail depot, let one counter pause dispatch when six capsules are in the tube. Cache the connected tube segments between junctions in a C# graph. On hover, outline the counted segments with a LineRenderer and mark both endpoints, including those behind walls.",
+    "avoid": "A depot-wide count hides which branch is full. Rebuild the affected segment list on edits, or a new junction may silently change the dispatch rule.",
+    "test": "Move a junction across a hidden section. Ask players to mark every capsule counted and predict whether dispatch resumes. Compare a numeric readout alone with the outline. Keep the outline if it reduces boundary errors without increasing setup time.",
+    "source": "https://www.factorio.com/blog/post/fff-405",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Transport Fever 2",
+    "tags": ["transport", "transportation", "logistics", "logistik", "tycoon", "wirtschaftssimulation", "simulation", "production", "produktion", "shipment", "versand", "delivery", "lieferung", "cargo", "fracht", "supply chain", "lieferkette", "produktionskette", "bottleneck", "engpass", "throughput", "durchsatz", "diagnostics", "diagnose"],
+    "observation": "The industry manual separates goods produced, goods shipped and the percentage delivered. It gives cargo losses at an overloaded station as one reason deliveries fall short.",
+    "principle": "Separate the stages where goods can disappear so players can tell which investment would restore output.",
+    "adapt": "For a flower auction, record stems cut, packed, sold and spoiled by harvest ID in C#. Bind a UI Toolkit row to each harvest. Count crates still travelling separately and show the loss fraction only for completed shipments.",
+    "avoid": "Comparing today's sales with today's harvest can make a long, reliable route look wasteful. Preserve the harvest ID when splitting a crate.",
+    "test": "Give three depots the same sales shortfall through low yield, spoilage or a shipment still in transit. Compare first purchases with and without the stage counts. Look for more correct repairs in the first two depots and fewer unnecessary purchases in the third.",
+    "source": "https://www.wiki.transportfever2.com/gamemanual/industriescargos.html",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Anno 1800",
+    "tags": ["city building", "city builder", "städtebau", "stadtbau", "aufbauspiel", "aufbaustrategie", "economy", "wirtschaft", "produktion", "production", "workforce", "arbeitskräfte", "arbeiter", "jobs", "berufe", "supply chain", "produktionskette", "progression", "fortschritt", "upgrade", "ausbau", "population", "bevölkerung"],
+    "observation": "The Anno team describes production buildings that require a particular workforce. Later agricultural buildings still need farmers, and residents of the worker tier cannot replace them.",
+    "principle": "Advancement creates a planning decision when an early occupation still supplies something essential to later industries.",
+    "adapt": "In a coastal guild, promoting a rope maker to sail designer opens commissions but removes one rope shift. Define job requirements in recipe ScriptableObjects. Preview the next day's staffed orders against a copy of the roster before applying the promotion.",
+    "avoid": "An irreversible promotion can strand the player if training a replacement also costs rope. Leave a way to reassign an apprentice with no material cost.",
+    "test": "Offer the same promotion to a guild with one rope maker and a guild with three. Measure stalled orders and promotions accepted. A useful preview prevents the avoidable stall while preserving promotion uptake when two rope makers can cover demand.",
+    "source": "https://www.anno-union.com/devblog-working-conditions/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Age of Empires II: Definitive Edition",
+    "tags": ["age of empires 2", "age of empires ii", "aoe2", "aoe 2", "aoe ii", "rts", "echtzeitstrategie", "strategy", "strategie", "market", "markt", "trade", "handel", "gold", "economy", "wirtschaft", "resources", "ressourcen", "rohstoffe", "resource management", "ressourcenmanagement", "shortage", "mangel", "balancing", "balance", "recovery", "aufholen"],
+    "observation": "The official economy lesson describes exchanging resources for gold and buying resources with gold at the Market. It recommends occasional trades to correct imbalances and warns of the cost of sustained reliance.",
+    "principle": "A costly exchange can rescue a plan just before a deadline while leaving efficient production worth learning.",
+    "adapt": "At a regatta workshop, let teams sell spare canvas to buy a missing rivet before launch. Give the vendor separate buy and sell prices in a ScriptableObject. Use one C# quote function for the preview and the transaction, including the cost of the whole bundle.",
+    "avoid": "A generous rate makes one workshop sufficient for every material. A steep minimum fee can make a single missing part as punishing as a full shortage.",
+    "test": "Run a last-minute shortage and a six-race season from fixed inventories. Tune until a trade can save the first launch, regular rivet production leaves more funds over the season, and immediate resale never earns a profit.",
+    "source": "https://www.ageofempires.com/learn-to-play/military-and-economy-aoe2/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Offworld Trading Company",
+    "tags": ["economy", "wirtschaft", "wirtschaftsspiel", "wirtschaftssimulation", "tycoon", "rts", "echtzeitstrategie", "market", "markt", "trade", "handel", "trading", "prices", "preise", "preisbildung", "supply", "angebot", "demand", "nachfrage", "competition", "konkurrenz", "multiplayer", "mehrspieler", "resources", "ressourcen"],
+    "observation": "The developer's store page describes a real-time market that changes with the companies players choose and the resources those companies accumulate.",
+    "principle": "A shared price turns a rival's production choice into information the player can use when choosing the next investment.",
+    "adapt": "In a floating produce market, rival orchards deliver fruit at dawn. In C#, total the offers per fruit before calculating one price for the day from demand and available stock. Populate a UI Toolkit price history with the corresponding shipment volumes.",
+    "avoid": "If identical harvests pay different prices based on update order, players may race the clock to sell. A daily price also delays feedback, so preview the effect of announced shipments.",
+    "test": "Replay a week with the same weather, changing only a rival's crop. Check that players can explain the price change and redirect planting toward the scarcer crop. Reverse the order of the orchards in the simulation and require identical payouts.",
+    "source": "https://store.steampowered.com/app/271240/Offworld_Trading_Company/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Sid Meier's Civilization VI",
+    "tags": ["civilization", "civilization vi", "civilization 6", "civ", "civ vi", "civ 6", "civ6", "4x", "strategy", "strategie", "turn based", "rundenstrategie", "rundenbasiert", "city building", "city builder", "städtebau", "stadtplanung", "districts", "bezirke", "placement", "platzierung", "grid", "raster", "hex", "hexgrid", "expansion", "ausbreitung"],
+    "observation": "The publisher describes districts, wonders and improvements occupying individual hexes on the map. Districts grant different bonuses.",
+    "principle": "Giving an upgrade a physical footprint makes the land it consumes part of its price.",
+    "adapt": "On a mountain observatory map, a bunkhouse and a wide telescope compete for flat ground. Author the buildable cells on a Unity hexagonal Tilemap. While hovering a site, outline the cells that would still support each planned structure after placement.",
+    "avoid": "Hiding a future footprint until research completes can turn an informed trade into an accidental lockout. Reveal the footprint early or allow relocation.",
+    "test": "Give players two equally productive sites, only one of which preserves the last telescope site. Compare forced demolitions with and without the preview. Rotate the map and check that players preserve the usable site regardless of screen position.",
+    "source": "https://store.steampowered.com/app/289070/Sid_Meiers_Civilization_VI/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Cities: Skylines II",
+    "tags": ["cities skylines 2", "city building", "citybuilder", "aufbausimulation", "city builder", "städtebau", "stadtbau", "stadtplanung", "verkehr", "traffic", "traffic sim", "verkehrssimulation", "simulation", "pathfinding", "wegesuche", "wegfindung", "routes", "routen", "routing", "transport", "transit", "öpnv", "ai", "ki", "agents", "agenten", "cost", "kosten"],
+    "observation": "Colossal Order's traffic diary describes routes evaluated by travel time, comfort, money and behaviour. Parking fees count toward the cost, and teenagers give particular weight to affordability.",
+    "principle": "Distinct priorities can make two routes useful at once and give the player a reason to vary fares as well as capacity.",
+    "adapt": "In an island ferry sim, put fares and crossing times on graph edges. Store each passenger group's valuation of a minute in a ScriptableObject. Compare fares plus the value of travel time in one currency, and show both terms when inspecting a traveller.",
+    "avoid": "Invisible weights can make a sensible detour look like broken pathfinding. Commit passengers to the crossing once they board so a price change cannot reroute them mid-voyage.",
+    "test": "Offer a free slow ferry and a paid express. Raise only the express fare enough to deter the budget group. Ask players to predict both groups' choices, then check the passenger counts. A useful explanation lets players predict which group stays as well as which switches.",
+    "source": "https://www.paradoxinteractive.com/games/cities-skylines-ii/features/traffic-ai",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Planet Coaster 2",
+    "tags": ["tycoon", "management", "simulation", "wirtschaftssimulation", "theme park", "freizeitpark", "guests", "gäste", "visitors", "besucher", "happiness", "zufriedenheit", "needs", "bedürfnisse", "heatmap", "heat map", "wärmekarte", "overlay", "ui", "data visualization", "datenvisualisierung", "diagnostics", "diagnose"],
+    "observation": "Frontier describes heat maps of guest needs across the park alongside the option to select a guest and inspect their experience and that of their group.",
+    "principle": "An overview can locate a problem while an individual history reveals why a seemingly adequate facility failed to help.",
+    "adapt": "In a science fair, shade floor cells by the share of visitors who missed a demonstration. Use a Tilemap overlay and a UI Toolkit panel that lists affected visitor IDs for the selected cell and each visitor's last failed entry reason.",
+    "avoid": "One failure in a quiet corner can look worse than dozens in a busy hall. Pair the rate with the count and distinguish unvisited cells from cells with no failures.",
+    "test": "Seed two halls with the same failure rate, one with a full auditorium and one with a closed entrance. Compare first repairs using the overlay alone and with visitor histories. Look for fewer wasted expansions at the closed door without delaying repairs at the full hall.",
+    "source": "https://store.steampowered.com/app/2688950/Planet_Coaster_2/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Football Manager 2024",
+    "tags": ["fm24", "fm 24", "football manager", "football", "fußball", "sport", "sports", "manager", "management", "simulation", "sports management", "personalmanagement", "team", "staff", "personal", "contracts", "verträge", "negotiation", "verhandlung", "goals", "ziele", "targets", "promises", "versprechen", "motivation", "progression", "karriere"],
+    "observation": "Sports Interactive gives an example in which a striker can earn a promised starting role next season by scoring a negotiated number of league goals this season. The manager can track progress toward the target.",
+    "principle": "A conditional promise makes today's hiring decision compete for a specific piece of future capacity.",
+    "adapt": "In a theatre company, promise an understudy a lead role after four completed matinees. Save the actor ID, qualifying show IDs, deadline and promised season in a C# contract. Show both earned and possible commitments in the casting calendar.",
+    "avoid": "Multiple promises can claim the same opening night. Warn before overbooking and state whether cancelled shows extend the deadline.",
+    "test": "Offer two contracts for one lead role. Compare a progress bar with the calendar, then cancel a show and reload. The calendar should reduce accidental double bookings, and players should still identify who qualifies and when the role is due.",
+    "source": "https://www.footballmanager.com/features/individual-player-targets-and-interaction-logic",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "RimWorld",
+    "tags": ["colony sim", "colony management", "kolonieverwaltung", "colony", "kolonie", "koloniesimulation", "management", "simulation", "survival", "überleben", "base building", "basisbau", "workers", "arbeiter", "jobs", "arbeit", "assignment", "zuweisung", "injury", "verletzung", "damage", "schaden", "health", "gesundheit", "repair", "reparatur", "capacity", "leistungsfähigkeit"],
+    "observation": "Ludeon describes tracking injuries and replacements by body part. Leg injuries slow travel, while damage to an eye can impair both shooting and surgery.",
+    "principle": "Local damage creates a reassignment decision when the affected capability matters more to some jobs than to others.",
+    "adapt": "In a salvage colony, a rover with a bent axle can still sort parts. A rover with a damaged gripper can still scout. Derive speed and handling from component states in C# and use those values for both the job board's completion estimates and actual work.",
+    "avoid": "If every task requires the same mix of movement and handling, each breakdown simply demands repair. Keep a useful nearby task that draws mainly on the intact capability.",
+    "test": "Give two rovers the same overall condition and different faults. Swap the faults between trials. Check whether players switch assignments and finish more work before repair than with a single condition meter.",
+    "source": "https://rimworldgame.com/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Dominion",
+    "tags": ["deckbuilding", "deck building", "deckbuilder", "deckbau", "karten", "cards", "card game", "kartenspiel", "board game", "brettspiel", "strategy", "strategie", "draw pile", "nachziehstapel", "discard", "ablagestapel", "shuffle", "mischen", "shop", "kaufen", "timing", "economy", "wirtschaft"],
+    "observation": "The publisher's base game rules put an ordinary purchase into the discard pile. When the draw pile runs short during cleanup, the player shuffles the discards to finish drawing the next hand.",
+    "principle": "A purchase can be valuable yet arrive too late. Showing the next shuffle lets players judge that delay before spending.",
+    "adapt": "In a travelling orchestra, new scores join the discarded sheets. Model each pile as a list of card IDs in C#. In the shop, show the earliest rehearsal at which the score could be drawn, using the same hand size and draw rules as the rehearsal.",
+    "avoid": "An earliest possible draw can sound like a guarantee. Show the next shuffle and how many cards will be drawn from it, keeping the random order hidden.",
+    "test": "With one rehearsal left and a hand size of four, offer a score with four sheets left in the draw pile, then with three. Ask if the purchase can help. Players should answer impossible, then possible but uncertain when several sheets enter the shuffle.",
+    "source": "https://www.riograndegames.com/wp-content/uploads/2020/03/Dominion-gameRules.pdf",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Monster Train 2",
+    "tags": ["deckbuilding", "deckbuilder", "deckbau", "karten", "cards", "kartenspiel", "card game", "roguelike", "roguelite", "synergy", "synergien", "buff", "bonus", "equipment", "ausrüstung", "upgrade", "verbesserung", "targeting", "zielauswahl", "modifiers", "modifikatoren", "positioning", "positionierung"],
+    "observation": "The developer describes two kinds of upgrade cards. Room cards enhance the train, while equipment cards apply bonuses to individual units.",
+    "principle": "The same bonus can reward different plans depending on whether it stays with a place or travels with a specialist.",
+    "adapt": "In a bakery deckbuilder, a lamp improves anyone decorating at its bench, while a fine nozzle improves one baker at any bench. Keep modifier definitions in ScriptableObjects and store the recipient type and instance ID on each played card. Preview output after a staff swap.",
+    "avoid": "If bakers never change stations, both upgrades feel identical. Include rotating orders and mark the recipient on the board so moving a baker cannot silently transfer the lamp.",
+    "test": "Start with two equally productive bakers. Compare shifts where they alternate at one bench with shifts where one of them rotates between benches. Check whether upgrade choices change with the schedule and whether players predict both outputs after a swap.",
+    "source": "https://store.steampowered.com/app/2742830/Monster_Train_2/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Wildfrost",
+    "tags": ["deckbuilding", "deckbuilder", "deckbau", "cards", "karten", "kartenspiel", "roguelike", "roguelite", "turn based", "rundenbasiert", "tactics", "taktik", "timing", "countdown", "timer", "turn order", "zugreihenfolge", "initiative", "delay", "verzögerung", "prediction", "vorhersage", "planning", "planung"],
+    "observation": "The developers describe cards that act automatically when their turn counters run down. Players can inspect enemy counters and influence when actions happen.",
+    "principle": "Visible time remaining makes delaying one event a tactical option even when players cannot directly command every actor.",
+    "adapt": "In a canal card game, lock gates and barges each count down to their next action. Give the player one card that delays an event by a turn. In C#, resolve gate actions before barge movements on ties and use the same ordering for the UI Toolkit preview and the turn simulation.",
+    "avoid": "A board full of timers can make a short turn hard to read. Group events due together and show the exact order when a delay creates a tie.",
+    "test": "Start a barge one turn ahead of a gate opening. Ask players to get it through using the delay card. Compare counters alone with the ordered preview. Require fewer mistaken delays on ties and no increase in errors on staggered turns.",
+    "source": "https://store.steampowered.com/app/1811990/Wildfrost/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Stardew Valley",
+    "tags": ["stardew", "farming", "farm", "farming sim", "farming simulator", "landwirtschaft", "bauernhof", "farmspiel", "cozy", "gemütlich", "life sim", "lebenssimulation", "simulation", "onboarding", "einstieg", "start", "starting equipment", "startausrüstung", "progression", "fortschritt", "economy", "wirtschaft", "crafting", "verarbeitung", "fishing", "angeln"],
+    "observation": "The 1.6 changelog gives new Meadowlands farms a coop with two chickens. New Riverland farms start with a smoker that doubles the value of fish it processes.",
+    "principle": "A starting asset can teach a livelihood by making its first full production cycle possible before the player invests in specialist equipment.",
+    "adapt": "In a craft village, start weavers with a loom and flax, and dyers with a vat and berries. Give each profession a ScriptableObject listing tools, inputs and a first buyer. Grant the kit once when creating the save, then let both professions acquire the other tools.",
+    "avoid": "A generous starting machine can dictate the entire economy. Compare earnings per day including gathering and processing time, and make the cost of switching visible.",
+    "test": "Give new players one in-game day to make a sale without a quest marker. Compare completion and net earnings by starting profession. If most can sell but only one group can afford to switch by the third day, revisit the starting costs.",
+    "source": "https://www.stardewvalley.net/stardew-valley-1-6-update-full-changelog/",
+    "checked": "2026-12-22"
+  },
+  {
+    "game": "Antimatter Dimensions",
+    "tags": ["idle", "incremental", "inkrementell", "clicker", "klicker", "prestige", "reset", "neustart", "progression", "fortschritt", "metaprogression", "meta progression", "milestone", "meilenstein", "upgrade", "verbesserung", "unlocks", "freischaltungen", "production", "produktion", "economy", "wirtschaft", "pacing", "tempo"],
+    "observation": "The developers describe reaching the Infinity milestone, earning a point and spending that point on upgrades that raise production.",
+    "principle": "A milestone currency can let players decide which repeated part of a production cycle to shorten.",
+    "adapt": "In an idle radio network, award one licence token per completed season. Let players keep a precharged battery to skip the initial wait or efficient equipment to cut power use during broadcasts. Save permanent upgrade IDs separately from the active station in C# and preview what survives before restarting.",
+    "avoid": "If most seasons end before the first recharge, efficiency has little value. Show expected airtime on a full charge and label all equipment that will be lost.",
+    "test": "Replay a short emergency schedule and a long concert schedule with each upgrade. Seek an earlier first signal with the battery and more total airtime with efficient equipment on the long schedule. Ask players to name what carries over before confirming.",
+    "source": "https://store.steampowered.com/app/1399720/Antimatter_Dimensions/",
+    "checked": "2026-12-22"
+  }
+]
