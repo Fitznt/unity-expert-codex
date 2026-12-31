@@ -1,0 +1,39 @@
+name: Unity test case
+description: Share a Unity problem that someone else can reproduce.
+title: "[Unity] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue will be public. Use a minimal example and leave out private code, personal paths and project assets.
+        English and German are both welcome.
+  - type: input
+    id: editor
+    attributes:
+      label: Unity Editor version
+      placeholder: "6000.3.26f1"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Start with a small scene. Mention relevant packages, platform and project settings.
+      placeholder: |
+        1. Create a scene with a Rigidbody and a camera.
+        2. Move the body in FixedUpdate.
+        3. Follow it from LateUpdate.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include a measurement or a short observation if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: skill
+    attributes:
+      label: What did you try with Unity Expert?
+      description: Optionally share your prompt, skill version and the part of the answer that needs a better check.

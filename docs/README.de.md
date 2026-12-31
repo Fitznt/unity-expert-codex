@@ -1,0 +1,101 @@
+<a href="#quickstart"><img src="media/unity-expert.jpg" width="100%" alt="Unity Expert for Codex by Fitznt"></a>
+
+<p align="center"><strong>Fehlersuche und Spieldesign mit Codex.</strong><br>
+Finde Ruckler in deinem Unity-Projekt oder plane deinen nächsten Spieltest.</p>
+
+<p align="center">
+  <a href="https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/unity-expert-0.3.1-windows-x64.zip"><img src="media/windows.svg" height="39" alt="Windows-ZIP herunterladen, Version 0.3.1"></a>&nbsp;
+  <a href="#quickstart"><img src="media/setup.svg" height="39" alt="Quickstart"></a>
+</p>
+
+<p align="center"><a href="../README.md">English</a> &nbsp;·&nbsp; <a href="guide.md">Handbuch</a> &nbsp;·&nbsp; <a href="guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest">Releases</a></p>
+
+## Warum ruckelt das Spiel bei 72,7 FPS?
+
+> $unity-expert Unser Ziel sind 50 FPS. Welche Frames dauern zu lange und wo soll ich zuerst nachsehen?
+
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="media/frame-times-mobile.svg">
+  <img src="media/frame-times.svg" width="100%" alt="Fünf der 100 simulierten Messwerte liegen über 20 ms. Messung 51 dauert mit 65 ms am längsten.">
+</picture>
+</p>
+
+Bei 50 FPS bleiben **20 ms** pro Bild. Fünf Messungen liegen darüber. Messung **51** dauert **65 ms**, mehr als dreimal so lange wie vorgesehen. Stell den Moment im Unity Profiler nach, um herauszufinden, was die Zeit beansprucht.
+
+Die Grafik zeigt [synthetische Testdaten](../UnityExpertAgent/labs/customer-trial/frames.json). Der Analyzer berechnet die Werte aus einer exportierten Datei. Du kannst [das Beispiel nachrechnen](guide.md#replay-the-frame-chart) oder [eine eigene Szene aufnehmen](guide.md#capture-a-hierarchy-and-play-mode-frames).
+
+## Quickstart
+
+1. **Skill herunterladen.** Entpacke die [Windows-ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) mit dem fertigen Analyzer oder nimm den [Skill-Ordner](../UnityExpertAgent/skills/unity-expert) aus dem Quellcode.
+2. **Ordner kopieren.** Lege im Projektverzeichnis neben `Assets` den Pfad `.agents/skills/` an. Kopiere den ganzen Ordner `unity-expert` hinein. Danach muss `.agents/skills/unity-expert/SKILL.md` vorhanden sein.
+3. **Projekt in Codex öffnen.** Starte einen neuen Chat und probiere diese Frage aus.
+
+```text
+$unity-expert Welche Unity-Version und welche Version des Input Systems
+nutzt mein Projekt? Zeige mir die geprüften Dateien. Ändere nichts.
+```
+
+Im Beispielprojekt stehen Unity `6000.3.26f1` in `ProjectSettings/ProjectVersion.txt` und das Input System `1.20.0` in `Packages/packages-lock.json`. Dein Projekt kann andere Versionen verwenden.
+
+<details>
+<summary><strong>Brauche ich Rust, Python oder ein Editor-Paket?</strong></summary>
+
+Die Windows-ZIP enthält das fertige Rust-Programm. Die optionalen [Python-Skripte](guide.md#offline-lookup) helfen bei der lokalen Suche, beim Farbkontrast und beim Balancing. Das [Editor-Paket](../UnityExpertAgent/editor-package/package.json) exportiert die Hierarchie und die Zeitabstände im Play Mode. Der [MCP-Server](guide.md#connect-via-mcp) stellt zehn Werkzeuge bereit, die ein einzelnes Projekt auslesen.
+
+</details>
+
+## Was kann der schnellere Spieler tun, während er wartet?
+
+[![Ein Kletterer bietet ein Seil an. Seine Partnerin kann auch den längeren Weg durch das Tal nehmen.](media/climbers.png)](../UnityExpertAgent/skills/unity-expert/references/design-studio.md)
+
+> $unity-expert Mein Koop-Partner ist immer zuerst oben. Wie können wir zusammen klettern, wenn ich meinen Weg trotzdem selbst wählen will?
+
+**Probiert ein Seil aus.** Wer oben ankommt, kann eine Abkürzung einrichten. Der zweite Spieler entscheidet, ob er das Seil nutzt oder selbst weiterklettert. Tauscht vorher auf derselben Strecke die Rollen. Wartet immer dieselbe Rolle, prüft zuerst, von welcher Aktion die andere Person abhängt.
+
+**Beim Spieltest** vergleicht ihr die längste Wartezeit pro Durchgang. Fragt den zweiten Spieler, warum er seinen Weg gewählt hat. Wenn eine Person alle Entscheidungen trifft, hilft die gesparte Zeit wenig.
+
+[Zum Beispiel](../UnityExpertAgent/skills/unity-expert/references/design-cases.json#L110-L118) · [84 Spielanalysen](../UnityExpertAgent/skills/unity-expert/references/games) · [Eigenes Spielprofil](guide.md#what-the-skill-knows)
+
+## Weitere Fragen für dein Projekt
+
+<details>
+<summary><strong>Wo sind 2.000 meiner 8.000 NPCs geblieben?</strong></summary>
+
+Deaktiviere bei jedem vierten NPC die Komponente `Moving`. Wie viele findet eine Abfrage, die nur prüft, ob die Komponente vorhanden ist?
+
+| Abfrage | Ergebnis im Unity-Test |
+| --- | ---: |
+| `WithAll<Moving>()` | 6.000 aktiv |
+| `WithDisabled<Moving>()` | 2.000 pausiert |
+| `WithPresent<Moving>()` | 8.000 vorhanden |
+
+Die pausierten NPCs haben ihre Komponente behalten. Schau dir den [Testcode](../UnityExpertAgent/labs/archetypes/Assets/Editor/ArchetypeLab.cs#L67-L87) und die [Messungen](../UnityExpertAgent/skills/unity-expert/references/observations.md) an.
+
+</details>
+
+<details>
+<summary><strong>Warum zittert die Kamera bei gleichmäßiger Bewegung?</strong></summary>
+
+> $unity-expert Die Figur bewegt sich pro Physikschritt gleich weit. Zeig mir, wann das Spiel ihre Position ändert und wann die Kamera sie liest.
+
+Vergleiche bei identischem Bewegungsablauf die feste mit der mitlaufenden Kamera. Der [Leitfaden](../UnityExpertAgent/skills/unity-expert/references/simulation.md) zeigt, wie du Physikschritte mit der Bildausgabe abgleichst.
+
+</details>
+
+<details>
+<summary><strong>Warum spart ein Schadenspunkt einen ganzen Treffer?</strong></summary>
+
+Gegen 100 Lebenspunkte brauchst du bei 24 Schaden fünf Treffer, bei 25 Schaden vier. Prüfe mit dem [Balancing-Rechner](../UnityExpertAgent/skills/unity-expert/references/balance.md), bei welchen Werten sich die Zahl der nötigen Treffer ändert.
+
+</details>
+
+Im Projekt findest du [500 Unity-Prüfpunkte](../UnityExpertAgent/skills/unity-expert/references/CURRICULUM.md), [30 Designfälle](../UnityExpertAgent/skills/unity-expert/references/design-studio.md) und [Versuchsprotokolle](guide.md#reproduce-the-results). Die wichtigste Referenzversion ist Unity 6.3 LTS.
+
+## Neue Versionen mitbekommen
+
+Wähle **Watch → Custom → Releases** auf der [Projektseite](https://github.com/Fitznt/unity-expert-codex). Du hast einen reproduzierbaren Unity-Fehler? [Beschreibe einen kleinen Testfall](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) mit Unity-Version, Erwartung und tatsächlichem Ergebnis. Lass private Inhalte weg.
+
+---
+
+**Unity Expert for Codex by [Fitznt](https://github.com/Fitznt/unity-expert-codex)** · Auch für kommerzielle Spiele kostenlos. Für die Weitergabe gelten die [Lizenzbedingungen](../LICENSE).

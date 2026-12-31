@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="676" height="472" viewBox="0 0 676 472" role="img" aria-labelledby="name description">
+<title id="name">Why did a game running at 72.7 FPS stutter?</title>
+<desc id="description">Plotted from UnityExpertAgent/labs/customer-trial/frames.json. Five of 100 synthetic frame intervals exceed the 20 millisecond budget. Sample 51 takes 65 milliseconds.</desc>
+<defs>
+ <linearGradient id="base" x2="1" y2=".6"><stop stop-color="#161f2b"/><stop offset="1" stop-color="#0d131e"/></linearGradient>
+ <linearGradient id="bars" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#a8cfef"/><stop offset="1" stop-color="#507193"/></linearGradient>
+ <linearGradient id="hot" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffc38b"/><stop offset="1" stop-color="#f36537"/></linearGradient>
+ <linearGradient id="glow"><stop stop-color="#ff974b" stop-opacity="0"/><stop offset="1" stop-color="#ff974b" stop-opacity=".19"/></linearGradient>
+ <clipPath id="window"><rect x="73" y="86" width="570" height="246"/></clipPath>
+</defs>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif;fill:#f4f6fb}
+.mono{font-family:'Cascadia Mono',Consolas,monospace;font-size:20px;fill:#acbcd0}
+.key{font-size:20px;fill:#bcc9d9}
+.scan,.pulse{opacity:0}
+@media (prefers-reduced-motion:no-preference) {
+ .scan{animation:move 8s linear infinite}
+ .pulse{transform-origin:360.84px 104.5px;animation:mark 8s ease-out infinite}
+}
+@keyframes move{0%{opacity:0;transform:translateX(0)}5%{opacity:1}38%,62%{opacity:1;transform:translateX(286.84px)}89%{opacity:.9}95%,100%{opacity:0;transform:translateX(568px)}}
+@keyframes mark{0%,37%{opacity:0;transform:scale(.35)}38%{opacity:.95;transform:scale(.35)}55%,100%{opacity:0;transform:scale(2.25)}}
+</style>
+<rect width="676" height="472" fill="url(#base)" rx="16"/>
+<g transform="translate(30 47)">
+ <path d="M0 0h8l6-14 10 27 6-13h9" fill="none" stroke="#ff985e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="54" y="9" font-size="26" font-weight="650">Harbor.unity</text>
+ <text x="612" y="8" class="mono" text-anchor="end">50 FPS  /  20 ms budget</text>
+</g>
+<path d="M74 122H642" fill="none" stroke="#364356" stroke-width="1" /><text x="61" y="129" text-anchor="end" class="mono">60</text>
+<path d="M74 192H642" fill="none" stroke="#364356" stroke-width="1" /><text x="61" y="199" text-anchor="end" class="mono">40</text>
+<path d="M74 262H642" fill="none" stroke="#f8cb91" stroke-width="1.8" stroke-dasharray="6 6"/><text x="61" y="269" text-anchor="end" class="mono">20</text>
+<path d="M74 332H642" fill="none" stroke="#364356" stroke-width="1" /><text x="61" y="339" text-anchor="end" class="mono">0</text>
+<g stroke-width="3.86">
+ <path stroke="url(#bars)" d="M76.84 332V290M82.52 332V290M88.2 332V276M93.88 332V290M99.56 332V290M105.24 332V290M110.92 332V290M116.6 332V290M122.28 332V290M127.96 332V290M133.64 332V290M139.32 332V290M145 332V290M150.68 332V290M156.36 332V290M162.04 332V290M167.72 332V290M173.4 332V262M179.08 332V290M184.76 332V290M190.44 332V290M196.12 332V290M201.8 332V290M213.16 332V290M218.84 332V290M224.52 332V290M230.2 332V290M235.88 332V276M241.56 332V290M247.24 332V290M252.92 332V290M258.6 332V290M264.28 332V290M269.96 332V290M275.64 332V290M287 332V290M292.68 332V276M298.36 332V290M304.04 332V290M309.72 332V290M315.4 332V290M321.08 332V290M326.76 332V290M332.44 332V290M338.12 332V290M343.8 332V290M349.48 332V290M355.16 332V290M366.52 332V290M372.2 332V290M377.88 332V290M383.56 332V290M389.24 332V290M394.92 332V290M400.6 332V290M406.28 332V290M411.96 332V290M417.64 332V290M423.32 332V290M429 332V290M434.68 332V290M440.36 332V290M446.04 332V290M451.72 332V290M457.4 332V290M463.08 332V276M468.76 332V290M474.44 332V290M485.8 332V290M491.48 332V262M497.16 332V290M502.84 332V276M508.52 332V290M514.2 332V290M519.88 332V276M525.56 332V290M531.24 332V290M536.92 332V290M542.6 332V290M548.28 332V276M559.64 332V290M565.32 332V290M571 332V290M576.68 332V290M582.36 332V290M588.04 332V276M593.72 332V290M599.4 332V290M605.08 332V290M610.76 332V290M616.44 332V290M622.12 332V262M627.8 332V290M633.48 332V290M639.16 332V290"/>
+ <path stroke="url(#hot)" d="M207.48 332V244.5M281.32 332V192M360.84 332V104.5M480.12 332V244.5M553.96 332V244.5"/>
+</g>
+<g clip-path="url(#window)"><g class="scan"><rect x="-22" y="82" width="96" height="250" fill="url(#glow)"/><path d="M74 84V332" stroke="#ffd398" stroke-width="2"/></g></g>
+<circle class="pulse" cx="360.84" cy="104.5" r="13" fill="none" stroke="#ff8f54" stroke-width="2"/>
+<circle cx="360.84" cy="104.5" r="6" fill="#ffb16b" stroke="#ffddbb" stroke-width="2"/>
+<text x="382.84" y="113.5" font-size="26" font-weight="650" style="fill:#ffb276">65 ms<tspan dx="14" class="mono">#51</tspan></text>
+<text class="mono" x="74" y="106">ms</text>
+<g><text x="84.5" y="406" font-size="31" font-weight="650" text-anchor="middle" >72.7</text><text x="84.5" y="440" text-anchor="middle" class="key">Effective FPS</text>
+<text x="253.5" y="406" font-size="31" font-weight="650" text-anchor="middle" style="fill:#ffac70">5 / 100</text><text x="253.5" y="440" text-anchor="middle" class="key">Over 20 ms</text><path stroke="#354254" d="M169 382v54"/>
+<text x="422.5" y="406" font-size="31" font-weight="650" text-anchor="middle" >20 ms</text><text x="422.5" y="440" text-anchor="middle" class="key">P95</text><path stroke="#354254" d="M338 382v54"/>
+<text x="591.5" y="406" font-size="31" font-weight="650" text-anchor="middle" >40 ms</text><text x="591.5" y="440" text-anchor="middle" class="key">P99</text><path stroke="#354254" d="M507 382v54"/></g>
+</svg>

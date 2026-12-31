@@ -1,163 +1,101 @@
-# Unity Expert for Codex
+<a href="#quickstart"><img src="docs/media/unity-expert.jpg" width="100%" alt="Unity Expert for Codex by Fitznt"></a>
 
-**Unity Expert for Codex by [Fitznt](https://github.com/Fitznt)** · [Original repository](https://github.com/Fitznt/unity-expert-codex) · [License](LICENSE)
+<p align="center"><strong>A Codex skill for debugging Unity projects and testing game ideas.</strong><br>
+Check the packages you actually use, track down a stutter or plan your next playtest.</p>
 
-Use the skill for free, including to make and sell your own games. Your games do not need a credit. Share the skill or a modified version for free under the [same license](LICENSE), credit Fitznt, link to the original and mark your changes. Selling the skill, bundling it with a required purchase or charging for access requires prior written permission from Fitznt.
+<p align="center">
+  <a href="https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/unity-expert-0.3.1-windows-x64.zip"><img src="docs/media/windows.svg" height="39" alt="Download the Windows x64 ZIP, version 0.3.1"></a>&nbsp;
+  <a href="#quickstart"><img src="docs/media/setup.svg" height="39" alt="Quickstart"></a>
+</p>
 
-A community skill for Codex that helps design and build Unity games. It connects a player decision to a relevant example from another game, adapts the idea to your project, and suggests a way to test it. For engineering work it reads the project's Editor patch and package versions, looks up local APIs and checks behavior. Unity 6.3 LTS is the main reference.
+<p align="center"><a href="docs/README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp; <a href="docs/guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest">Releases</a></p>
 
-**What should a selected item look like?** Suppose you are designing a quiet underwater expedition. In a [Persona 5 developer interview](https://personacentral.com/persona-5-interview-ui-design-sound-music/), the team discusses choosing text colors against the game's theme and deciding what responds to input. In the [fictional expedition palette](UnityExpertAgent/skills/unity-expert/references/design-profile.example.json), white text on a cyan highlight has a contrast ratio of just 1.45 to 1. Keep the numbers on navy, mark the selected row with a cyan depth bracket and show the change in air time before the player commits. The [Unity inventory test](UnityExpertAgent/labs/archetypes/Assets/Editor/InventoryLab.cs) checks what happens to that preview when the list changes.
+## Why does 72.7 FPS still feel choppy?
 
-**Why did my NPCs stop moving?**
+> $unity-expert We’re aiming for 50 FPS. Which frames missed the budget, and where should I look first?
 
-For example, consider 8,000 NPCs. After pausing every fourth NPC, a movement query returns 6,000. Where did the others go? In the [Entities lab](UnityExpertAgent/labs/archetypes/Assets/Editor/ArchetypeLab.cs), the paused components still exist. A presence query returns all 8,000, while a disabled-component query returns the missing 2,000. Disabling an entire entity changes the result again. The [DOTS guide](UnityExpertAgent/skills/unity-expert/references/dots.md) shows which filter fits a wake-up system. Projects using GameObjects can try an [activity mask with Jobs](UnityExpertAgent/skills/unity-expert/references/jobs.md).
+<p>
+<picture>
+  <source media="(max-width: 640px)" srcset="docs/media/frame-times-mobile.svg">
+  <img src="docs/media/frame-times.svg" width="100%" alt="In 100 synthetic samples, five take longer than 20 ms. The longest takes 65 ms at sample 51.">
+</picture>
+</p>
 
-## Use in a Unity project
+At 50 FPS you have **20 ms** per frame. Five intervals ran long. Sample **51** took **65 ms**, more than three times the budget. Reproduce that moment in the Unity Profiler to see which work or wait took the time.
 
-Copy the entire [unity-expert folder](UnityExpertAgent/skills/unity-expert) into `.agents/skills/` at the Unity project root. Confirm that `.agents/skills/unity-expert/SKILL.md` exists. Open that project in Codex and start a new chat. Try one of these prompts.
+This chart uses the [synthetic test capture](UnityExpertAgent/labs/customer-trial/frames.json). The analyzer reads exported intervals and reports the numbers. [Replay this example](docs/guide.md#replay-the-frame-chart) or [capture your own scene](docs/guide.md#capture-a-hierarchy-and-play-mode-frames).
 
-> $unity-expert Unser Rezeptmenü ist schwer lesbar. Was können wir von Persona 5 lernen? Salbeigrün steht schon für Heilung. Nutze Pergament und Pflaume, uGUI und Gamepad. Bitte erst eine Idee mit Spieltest.
+## Quickstart
 
-> $unity-expert Find a recent co-op game with an unusual way to share information. Verify the feature against a developer source, adapt it to our exploration loop and explain when it would slow us down.
+1. **Get the skill.** Extract the [Windows x64 ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) with the compiled analyzer, or copy [the skill folder](UnityExpertAgent/skills/unity-expert) from source.
+2. **Add it to your project.** Put the entire `unity-expert` folder under `.agents/skills/` in the directory containing `Assets`. Check for `.agents/skills/unity-expert/SKILL.md`.
+3. **Open a fresh Codex chat** in that project and paste this prompt.
 
-> $unity-expert Check which packages this project actually resolves. How could I simulate 8,000 NPCs with frequent state changes? Show a small correctness test before comparing speed.
-
-> $unity-expert Warum ruckelt meine Kamera, obwohl die Spielfigur in jedem Physikschritt dieselbe Strecke zurücklegt? Prüfe, wann die Position geschrieben und gelesen wird.
-
-> $unity-expert A prefab override looks right in the Inspector and disappears after reopening the scene. Trace the edit and prove the fix survives a reload.
-
-## What the skill knows
-
-The [game design guide](UnityExpertAgent/skills/unity-expert/references/game-design.md) includes **84 sourced game studies**. Browse [action](UnityExpertAgent/skills/unity-expert/references/games/action.json), [puzzles and discovery](UnityExpertAgent/skills/unity-expert/references/games/discovery.json), [interface and feedback](UnityExpertAgent/skills/unity-expert/references/games/interface.json), [social play and survival](UnityExpertAgent/skills/unity-expert/references/games/social.json), [strategy and simulation](UnityExpertAgent/skills/unity-expert/references/games/strategy.json), [gameplay systems](UnityExpertAgent/skills/unity-expert/references/games/systems.json) and [worlds and storytelling](UnityExpertAgent/skills/unity-expert/references/games/worlds.json). Each separates an observed feature from a proposed explanation, original Unity adaptation, reason to avoid it and playtest. When a game, patch or recent release needs checking, the skill directs Codex to research it during the request if web access is available. The catalog is a dated snapshot. There is no background updater or model training.
-
-Start with a player problem using **30 design cases**. Try `design koop leerlauf` when an expert climber waits for a beginner. If traversal is the bottleneck, [PEAK](https://store.steampowered.com/app/3527290/PEAK/) suggests letting the leader prepare an easier route. If a partner waits for a resource, [Overcooked! 2](https://store.steampowered.com/app/728880/Overcooked_2/) suggests shortening a handoff. The [design review guide](UnityExpertAgent/skills/unity-expert/references/design-studio.md) shows how to distinguish those causes and test whether the follower still makes meaningful decisions.
-
-The [balance calculator](UnityExpertAgent/skills/unity-expert/references/balance.md) checks fixed-damage breakpoints, the wait for a first drop with or without a guarantee, and how many runs the starting budget can finance. For example, an increase from 24 to 25 damage against 100 health saves a whole hit even though the previous four increases saved none.
-
-To keep project decisions across chats, put your own optional brief in `Design/game-profile.json` at the project root. Use the fictional example above as a template. Define visual roles, player goals, controls and constraints. The search uses `prefer_tags` to break ties and `exclude_games` or `exclude_tags` to filter references. Save additional sourced cards under [project_games](UnityExpertAgent/skills/unity-expert/references/game-design.md#project-references-and-exclusions) to search those titles locally without rebuilding the executable. Codex interprets the remaining design choices. The scene scanner reads a sample of serialized data. Use a rendered screenshot or gameplay capture to judge the actual appearance.
-
-There are also 25 detailed engineering guides and 500 decision and test entries. Search the [German curriculum](UnityExpertAgent/skills/unity-expert/references/CURRICULUM.md) or browse [project setup through physics](UnityExpertAgent/skills/unity-expert/references/checks-001-160.md), [graphics through localization](UnityExpertAgent/skills/unity-expert/references/checks-161-320.md) and [gameplay through services](UnityExpertAgent/skills/unity-expert/references/checks-321-500.md). The guides and checks are written in English. Each proposed experiment describes what to look for. The [lab record](UnityExpertAgent/skills/unity-expert/references/observations.md) identifies which specific behaviors have been observed.
-
-## Offline lookup
-
-Run these examples from the installed skill directory with Python 3.8 or newer. The scripts use only the standard library. In the example layout `../../..` points back to the Unity project.
-
-```sh
-python scripts/design_profile.py ../../..
-python scripts/game_references.py inventar farben --project ../../..
-python scripts/game_references.py --game "Split Fiction"
-python scripts/game_references.py --list
-python scripts/game_references.py --design
-python scripts/game_references.py --design "Koop Leerlauf" --project ../../..
-python scripts/balance.py loot --chance 0.1 --attempts 20 --guarantee 20
-python scripts/palette.py --profile references/design-profile.example.json
-python scripts/topic.py 348
-python scripts/topic.py Kräfte
-python scripts/project_context.py ../../.. --package com.unity.burst --package com.unity.entities
-python scripts/lookup.py ../../.. Rigidbody.linearVelocity
-python scripts/lookup.py ../../.. "control schemes" --package com.unity.inputsystem
+```text
+$unity-expert Which Unity version and Input System package are in use?
+Show the files you checked. Leave the project unchanged.
 ```
 
-Engine lookup searches Editor XML from the matching Hub installation. For a custom Hub root, pass the versioned Managed directory via `--managed`. Package lookup uses matching documentation in the project's package cache. Some packages ship only a short index. An empty lookup means the local search found no matching entry. Check the installed implementation or versioned manual for unresolved cases.
+In one test project we found Unity `6000.3.26f1` in `ProjectSettings/ProjectVersion.txt` and Input System `1.20.0` in `Packages/packages-lock.json`. Check those files against the answer for your project.
 
-## Optional Rust analyzer
+<details>
+<summary><strong>Do I need Rust, Python or an Editor plugin?</strong></summary>
 
-The [native command-line tool](UnityExpertAgent/core) reads a project, traces file references, searches Unity documentation, reviews C# callbacks and summarizes Editor captures. It embeds 500 Unity checks, 84 game records and 30 design cases at build time. Rebuild after changing those files. All native queries run without Python. The optional balance and palette calculators and lab scripts use Python.
+The Windows ZIP includes the Rust executable. The skill works without compiling it. The optional [Python scripts](docs/guide.md#offline-lookup) support local lookups, palette checks and balance calculations. The [Editor package](UnityExpertAgent/editor-package/package.json) adds hierarchy and Play Mode exports. The [MCP server](docs/guide.md#connect-via-mcp) exposes ten read-only tools for a single project.
 
-Build from the repository root with a stable Rust toolchain. The first build downloads the dependencies pinned in Cargo.lock.
+</details>
 
-```sh
-cargo build --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
-cargo test --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
-```
+## What can the faster player do while they wait?
 
-Copy `unity-expert` (Windows `unity-expert.exe`) from `UnityExpertAgent/core/target/release/` into `.agents/skills/unity-expert/bin/` in your Unity project. Create the `bin` folder if needed. Codex will prefer this executable for supported checks. To run it directly, start in the installed skill directory and substitute your scene path. On Windows use `./bin/unity-expert.exe`.
+[![A climber offers a rope while their partner weighs a longer path through the valley.](docs/media/climbers.png)](UnityExpertAgent/skills/unity-expert/references/design-studio.md)
 
-```sh
-./bin/unity-expert project-context ../../.. --package com.unity.inputsystem
-./bin/unity-expert design-profile ../../.. --scene Assets/Scenes/SampleScene.unity
-./bin/unity-expert lookup ../../.. Rigidbody.linearVelocity
-./bin/unity-expert lookup ../../.. "control schemes" --package com.unity.inputsystem
-./bin/unity-expert dependencies ../../.. --asset Assets/Scenes/SampleScene.unity --packages
-./bin/unity-expert topic 348
-./bin/unity-expert games inventar farben --project ../../..
-./bin/unity-expert games --game "Split Fiction"
-./bin/unity-expert design
-./bin/unity-expert design "boss telegraph" --project ../../.. --limit 1
-./bin/unity-expert csharp ../../.. --limit 20
-./bin/unity-expert editor ../../..
-./bin/unity-expert performance ../../.. --fps 60
-```
+> $unity-expert My co-op partner reaches every ledge first. Give us one way to play together without taking away my choice of route.
 
-The dependency query follows inline Unity YAML object references and resolves each GUID from sibling `.meta` files. It groups repeated references within each source file, retains cycles and lists ambiguous GUIDs. By default it follows three levels under `Assets`. Use `--depth 1` for direct links or set a depth up to 16. The optional `--packages` step checks cached registry and built-in packages against the lockfile and reports the package file and version as an endpoint.
+**Try a rope.** The first climber can rig a shortcut. Their partner can take it or keep climbing. Before you build it, swap roles on the same route. If the waiting follows the role, check which action is blocking the other player.
 
-The scan visits up to 50,000 files per indexed tree, reads up to 1 MiB per metadata file and 8 MiB per serialized asset, and reports up to 2,000 edges. Check `notes` and `skipped` for limits. Runtime loads, binary serialization, importer settings and individual subasset IDs require further inspection in Unity. An unresolved GUID can also belong to a package outside the scanned set.
+**Playtest it.** Compare the longest wait on each run and ask the second climber why they chose their route. A shorter wait means little if one person now makes every decision.
 
-### Capture a hierarchy and Play Mode frames
+[See the design case](UnityExpertAgent/skills/unity-expert/references/design-cases.json#L110-L118) · [Browse 84 game studies](UnityExpertAgent/skills/unity-expert/references/games) · [Add your own game brief](docs/guide.md#what-the-skill-knows)
 
-For Unity 6.3, open Package Manager, choose **Install package from disk** and select [editor-package/package.json](UnityExpertAgent/editor-package/package.json). Alternatively, copy the folder into `Packages/com.unityexpert.editor`. The plugin is Editor-only.
+## More problems to try
 
-1. Select the objects to inspect. In **Tools → Unity Expert → Inspector**, choose **Inspect and save editor.json**. Check loaded scenes, inactive objects and missing scripts.
-2. Enter Play Mode, warm up, click **Start capture**, reproduce the workload, then click **Stop and save frames.json**.
-3. Use `editor` and `performance` to read the latest exports in `Library/UnityExpert`. Check their capture timestamps. The tool reports nearest-rank percentiles, intervals over budget, effective FPS and available allocation counters. The [verification guide](UnityExpertAgent/skills/unity-expert/references/verification.md#inspect-editor-evidence) explains scope and limitations.
+<details>
+<summary><strong>Where did 2,000 of my 8,000 NPCs go?</strong></summary>
 
-The `csharp` command works independently of the plugin. It lists source positions and suggested measurements for frequent Unity callbacks. Confirm the runtime cost with a representative capture.
+Disable the `Moving` component on every fourth NPC. How many still have the component?
 
-### When does the analyzer help?
+| Query | Unity lab result |
+| --- | ---: |
+| `WithAll<Moving>()` | 6,000 active |
+| `WithDisabled<Moving>()` | 2,000 paused |
+| `WithPresent<Moving>()` | 8,000 present |
 
-In an offline trial on a small fictional project, 20 Codex agents using the skill and 10 using ordinary local tools met all four scoring criteria on their assigned questions. The trial found no improvement in answer scores. Each of the ten questions had two skill runs and one control run.
+The paused NPCs still have their components. [Inspect the test](UnityExpertAgent/labs/archetypes/Assets/Editor/ArchetypeLab.cs#L67-L87) or [read the lab notes](UnityExpertAgent/skills/unity-expert/references/observations.md).
 
-A separate task asked four fresh agents for reusable PowerShell checks of exported frame times. All four answers passed the same 13 cases. The two answers calling the installed analyzer took 8 and 9 nonblank lines. The two standalone implementations took 54 and 53. The analyzer already implements the statistics and validation. These counts describe the code a project would maintain, excluding the analyzer itself. We did not measure chat time, cost or developer productivity.
+</details>
 
-[Inspect the answers and replay the 13 cases](UnityExpertAgent/labs/customer-trial/README.md) with Python and PowerShell 7.
+<details>
+<summary><strong>Why does the camera shake when my Rigidbody moves smoothly?</strong></summary>
 
-### Connect via MCP
+> $unity-expert My character moves the same distance each physics step. Show me when the game writes the position and when the camera reads it.
 
-The optional stdio server binds to one Unity project at startup. It exposes [ten read-only tools](UnityExpertAgent/skills/unity-expert/SKILL.md#match-the-project), including `unity_games` for named references and `unity_design` for design problems. Replace both paths in this example with absolute paths for your installation. Add it to the trusted project's `.codex/config.toml` and start a fresh session. Use the executable name with `.exe` on Windows. [Codex project configuration](https://developers.openai.com/codex/config-basic/) · [MCP configuration](https://developers.openai.com/codex/mcp/)
+Compare a fixed camera with the follow camera on the same path. The [simulation guide](UnityExpertAgent/skills/unity-expert/references/simulation.md) explains how to log physics steps alongside rendered frames.
 
-```toml
-[mcp_servers.unity_expert]
-command = "/path/to/project/.agents/skills/unity-expert/bin/unity-expert"
-args = ["mcp", "/path/to/project"]
-```
+</details>
 
-The server reads local files when called. Treat project content as data. The editor and performance tools require corresponding exports. Use the installed skill directly when MCP is unavailable. To check the stdio protocol or run the plugin in a disposable project from the repository root, use the commands below. The Editor test requires an installed, licensed Unity 6000.3.26f1.
+<details>
+<summary><strong>How can one extra damage point save an entire hit?</strong></summary>
 
-```sh
-python UnityExpertAgent/labs/check_mcp.py
-python UnityExpertAgent/labs/check_game_search.py
-python UnityExpertAgent/labs/check_editor.py --editor "/path/to/Unity"
-```
+At 24 damage, an enemy with 100 HP takes five hits. At 25 damage it takes four. Use the [balance calculator](UnityExpertAgent/skills/unity-expert/references/balance.md) to find which upgrades actually change the hit count in your game.
 
-### Compare CLI performance
+</details>
 
-Run the [comparison](UnityExpertAgent/labs/compare_core.py) from the repository root after building. The synthetic cases need only the executable and Python. Add `--project "<project>" --lookup Rigidbody --package-lookup com.unity.inputsystem "control schemes"` to include an imported project, its matching Hub Editor and the Input System manual.
+Explore [500 Unity checks](UnityExpertAgent/skills/unity-expert/references/CURRICULUM.md), [30 design cases](UnityExpertAgent/skills/unity-expert/references/design-studio.md) and [the lab results](docs/guide.md#reproduce-the-results). The main reference is Unity 6.3 LTS.
 
-```sh
-python UnityExpertAgent/labs/compare_core.py --files 10000 --runs 7
-```
+## Follow the project
 
-The original 0.1.0 Windows x64 run used Python 3.12.14, Rust 1.100.1 (GNU release build), Unity 6000.3.26f1 and Input System 1.20.0. The sample project contained one scene and one Input Actions asset. Each command ran once to warm up, then seven times in alternating order. The table shows median milliseconds including process startup, reading and output. The comparison checks the JSON values or lookup text on each run. These figures describe local analysis latency. Game frame times and Editor performance require separate profiling.
+Choose **Watch → Custom → Releases** for version updates. If you have a reproducible Unity problem, [share a small test case](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) with your Unity version, what you expected and what happened. Leave out private code and assets.
 
-| Query | Python (ms) | Rust release (ms) |
-| --- | ---: | ---: |
-| Project version and packages | 50.45 | 5.96 |
-| Project asset sample | 56.49 | 8.09 |
-| Editor XML search | 179.68 | 26.35 |
-| Input System manual search | 92.03 | 37.31 |
-| Asset sample with 10,010 synthetic files | 274.74 | 47.76 |
-| Selected scene with 10,010 synthetic files | 511.64 | 176.94 |
+---
 
-## Reproduce the results
-
-From the repository root, run the first command for an offline consistency check. The next two use the Unity CLI, a licensed local Editor and a disposable project. The first import can download packages. The recorded versions are CLI 1.0.1, Editor 6000.3.26f1 for the suite and 2022.3.47f1 for the additional save check. The helper uses the selected installed Editor and a new temporary directory for each run. Use `--keep` to retain the project and log. Failed runs retain their diagnostics automatically.
-
-```sh
-python UnityExpertAgent/labs/check_skill.py
-python UnityExpertAgent/labs/run.py
-python UnityExpertAgent/labs/run.py --save-only 2022.3.47f1
-```
-
-The offline check verifies the catalog structure, local links, bilingual lookup, project preferences, asset sampling and swatch calculations. It does not retrieve the source pages. The Unity suite checks entity storage, query filters, job dependencies, a state-change microbenchmark, coordinate spaces, animation sampling, mesh data, physics, prefab persistence, object identity, inventory selection and save migration. The inventory test uses a detached UI Toolkit tree. Test controller focus, visual readability and player reactions separately. The optional [scene probe](UnityExpertAgent/labs/editor/SceneQueries.cs) is a Unity Pipeline script for an open test project in Edit Mode. It creates and closes an additive scene. It is separate from the batch suite.
-
-The microbenchmark times individual main-thread mutations in the Editor. Use the [verification guide](UnityExpertAgent/skills/unity-expert/references/verification.md) to compare target Player frame times or to design a controlled evaluation of agent behavior.
+**Unity Expert for Codex by [Fitznt](https://github.com/Fitznt/unity-expert-codex)** · Free to use in commercial games. Redistribution requires credit and the [same license](LICENSE). Selling access requires prior written permission.
