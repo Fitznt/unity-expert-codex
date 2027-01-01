@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONUTF8: '1'
+
+jobs:
+  offline:
+    name: Skill and Camera Lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Check skill content, local links, design cases and balance
+        run: python UnityExpertAgent/labs/check_skill.py
+      - name: Verify the recorded camera motion
+        run: python examples/CameraLab/check_samples.py docs/media/camera-samples.csv
+      - name: Compare the downloadable project with its source
+        run: python UnityExpertAgent/labs/check_camera_zip.py
+
+  rust:
+    name: Rust and CLI (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run Rust unit tests
+        run: cargo +stable test --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
+      - name: Build the CLI for the integration checks
+        run: cargo +stable build --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
+      - name: Compare game search and design cases with Python
+        run: python UnityExpertAgent/labs/check_game_search.py
+      - name: Compare project analysis and verify asset dependencies
+        run: python UnityExpertAgent/labs/compare_core.py --runs 1 --files 100
+      - name: Exercise the MCP server
+        run: python UnityExpertAgent/labs/check_mcp.py
+      - name: Replay the PowerShell frame analysis cases
+        run: python UnityExpertAgent/labs/customer-trial/replay.py
+
+  installer:
+    name: Windows installer
+    runs-on: windows-2025
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Download the release pinned in install.ps1
+        shell: pwsh
+        run: |
+          $uri = 'https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/unity-expert-0.3.1-windows-x64.zip'
+          Invoke-WebRequest -Uri $uri -OutFile release.zip -TimeoutSec 60 -MaximumRetryCount 2
+      - name: Check archive integrity, installation and local edits
+        shell: pwsh
+        run: ./UnityExpertAgent/labs/check_install.ps1 -ArchivePath ./release.zip

@@ -186,6 +186,35 @@ The original 0.1.0 Windows x64 run used Python 3.12.14, Rust 1.100.1 (GNU releas
 
 ## Reproduce the results
 
+The [CI workflow](../.github/workflows/ci.yml) runs on branch pushes and pull requests. You can also start it from [GitHub Actions](https://github.com/Fitznt/unity-expert-codex/actions/workflows/ci.yml). Open a failed job and expand the first failing step to see the input or assertion that failed.
+
+| Job | What it checks |
+| --- | --- |
+| Skill and Camera Lab | Local links, design cases, balance, the 451 recorded camera samples and the contents of the downloadable project |
+| Rust and CLI on Linux and Windows | Rust unit tests, Python and Rust output comparisons, asset dependencies, MCP requests and the PowerShell frame analysis cases |
+| Windows installer | A clean installation from the pinned release ZIP, corrupt archives and preservation of local edits |
+
+The CLI checks build the executable from the checked-out source with `Cargo.lock`. The installer job downloads the published Windows ZIP separately. The Unity Editor runs described below stay local and require a licensed installation.
+
+<details>
+<summary>Run the content and CLI checks locally</summary>
+
+Start at the repository root with Git, Python 3.12, stable Rust via rustup and PowerShell 7 on your path. Cargo may need to download the locked dependencies on the first run. The ZIP check compares the files in the download with the Git index. Stage any intended project changes before rebuilding the ZIP.
+
+```sh
+python UnityExpertAgent/labs/check_skill.py
+python examples/CameraLab/check_samples.py docs/media/camera-samples.csv
+python UnityExpertAgent/labs/check_camera_zip.py
+cargo +stable test --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
+cargo +stable build --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
+python UnityExpertAgent/labs/check_game_search.py
+python UnityExpertAgent/labs/compare_core.py --runs 1 --files 100
+python UnityExpertAgent/labs/check_mcp.py
+python UnityExpertAgent/labs/customer-trial/replay.py
+```
+
+</details>
+
 For the follow camera experiment, [download Camera Lab](../examples/CameraLab.zip?raw=true) and follow its [recording check](../examples/CameraLab/README.md#verify-a-recording). The sample records positions in Play Mode and builds the replay from that run. Compare the exported CSV to the [original recording](media/camera-samples.csv).
 
 <details>
@@ -206,12 +235,11 @@ To test the installer offline on Windows x64, run the following command from the
 ./UnityExpertAgent/labs/check_install.ps1 -ArchivePath 'C:\Downloads\unity-expert-0.3.1-windows-x64.zip'
 ```
 
-When publishing a new Windows build, update the version and ZIP checksum in [install.ps1](../install.ps1), test it and publish that commit first. Then update the commit ID, installer SHA-256 and release links in both READMEs and this guide. Hash the raw file served by GitHub so local line endings do not affect the result.
+When publishing a new Windows build, update the version and ZIP checksum in [install.ps1](../install.ps1) and the installer job's download URL in [CI](../.github/workflows/ci.yml). Test and publish that commit first. Then update the commit ID, installer SHA-256 and release links in both READMEs and this guide. Hash the raw file served by GitHub so local line endings do not affect the result.
 
-From the repository root, run the first command for an offline consistency check. The next two use the Unity CLI, a licensed local Editor and a disposable project. The first import can download packages. The recorded versions are CLI 1.0.1, Editor 6000.3.26f1 for the suite and 2022.3.47f1 for the additional save check. The helper uses the selected installed Editor and a new temporary directory for each run. Use `--keep` to retain the project and log. Failed runs retain their diagnostics automatically.
+These two commands use the Unity CLI, a licensed local Editor and a disposable project. The first import can download packages. The recorded versions are CLI 1.0.1, Editor 6000.3.26f1 for the suite and 2022.3.47f1 for the additional save check. The helper uses the selected installed Editor and a new temporary directory for each run. Use `--keep` to retain the project and log. Failed runs retain their diagnostics automatically.
 
 ```sh
-python UnityExpertAgent/labs/check_skill.py
 python UnityExpertAgent/labs/run.py
 python UnityExpertAgent/labs/run.py --save-only 2022.3.47f1
 ```
