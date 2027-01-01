@@ -53,9 +53,36 @@ Die Grafik zeigt [synthetische Testdaten](../UnityExpertAgent/labs/customer-tria
 
 ## Quickstart
 
-1. **Skill herunterladen.** Entpacke die [Windows-ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) mit dem fertigen Analyzer oder nimm den [Skill-Ordner](../UnityExpertAgent/skills/unity-expert) aus dem Quellcode.
-2. **Ordner kopieren.** Lege im Projektverzeichnis neben `Assets` den Pfad `.agents/skills/` an. Kopiere den ganzen Ordner `unity-expert` hinein. Danach muss `.agents/skills/unity-expert/SKILL.md` vorhanden sein.
-3. **Projekt in Codex öffnen.** Starte einen neuen Chat und probiere diese Frage aus.
+**Windows x64 · Ein PowerShell-Befehl**
+
+Öffne PowerShell im Unity-Projektordner, in dem `Assets`, `Packages` und `ProjectSettings` liegen. Kopiere den ganzen Block und füge ihn auf einmal ein.
+
+```powershell
+& {
+    $repo = 'https://raw.githubusercontent.com/Fitznt/unity-expert-codex'
+    $commit = 'd0a368279d8badfc98b0df930bfc5c958e50bdd8'
+    $sha256 = 'B1A67B54551E4EB215C346195314B8969024C121212C938B42C4DBC32248C3C1'
+    $url = "$repo/$commit/install.ps1"
+    $script = (Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri $url).RawContentStream
+    $script.Position = 0
+    if ((Get-FileHash -InputStream $script -Algorithm SHA256).Hash -ne $sha256) {
+        throw 'Installer checksum mismatch'
+    }
+    & ([scriptblock]::Create([Text.Encoding]::UTF8.GetString($script.ToArray())))
+}
+```
+
+Der Befehl prüft den [Installer](https://github.com/Fitznt/unity-expert-codex/blob/d0a368279d8badfc98b0df930bfc5c958e50bdd8/install.ps1) und die ZIP für v0.3.1 mit SHA-256. Er legt den Skill samt Rust-Analyzer in diesem Projekt unter `.agents/skills/unity-expert/` ab. Vorhandene Installationen bleiben unverändert. [Updates und Offline-Installation](guide.md#use-in-a-unity-project)
+
+<details>
+<summary><strong>Manuell aus der ZIP oder dem Quellcode installieren</strong></summary>
+
+1. Entpacke die [Windows-ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) mit dem fertigen Analyzer oder nimm den [Skill-Ordner](../UnityExpertAgent/skills/unity-expert) aus dem Quellcode.
+2. Lege im Projektordner neben `Assets` den Pfad `.agents/skills/` an. Kopiere den ganzen Ordner `unity-expert` hinein. Prüfe, ob `.agents/skills/unity-expert/SKILL.md` vorhanden ist.
+
+</details>
+
+**Starte einen neuen Codex-Chat** in diesem Projekt und probiere diese Frage aus.
 
 ```text
 $unity-expert Welche Unity-Version und welche Version des Input Systems

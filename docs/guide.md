@@ -38,9 +38,19 @@ For example, consider 8,000 NPCs. After pausing every fourth NPC, a movement que
 
 ## Use in a Unity project
 
-The [Windows x64 release](https://github.com/Fitznt/unity-expert-codex/releases/latest) includes the compiled analyzer, a German quick start and the optional Editor package. If you prefer to work from source, follow the instructions below.
+**Windows x64.** Run the [Quickstart command](../README.md#quickstart) in Windows PowerShell 5.1 or PowerShell 7 from the folder containing `Assets`, `Packages/manifest.json` and `ProjectSettings/ProjectVersion.txt`. It verifies the SHA-256 of a specific [installer revision](https://github.com/Fitznt/unity-expert-codex/blob/d0a368279d8badfc98b0df930bfc5c958e50bdd8/install.ps1) before running it. The installer checks the [v0.3.1 ZIP](https://github.com/Fitznt/unity-expert-codex/releases/tag/v0.3.1) before extraction. It installs only the skill and its compiled analyzer. It leaves Unity packages, Editor settings and `.codex` alone.
 
-Copy the entire [unity-expert folder](../UnityExpertAgent/skills/unity-expert) into `.agents/skills/` at the Unity project root. Confirm that `.agents/skills/unity-expert/SKILL.md` exists. Open that project in Codex and start a new chat. Try one of these prompts.
+**Updates.** A second run leaves the existing skill in place. To upgrade, move your current `.agents/skills/unity-expert/` outside `.agents/skills/` as a backup. Install the desired release and compare your edits before copying them back. If a folder is missing `SKILL.md`, inspect it before moving it. The installer stops when it finds a partial installation.
+
+**Offline on Windows.** Save the installer and matching ZIP above on your machine. Run this from the Unity project root, replacing the example paths. The same ZIP checksum applies.
+
+```powershell
+& 'C:\Downloads\install.ps1' -ArchivePath 'C:\Downloads\unity-expert-0.3.1-windows-x64.zip'
+```
+
+**Manual setup.** Extract the [Windows release](https://github.com/Fitznt/unity-expert-codex/releases/latest) or use the [skill folder from source](../UnityExpertAgent/skills/unity-expert). Copy the entire `unity-expert` folder into `.agents/skills/` at the Unity project root. The release includes the optional Editor package separately.
+
+After setup, confirm that `.agents/skills/unity-expert/SKILL.md` exists. Open that project in Codex and start a new chat. Try one of these prompts.
 
 > $unity-expert Unser Rezeptmenü ist schwer lesbar. Was können wir von Persona 5 lernen? Salbeigrün steht schon für Heilung. Nutze Pergament und Pflaume, uGUI und Gamepad. Bitte erst eine Idee mit Spieltest.
 
@@ -175,6 +185,14 @@ The original 0.1.0 Windows x64 run used Python 3.12.14, Rust 1.100.1 (GNU releas
 | Selected scene with 10,010 synthetic files | 511.64 | 176.94 |
 
 ## Reproduce the results
+
+To test the installer offline on Windows x64, run the following command from the repository root with a local copy of the release ZIP. The test uses a temporary project and checks corrupt archives, repeat runs, partial installations and preservation of local edits.
+
+```powershell
+./UnityExpertAgent/labs/check_install.ps1 -ArchivePath 'C:\Downloads\unity-expert-0.3.1-windows-x64.zip'
+```
+
+When publishing a new Windows build, update the version and ZIP checksum in [install.ps1](../install.ps1), test it and publish that commit first. Then update the commit ID, installer SHA-256 and release links in both READMEs and this guide. Hash the raw file served by GitHub so local line endings do not affect the result.
 
 From the repository root, run the first command for an offline consistency check. The next two use the Unity CLI, a licensed local Editor and a disposable project. The first import can download packages. The recorded versions are CLI 1.0.1, Editor 6000.3.26f1 for the suite and 2022.3.47f1 for the additional save check. The helper uses the selected installed Editor and a new temporary directory for each run. Use `--keep` to retain the project and log. Failed runs retain their diagnostics automatically.
 

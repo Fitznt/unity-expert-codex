@@ -53,9 +53,36 @@ This chart uses the [synthetic test capture](UnityExpertAgent/labs/customer-tria
 
 ## Quickstart
 
-1. **Get the skill.** Extract the [Windows x64 ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) with the compiled analyzer, or copy [the skill folder](UnityExpertAgent/skills/unity-expert) from source.
-2. **Add it to your project.** Put the entire `unity-expert` folder under `.agents/skills/` in the directory containing `Assets`. Check for `.agents/skills/unity-expert/SKILL.md`.
-3. **Open a fresh Codex chat** in that project and paste this prompt.
+**Windows x64 · One PowerShell command**
+
+Open PowerShell in your Unity project folder, next to `Assets`, `Packages` and `ProjectSettings`. Copy the whole block and paste it once.
+
+```powershell
+& {
+    $repo = 'https://raw.githubusercontent.com/Fitznt/unity-expert-codex'
+    $commit = 'd0a368279d8badfc98b0df930bfc5c958e50bdd8'
+    $sha256 = 'B1A67B54551E4EB215C346195314B8969024C121212C938B42C4DBC32248C3C1'
+    $url = "$repo/$commit/install.ps1"
+    $script = (Invoke-WebRequest -UseBasicParsing -ErrorAction Stop -Uri $url).RawContentStream
+    $script.Position = 0
+    if ((Get-FileHash -InputStream $script -Algorithm SHA256).Hash -ne $sha256) {
+        throw 'Installer checksum mismatch'
+    }
+    & ([scriptblock]::Create([Text.Encoding]::UTF8.GetString($script.ToArray())))
+}
+```
+
+The command checks the [installer](https://github.com/Fitznt/unity-expert-codex/blob/d0a368279d8badfc98b0df930bfc5c958e50bdd8/install.ps1) and the v0.3.1 ZIP with SHA-256. It adds the skill and Rust analyzer to `.agents/skills/unity-expert/` in this project. Existing installations stay untouched. [Updates and offline setup](docs/guide.md#use-in-a-unity-project)
+
+<details>
+<summary><strong>Install manually from a ZIP or source</strong></summary>
+
+1. Extract the [Windows x64 ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) for the compiled analyzer, or use the [skill folder](UnityExpertAgent/skills/unity-expert) from source.
+2. Copy the entire `unity-expert` folder into `.agents/skills/` next to `Assets`. Check for `.agents/skills/unity-expert/SKILL.md`.
+
+</details>
+
+**Open a new Codex chat** in that project and try this prompt.
 
 ```text
 $unity-expert Which Unity version and Input System package are in use?
