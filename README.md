@@ -10,6 +10,32 @@ Check the packages you actually use, track down a stutter or plan your next play
 
 <p align="center"><a href="docs/README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp; <a href="docs/guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest">Releases</a></p>
 
+## Why does my follow camera stutter?
+
+<a href="docs/media/camera-en.mp4?raw=true">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/camera-still.jpg">
+    <img src="docs/media/camera.webp" width="100%" alt="Unity Play Mode at one-third speed. The roadside posts jump on the left and glide past on the right with Rigidbody interpolation.">
+  </picture>
+</a>
+
+**[Download the 24-second demo](docs/media/camera-en.mp4?raw=true)** · [Frame data](docs/media/camera-samples.csv) · [Timing guide](UnityExpertAgent/skills/unity-expert/references/simulation.md#worked-experiment-the-platform-judders-under-a-following-camera)
+
+Watch the roadside posts at one-third speed. Both trucks travel at 12 m/s. We set physics to 20 Hz and captured 60 fps in Unity 6.3 to make the mismatch visible. On the left, the camera holds twice, then jumps 60 cm. On the right, setting the Rigidbody to **Interpolate** gives 20 cm per frame, with one physics step of delay (50 ms here).
+
+<details>
+<summary><strong>Try the same check in your project</strong></summary>
+
+```text
+$unity-expert My follow camera stutters. Find where the target moves and
+where the camera reads its position. How can I test interpolation on the
+same route without changing the physics rate?
+```
+
+In the recording, two kinematic bodies use `MovePosition` in `FixedUpdate`. The camera reads each displayed Transform in `LateUpdate` with the same offset. Compare consecutive values in the `off_x` and `on_x` columns of the CSV. Positions are in metres.
+
+</details>
+
 ## Why does 72.7 FPS still feel choppy?
 
 > $unity-expert We’re aiming for 50 FPS. Which frames missed the budget, and where should I look first?

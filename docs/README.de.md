@@ -10,6 +10,32 @@ Finde Ruckler in deinem Unity-Projekt oder plane deinen nächsten Spieltest.</p>
 
 <p align="center"><a href="../README.md">English</a> &nbsp;·&nbsp; <a href="guide.md">Handbuch</a> &nbsp;·&nbsp; <a href="guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest">Releases</a></p>
 
+## Warum ruckelt meine Verfolgerkamera?
+
+<a href="media/camera-de.mp4?raw=true">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/camera-still.jpg">
+    <img src="media/camera.webp" width="100%" alt="Unity im Play Mode bei einem Drittel der Geschwindigkeit. Links springen die Leitpfosten, rechts gleiten sie mit aktivierter Rigidbody-Interpolation gleichmäßig vorbei.">
+  </picture>
+</a>
+
+**[24-Sekunden-Demo herunterladen](media/camera-de.mp4?raw=true)** · [Messwerte](media/camera-samples.csv) · [Leitfaden](../UnityExpertAgent/skills/unity-expert/references/simulation.md#worked-experiment-the-platform-judders-under-a-following-camera)
+
+Achte in der Zeitlupe auf die Leitpfosten. Beide Wagen fahren mit 12 m/s. Damit der Unterschied sichtbar wird, läuft die Physik in diesem Unity-6.3-Test mit 20 Hz und die Aufnahme mit 60 Bildern pro Sekunde. Links bleibt die Kamera zweimal stehen und springt dann 60 cm. Rechts bewegt sie sich mit **Interpolate** am Rigidbody um 20 cm pro Bild. Dafür folgt sie einen Physikschritt später, hier 50 ms.
+
+<details>
+<summary><strong>Im eigenen Projekt ausprobieren</strong></summary>
+
+```text
+$unity-expert Meine Verfolgerkamera ruckelt. Wo bewegt sich das Ziel und
+wann liest die Kamera seine Position? Wie kann ich die Interpolation auf
+derselben Strecke testen, ohne die Physikrate zu ändern?
+```
+
+In der Aufnahme bewegen sich zwei kinematische Rigidbodys mit `MovePosition` in `FixedUpdate`. Die Kamera liest in `LateUpdate` die angezeigte Position mit demselben Versatz aus. Vergleiche aufeinanderfolgende Werte in den CSV-Spalten `off_x` und `on_x`. Alle Positionen sind in Metern angegeben.
+
+</details>
+
 ## Warum ruckelt das Spiel bei 72,7 FPS?
 
 > $unity-expert Unser Ziel sind 50 FPS. Welche Frames dauern zu lange und wo soll ich zuerst nachsehen?
