@@ -1,0 +1,15 @@
+/Library/
+/Logs/
+/Temp/
+/Obj/
+/Builds/
+/UserSettings/
+/.vs/
+*.csproj
+*.sln
+*.slnx
+/camera.csv
+/CameraLab.log
+/ProjectSettings/*
+!/ProjectSettings/ProjectVersion.txt
+!/ProjectSettings/EditorBuildSettings.asset

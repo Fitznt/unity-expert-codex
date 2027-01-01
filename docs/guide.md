@@ -2,7 +2,7 @@
 
 [Unity Expert for Codex by Fitznt](https://github.com/Fitznt/unity-expert-codex) · [Quickstart](../README.md#quickstart) · [Auf Deutsch](README.de.md) · [License](../LICENSE)
 
-[Run the sample](#replay-the-frame-chart) · [Game design](#what-the-skill-knows) · [Python](#offline-lookup) · [Rust CLI](#optional-rust-analyzer) · [Editor](#capture-a-hierarchy-and-play-mode-frames) · [MCP](#connect-via-mcp) · [Lab results](#reproduce-the-results)
+[Camera Lab](../examples/CameraLab/README.md#run-the-experiment) · [Frame chart](#replay-the-frame-chart) · [Game design](#what-the-skill-knows) · [Python](#offline-lookup) · [Rust CLI](#optional-rust-analyzer) · [Editor](#capture-a-hierarchy-and-play-mode-frames) · [MCP](#connect-via-mcp) · [Lab results](#reproduce-the-results)
 
 ## Replay the frame chart
 
@@ -185,6 +185,20 @@ The original 0.1.0 Windows x64 run used Python 3.12.14, Rust 1.100.1 (GNU releas
 | Selected scene with 10,010 synthetic files | 511.64 | 176.94 |
 
 ## Reproduce the results
+
+For the follow camera experiment, [download Camera Lab](../examples/CameraLab.zip?raw=true) and follow its [recording check](../examples/CameraLab/README.md#verify-a-recording). The sample records positions in Play Mode and builds the replay from that run. Compare the exported CSV to the [original recording](media/camera-samples.csv).
+
+<details>
+<summary>Rebuild the Camera Lab ZIP after changing the example</summary>
+
+Stage the intended files under `examples/CameraLab` and review them. From the repository root in PowerShell, package the staged project with the top-level license. Extract it into an empty folder and run the recording check there before committing the source and ZIP together.
+
+```powershell
+$tree = git write-tree
+git archive --format=zip --prefix=CameraLab/ --add-file=LICENSE --output=examples/CameraLab.zip "${tree}:examples/CameraLab"
+```
+
+</details>
 
 To test the installer offline on Windows x64, run the following command from the repository root with a local copy of the release ZIP. The test uses a temporary project and checks corrupt archives, repeat runs, partial installations and preservation of local edits.
 

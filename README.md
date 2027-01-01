@@ -19,9 +19,11 @@ Check the packages you actually use, track down a stutter or plan your next play
   </picture>
 </a>
 
-**[Download the 24-second demo](docs/media/camera-en.mp4?raw=true)** · [Frame data](docs/media/camera-samples.csv) · [Timing guide](UnityExpertAgent/skills/unity-expert/references/simulation.md#worked-experiment-the-platform-judders-under-a-following-camera)
+**[Download Camera Lab for Unity (ZIP)](examples/CameraLab.zip?raw=true)** · [Source & instructions](examples/CameraLab/README.md#run-the-experiment) · [24-second video](docs/media/camera-en.mp4?raw=true) · [Frame data](docs/media/camera-samples.csv)
 
 Watch the roadside posts at one-third speed. Both trucks travel at 12 m/s. We set physics to 20 Hz and captured 60 fps in Unity 6.3 to make the mismatch visible. On the left, the camera holds twice, then jumps 60 cm. On the right, setting the Rigidbody to **Interpolate** gives 20 cm per frame, with one physics step of delay (50 ms here).
+
+**Try it in Unity 6000.3.26f1.** Extract the ZIP, add the `CameraLab` folder in Unity Hub and open `Assets/CameraLab.unity`. Press **Play**. Once the replay starts, pause near frame 140 and step through three frames with **+1**. [Ask Codex to explain the difference](examples/CameraLab/README.md#ask-codex).
 
 <details>
 <summary><strong>Try the same check in your project</strong></summary>
@@ -32,7 +34,7 @@ where the camera reads its position. How can I test interpolation on the
 same route without changing the physics rate?
 ```
 
-In the recording, two kinematic bodies use `MovePosition` in `FixedUpdate`. The camera reads each displayed Transform in `LateUpdate` with the same offset. Compare consecutive values in the `off_x` and `on_x` columns of the CSV. Positions are in metres.
+In the recording, two kinematic bodies use `MovePosition` in `FixedUpdate`. The camera reads each displayed Transform in `LateUpdate` with the same offset. Compare consecutive values in the `off_x` and `on_x` columns of the CSV. Positions are in metres. [Timing guide](UnityExpertAgent/skills/unity-expert/references/simulation.md#worked-experiment-the-platform-judders-under-a-following-camera)
 
 </details>
 

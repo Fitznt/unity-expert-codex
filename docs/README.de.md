@@ -19,9 +19,11 @@ Finde Ruckler in deinem Unity-Projekt oder plane deinen nächsten Spieltest.</p>
   </picture>
 </a>
 
-**[24-Sekunden-Demo herunterladen](media/camera-de.mp4?raw=true)** · [Messwerte](media/camera-samples.csv) · [Leitfaden](../UnityExpertAgent/skills/unity-expert/references/simulation.md#worked-experiment-the-platform-judders-under-a-following-camera)
+**[Camera Lab für Unity herunterladen (ZIP)](../examples/CameraLab.zip?raw=true)** · [Quellcode und Anleitung](../examples/CameraLab/README.md#deutsch) · [24-Sekunden-Video](media/camera-de.mp4?raw=true) · [Messwerte](media/camera-samples.csv)
 
 Achte in der Zeitlupe auf die Leitpfosten. Beide Wagen fahren mit 12 m/s. Damit der Unterschied sichtbar wird, läuft die Physik in diesem Unity-6.3-Test mit 20 Hz und die Aufnahme mit 60 Bildern pro Sekunde. Links bleibt die Kamera zweimal stehen und springt dann 60 cm. Rechts bewegt sie sich mit **Interpolate** am Rigidbody um 20 cm pro Bild. Dafür folgt sie einen Physikschritt später, hier 50 ms.
+
+**Selbst ausprobieren mit Unity 6000.3.26f1.** Entpacke die ZIP, füge den Ordner `CameraLab` in Unity Hub hinzu und öffne `Assets/CameraLab.unity`. Drücke **Play**. Halte die Zeitlupe bei Bild 140 an und gehe mit **+1** drei Bilder weiter. [Lass dir den Unterschied von Codex erklären](../examples/CameraLab/README.md#mit-codex-ausprobieren).
 
 <details>
 <summary><strong>Im eigenen Projekt ausprobieren</strong></summary>
@@ -32,7 +34,7 @@ wann liest die Kamera seine Position? Wie kann ich die Interpolation auf
 derselben Strecke testen, ohne die Physikrate zu ändern?
 ```
 
-In der Aufnahme bewegen sich zwei kinematische Rigidbodys mit `MovePosition` in `FixedUpdate`. Die Kamera liest in `LateUpdate` die angezeigte Position mit demselben Versatz aus. Vergleiche aufeinanderfolgende Werte in den CSV-Spalten `off_x` und `on_x`. Alle Positionen sind in Metern angegeben.
+In der Aufnahme bewegen sich zwei kinematische Rigidbodys mit `MovePosition` in `FixedUpdate`. Die Kamera liest in `LateUpdate` die angezeigte Position mit demselben Versatz aus. Vergleiche aufeinanderfolgende Werte in den CSV-Spalten `off_x` und `on_x`. Alle Positionen sind in Metern angegeben. [Leitfaden](../UnityExpertAgent/skills/unity-expert/references/simulation.md#worked-experiment-the-platform-judders-under-a-following-camera)
 
 </details>
 
