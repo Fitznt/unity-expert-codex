@@ -1,0 +1,18 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What would help you in your next Unity project? Check the [roadmap](https://github.com/Fitznt/unity-expert-codex/blob/main/ROADMAP.md) for existing plans.
+        Was würde dir beim nächsten Unity-Projekt helfen? Hier ist die [deutsche Roadmap](https://github.com/Fitznt/unity-expert-codex/blob/main/docs/ROADMAP.de.md).
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to improve? / Was möchtest du verbessern?
+      placeholder: A second camera example could show how input feels when interpolation adds a delay.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would you test it? / Wie würdest du es testen?
+      description: A small example is enough. Ein kleines Beispiel reicht.

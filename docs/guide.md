@@ -216,7 +216,7 @@ python UnityExpertAgent/labs/customer-trial/replay.py
 
 </details>
 
-For the follow camera experiment, [download Camera Lab](../examples/CameraLab.zip?raw=true) and follow its [recording check](../examples/CameraLab/README.md#verify-a-recording). The sample records positions in Play Mode and builds the replay from that run. Compare the exported CSV to the [original recording](media/camera-samples.csv).
+For the follow camera experiment, [download Camera Lab](https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/CameraLab-6000.3.26f1.zip) and follow its [recording check](../examples/CameraLab/README.md#verify-a-recording). The sample records positions in Play Mode and builds the replay from that run. Compare the exported CSV to the [original recording](media/camera-samples.csv). [Compare three frames with other Unity developers](https://github.com/Fitznt/unity-expert-codex/discussions/3).
 
 <details>
 <summary>Rebuild the Camera Lab ZIP after changing the example</summary>

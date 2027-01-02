@@ -10,12 +10,11 @@
 
 [![Zwei Wagen auf derselben Strecke. An den weißen Leitpfosten lässt sich die Kamerabewegung vergleichen.](media/camera-still.jpg)](../examples/CameraLab/README.md#deutsch)
 
-[Starte Camera Lab](../examples/CameraLab/README.md#deutsch) und gehe ab etwa Bild 140 drei Bilder weiter. Links sollte die Kamera einmal um 60 cm springen. Rechts sollte sie sich pro Bild um 20 cm bewegen. Falls du etwas anderes siehst, [beschreibe deinen Testfall](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) mit der Unity-Version und den gemessenen Abständen.
+[Starte Camera Lab](../examples/CameraLab/README.md#deutsch) und gehe ab etwa Bild 140 drei Bilder weiter. Links sollte die Kamera einmal um 60 cm springen. Rechts sollte sie sich pro Bild um 20 cm bewegen. [Teile deine Messwerte in Diskussion #3](https://github.com/Fitznt/unity-expert-codex/discussions/3).
 
 ## Als Nächstes
 
-1. **Fragen und Beispiele.** Wir möchten GitHub Discussions für Fragen zur Einrichtung, Designideen und eigene Beispiele öffnen. Reproduzierbare Fehler bleiben in den Issues.
-2. **Den Einstieg testen.** Wir wollen mit Unity-Entwicklern herausfinden, wo es vom Download bis zum ersten Kameravergleich hakt, und die Anleitung entsprechend verbessern.
+**Den Einstieg testen.** Wir möchten herausfinden, wo es vom Download bis zum ersten Kameravergleich hakt. [An welcher Stelle brauchst du mehr Hilfe?](https://github.com/Fitznt/unity-expert-codex/discussions/categories/q-a)
 
 ## Später
 
@@ -28,6 +27,7 @@
 
 ## Schon verfügbar
 
+- **[GitHub Discussions](https://github.com/Fitznt/unity-expert-codex/discussions)** bietet Platz für [Fragen](https://github.com/Fitznt/unity-expert-codex/discussions/categories/q-a), [Ideen](https://github.com/Fitznt/unity-expert-codex/discussions/categories/ideas) und [eigene Beispiele](https://github.com/Fitznt/unity-expert-codex/discussions/categories/show-and-tell). [Reproduzierbare Fehler melden](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml)
 - **[Windows-Release v0.3.1](https://github.com/Fitznt/unity-expert-codex/releases/tag/v0.3.1)** enthält den Skill, den Rust-Analyzer, zehn MCP-Werkzeuge mit Lesezugriff und das optionale Unity-Editor-Paket.
 - **[Auf `main` seit v0.3.1](https://github.com/Fitznt/unity-expert-codex/compare/v0.3.1...main)** findest du zusätzlich den [PowerShell-Installer](README.de.md#quickstart), den [Kameravergleich](README.de.md#warum-ruckelt-meine-verfolgerkamera), das [spielbare Unity-Projekt](../examples/CameraLab/README.md#deutsch) und [automatische Tests](guide.md#reproduce-the-results).
 

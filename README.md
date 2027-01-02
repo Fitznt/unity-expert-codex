@@ -24,11 +24,13 @@ Check the packages you actually use, track down a stutter or plan your next play
   </picture>
 </a>
 
-**[Download Camera Lab for Unity (ZIP)](examples/CameraLab.zip?raw=true)** · [Source & instructions](examples/CameraLab/README.md#run-the-experiment) · [24-second video](docs/media/camera-en.mp4?raw=true) · [Frame data](docs/media/camera-samples.csv)
+**[Download Camera Lab for Unity (ZIP)](https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/CameraLab-6000.3.26f1.zip)** · [Source & instructions](examples/CameraLab/README.md#run-the-experiment) · [24-second video](docs/media/camera-en.mp4?raw=true) · [Frame data](docs/media/camera-samples.csv)
 
 Watch the roadside posts at one-third speed. Both trucks travel at 12 m/s. We set physics to 20 Hz and captured 60 fps in Unity 6.3 to make the mismatch visible. On the left, the camera holds twice, then jumps 60 cm. On the right, setting the Rigidbody to **Interpolate** gives 20 cm per frame, with one physics step of delay (50 ms here).
 
 **Try it in Unity 6000.3.26f1.** Extract the ZIP, add the `CameraLab` folder in Unity Hub and open `Assets/CameraLab.unity`. Press **Play**. Once the replay starts, pause near frame 140 and step through three frames with **+1**. [Ask Codex to explain the difference](examples/CameraLab/README.md#ask-codex).
+
+**Does the left camera jump just once on your machine?** [Compare your three readings with the reference](https://github.com/Fitznt/unity-expert-codex/discussions/3) and share your Unity version.
 
 <details>
 <summary><strong>Try the same check in your project</strong></summary>
@@ -152,9 +154,11 @@ At 24 damage, an enemy with 100 HP takes five hits. At 25 damage it takes four. 
 
 Explore [500 Unity checks](UnityExpertAgent/skills/unity-expert/references/CURRICULUM.md), [30 design cases](UnityExpertAgent/skills/unity-expert/references/design-studio.md) and [the lab results](docs/guide.md#reproduce-the-results). The main reference is Unity 6.3 LTS.
 
-## Follow the project
+## Community and updates
 
-Choose **Watch → Custom → Releases** on the [repository](https://github.com/Fitznt/unity-expert-codex) for version updates. See the [roadmap](ROADMAP.md) for what comes next and share suggestions in [issue #2](https://github.com/Fitznt/unity-expert-codex/issues/2) in English or German.
+[Ask a question](https://github.com/Fitznt/unity-expert-codex/discussions/categories/q-a) · [Suggest an idea](https://github.com/Fitznt/unity-expert-codex/discussions/categories/ideas) · [Share your own example](https://github.com/Fitznt/unity-expert-codex/discussions/categories/show-and-tell)
+
+English and German are welcome. See the [roadmap](ROADMAP.md) for what comes next. Choose **Watch → Custom → Releases** on the [repository](https://github.com/Fitznt/unity-expert-codex) for version updates.
 
 [Report a reproducible Unity problem](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) with your Unity version, what you expected and what happened. Leave out private code and assets.
 

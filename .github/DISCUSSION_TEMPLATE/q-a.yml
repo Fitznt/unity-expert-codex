@@ -1,0 +1,22 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask in English or German. Keep private code and personal paths out of this public discussion.
+        For reproducible bugs, use the [Unity issue form](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml).
+
+        Fragen auf Deutsch oder Englisch sind willkommen. Bitte lass private Daten weg.
+        Für reproduzierbare Fehler gibt es das [Unity-Formular](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml).
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do? / Was möchtest du erreichen?
+      placeholder: I want to follow a physics object without making the camera feel slow.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Setup and attempts / Umgebung und bisherige Versuche
+      description: Unity version, platform and what you tried · Unity-Version, Plattform und bisherige Versuche
+      placeholder: Unity 6000.3.26f1 on Windows. The camera reads the Transform in LateUpdate.

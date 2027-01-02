@@ -24,11 +24,13 @@ Finde Ruckler in deinem Unity-Projekt oder plane deinen nächsten Spieltest.</p>
   </picture>
 </a>
 
-**[Camera Lab für Unity herunterladen (ZIP)](../examples/CameraLab.zip?raw=true)** · [Quellcode und Anleitung](../examples/CameraLab/README.md#deutsch) · [24-Sekunden-Video](media/camera-de.mp4?raw=true) · [Messwerte](media/camera-samples.csv)
+**[Camera Lab für Unity herunterladen (ZIP)](https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/CameraLab-6000.3.26f1.zip)** · [Quellcode und Anleitung](../examples/CameraLab/README.md#deutsch) · [24-Sekunden-Video](media/camera-de.mp4?raw=true) · [Messwerte](media/camera-samples.csv)
 
 Achte in der Zeitlupe auf die Leitpfosten. Beide Wagen fahren mit 12 m/s. Damit der Unterschied sichtbar wird, läuft die Physik in diesem Unity-6.3-Test mit 20 Hz und die Aufnahme mit 60 Bildern pro Sekunde. Links bleibt die Kamera zweimal stehen und springt dann 60 cm. Rechts bewegt sie sich mit **Interpolate** am Rigidbody um 20 cm pro Bild. Dafür folgt sie einen Physikschritt später, hier 50 ms.
 
 **Selbst ausprobieren mit Unity 6000.3.26f1.** Entpacke die ZIP, füge den Ordner `CameraLab` in Unity Hub hinzu und öffne `Assets/CameraLab.unity`. Drücke **Play**. Halte die Zeitlupe bei Bild 140 an und gehe mit **+1** drei Bilder weiter. [Lass dir den Unterschied von Codex erklären](../examples/CameraLab/README.md#mit-codex-ausprobieren).
+
+**Springt die linke Kamera bei dir auch nur einmal?** [Vergleiche deine drei Werte mit der Referenz](https://github.com/Fitznt/unity-expert-codex/discussions/3) und nenne deine Unity-Version.
 
 <details>
 <summary><strong>Im eigenen Projekt ausprobieren</strong></summary>
@@ -152,9 +154,11 @@ Gegen 100 Lebenspunkte brauchst du bei 24 Schaden fünf Treffer, bei 25 Schaden 
 
 Im Projekt findest du [500 Unity-Prüfpunkte](../UnityExpertAgent/skills/unity-expert/references/CURRICULUM.md), [30 Designfälle](../UnityExpertAgent/skills/unity-expert/references/design-studio.md) und [Versuchsprotokolle](guide.md#reproduce-the-results). Die wichtigste Referenzversion ist Unity 6.3 LTS.
 
-## Neue Versionen mitbekommen
+## Austausch und Updates
 
-Wähle **Watch → Custom → Releases** auf der [Projektseite](https://github.com/Fitznt/unity-expert-codex), um neue Versionen mitzubekommen. Auf der [Roadmap](ROADMAP.de.md) siehst du die nächsten Schritte. Vorschläge kannst du in [Issue #2](https://github.com/Fitznt/unity-expert-codex/issues/2) auf Deutsch oder Englisch einbringen.
+[Fragen stellen](https://github.com/Fitznt/unity-expert-codex/discussions/categories/q-a) · [Ideen vorschlagen](https://github.com/Fitznt/unity-expert-codex/discussions/categories/ideas) · [Eigene Beispiele zeigen](https://github.com/Fitznt/unity-expert-codex/discussions/categories/show-and-tell)
+
+Schreib auf Deutsch oder Englisch. Auf der [Roadmap](ROADMAP.de.md) findest du die nächsten Schritte. Wähle **Watch → Custom → Releases** auf der [Projektseite](https://github.com/Fitznt/unity-expert-codex), um neue Versionen mitzubekommen.
 
 [Beschreibe einen reproduzierbaren Unity-Fehler](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) mit Unity-Version, Erwartung und tatsächlichem Ergebnis. Lass private Inhalte weg.
 

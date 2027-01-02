@@ -1,0 +1,18 @@
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share only material you have permission to publish. For the three-frame test, [reply in Camera Lab](https://github.com/Fitznt/unity-expert-codex/discussions/3).
+        Teile nur Inhalte, die du veröffentlichen darfst. Zum Drei-Bilder-Test kannst du [direkt in Camera Lab antworten](https://github.com/Fitznt/unity-expert-codex/discussions/3).
+  - type: textarea
+    id: example
+    attributes:
+      label: What did you build or test? / Was hast du gebaut oder getestet?
+      description: A screenshot or a few sentences are enough. Ein Screenshot oder ein paar Sätze genügen.
+    validations:
+      required: true
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What should people look for? / Worauf sollen wir achten?
+      placeholder: Watch the roadside posts in the turn. Where do you notice the first jump?

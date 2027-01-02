@@ -10,12 +10,11 @@
 
 [![Two trucks on the same road. Watch the white posts to compare camera motion.](docs/media/camera-still.jpg)](examples/CameraLab/README.md#run-the-experiment)
 
-[Run Camera Lab](examples/CameraLab/README.md#run-the-experiment) and step through three frames near frame 140. The left view should jump once by 60 cm. The right view should advance 20 cm per frame. If your result differs, [report a small test case](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) with the Editor version and the distances you saw.
+[Run Camera Lab](examples/CameraLab/README.md#run-the-experiment) and step through three frames near frame 140. The left view should jump once by 60 cm and the right should advance 20 cm per frame. [Share your results in discussion #3](https://github.com/Fitznt/unity-expert-codex/discussions/3).
 
 ## Up next
 
-1. **Questions and examples.** Open GitHub Discussions for setup questions, design ideas and examples from your own projects. Keep reproducible bugs in Issues.
-2. **Test the quickstart.** Watch Unity developers go from the download to their first camera comparison and improve the steps that trip them up.
+**Test the quickstart.** We want to find out where Unity developers get stuck between downloading the project and seeing their first camera comparison. [Which step needs a better explanation?](https://github.com/Fitznt/unity-expert-codex/discussions/categories/q-a)
 
 ## Later
 
@@ -28,6 +27,7 @@
 
 ## Available now
 
+- **[GitHub Discussions](https://github.com/Fitznt/unity-expert-codex/discussions)** is open for [questions](https://github.com/Fitznt/unity-expert-codex/discussions/categories/q-a), [ideas](https://github.com/Fitznt/unity-expert-codex/discussions/categories/ideas) and [your own examples](https://github.com/Fitznt/unity-expert-codex/discussions/categories/show-and-tell). [Report reproducible bugs in Issues](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml).
 - **[Windows release v0.3.1](https://github.com/Fitznt/unity-expert-codex/releases/tag/v0.3.1)** includes the skill, Rust analyzer, ten read-only MCP tools and optional Unity Editor package.
 - **[Added to `main` since v0.3.1](https://github.com/Fitznt/unity-expert-codex/compare/v0.3.1...main)** are the [PowerShell installer](README.md#quickstart), [camera comparison](README.md#why-does-my-follow-camera-stutter), [playable Unity project](examples/CameraLab/README.md) and [automated checks](docs/guide.md#reproduce-the-results).
 

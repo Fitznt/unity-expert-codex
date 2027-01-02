@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Questions / Fragen
+    url: https://github.com/Fitznt/unity-expert-codex/discussions/categories/q-a
+    about: Get help with Unity or the skill. Hier bekommst du Hilfe zu Unity und zum Skill.
+  - name: Ideas / Ideen
+    url: https://github.com/Fitznt/unity-expert-codex/discussions/categories/ideas
+    about: Suggest an improvement. Schlage eine Verbesserung vor.
+  - name: Show and tell / Eigene Beispiele
+    url: https://github.com/Fitznt/unity-expert-codex/discussions/categories/show-and-tell
+    about: Share a scene or experiment. Zeig deine Szene oder deinen Versuch.
