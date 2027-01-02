@@ -34,6 +34,8 @@ jobs:
         run: python examples/CameraLab/check_samples.py docs/media/camera-samples.csv
       - name: Compare the downloadable project with its source
         run: python UnityExpertAgent/labs/check_camera_zip.py
+      - name: Simulate the Windows download for a new release
+        run: python .github/scripts/test_windows_download.py
 
   rust:
     name: Rust and CLI (${{ matrix.os }})
