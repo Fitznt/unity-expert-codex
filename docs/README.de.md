@@ -1,14 +1,19 @@
 <a href="#quickstart"><img src="media/unity-expert.jpg" width="100%" alt="Unity Expert for Codex by Fitznt"></a>
 
+<p align="center">
+  <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest"><img src="https://img.shields.io/github/v/release/Fitznt/unity-expert-codex?display_name=tag&amp;label=Version&amp;labelColor=192433&amp;color=ff995d" alt="Aktuelle Version"></a>&nbsp;
+  <a href="https://github.com/Fitznt/unity-expert-codex/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/Fitznt/unity-expert-codex/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="Teststatus auf main"></a>
+</p>
+
 <p align="center"><strong>Fehlersuche und Spieldesign mit Codex.</strong><br>
 Finde Ruckler in deinem Unity-Projekt oder plane deinen nächsten Spieltest.</p>
 
 <p align="center">
-  <a href="https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/unity-expert-0.3.1-windows-x64.zip"><img src="media/windows.svg" height="39" alt="Windows-ZIP herunterladen, Version 0.3.1"></a>&nbsp;
+  <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip"><img src="media/windows.svg" height="39" alt="Aktuelle Windows-ZIP für x64 herunterladen"></a>&nbsp;
   <a href="#quickstart"><img src="media/setup.svg" height="39" alt="Quickstart"></a>
 </p>
 
-<p align="center"><a href="../README.md">English</a> &nbsp;·&nbsp; <a href="guide.md">Handbuch</a> &nbsp;·&nbsp; <a href="guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest">Releases</a></p>
+<p align="center"><a href="../README.md">English</a> &nbsp;·&nbsp; <a href="guide.md">Handbuch</a> &nbsp;·&nbsp; <a href="guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="ROADMAP.de.md">Roadmap</a></p>
 
 ## Warum ruckelt meine Verfolgerkamera?
 
@@ -74,12 +79,12 @@ Die Grafik zeigt [synthetische Testdaten](../UnityExpertAgent/labs/customer-tria
 }
 ```
 
-Der Befehl prüft den [Installer](https://github.com/Fitznt/unity-expert-codex/blob/d0a368279d8badfc98b0df930bfc5c958e50bdd8/install.ps1) und die ZIP für v0.3.1 mit SHA-256. Er legt den Skill samt Rust-Analyzer in diesem Projekt unter `.agents/skills/unity-expert/` ab. Vorhandene Installationen bleiben unverändert. [Updates und Offline-Installation](guide.md#use-in-a-unity-project)
+Der Befehl prüft den [Installer](https://github.com/Fitznt/unity-expert-codex/blob/d0a368279d8badfc98b0df930bfc5c958e50bdd8/install.ps1) und das festgelegte Paket **v0.3.1** mit SHA-256. Er legt den Skill samt Rust-Analyzer unter `.agents/skills/unity-expert/` ab und lässt vorhandene Installationen unverändert. Der [Windows-Button](https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip) lädt immer das aktuelle stabile Release. [Updates und Offline-Installation](guide.md#use-in-a-unity-project)
 
 <details>
 <summary><strong>Manuell aus der ZIP oder dem Quellcode installieren</strong></summary>
 
-1. Entpacke die [Windows-ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) mit dem fertigen Analyzer oder nimm den [Skill-Ordner](../UnityExpertAgent/skills/unity-expert) aus dem Quellcode.
+1. Entpacke die [Windows-ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip) mit dem fertigen Analyzer oder nimm den [Skill-Ordner](../UnityExpertAgent/skills/unity-expert) aus dem Quellcode.
 2. Lege im Projektordner neben `Assets` den Pfad `.agents/skills/` an. Kopiere den ganzen Ordner `unity-expert` hinein. Prüfe, ob `.agents/skills/unity-expert/SKILL.md` vorhanden ist.
 
 </details>
@@ -149,7 +154,9 @@ Im Projekt findest du [500 Unity-Prüfpunkte](../UnityExpertAgent/skills/unity-e
 
 ## Neue Versionen mitbekommen
 
-Wähle **Watch → Custom → Releases** auf der [Projektseite](https://github.com/Fitznt/unity-expert-codex). Du hast einen reproduzierbaren Unity-Fehler? [Beschreibe einen kleinen Testfall](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) mit Unity-Version, Erwartung und tatsächlichem Ergebnis. Lass private Inhalte weg.
+Wähle **Watch → Custom → Releases** auf der [Projektseite](https://github.com/Fitznt/unity-expert-codex), um neue Versionen mitzubekommen. Auf der [Roadmap](ROADMAP.de.md) siehst du die nächsten Schritte. Vorschläge kannst du in [Issue #2](https://github.com/Fitznt/unity-expert-codex/issues/2) auf Deutsch oder Englisch einbringen.
+
+[Beschreibe einen reproduzierbaren Unity-Fehler](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) mit Unity-Version, Erwartung und tatsächlichem Ergebnis. Lass private Inhalte weg.
 
 ---
 

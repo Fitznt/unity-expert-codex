@@ -3,6 +3,7 @@
 from hashlib import sha256
 from io import BytesIO
 from pathlib import Path
+import re
 import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -22,6 +23,17 @@ def package(windows=True):
 
 def asset(name, data):
     return {"name": name, "state": "uploaded", "digest": "sha256:" + sha256(data).hexdigest()}
+
+
+class ReadmeTests(unittest.TestCase):
+    def test_windows_buttons_follow_latest_release(self):
+        root = Path(__file__).resolve().parents[2]
+        url = f"https://github.com/{download.REPO}/releases/latest/download/{download.ALIAS}"
+        for path in ("README.md", "docs/README.de.md"):
+            with self.subTest(path=path):
+                text = (root / path).read_text(encoding="utf-8")
+                buttons = re.findall(r'<a href="([^"]+)">\s*<img src="[^"]*/windows\.svg"', text)
+                self.assertEqual(buttons, [url])
 
 
 class WindowsDownloadTests(unittest.TestCase):

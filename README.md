@@ -1,14 +1,19 @@
 <a href="#quickstart"><img src="docs/media/unity-expert.jpg" width="100%" alt="Unity Expert for Codex by Fitznt"></a>
 
+<p align="center">
+  <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest"><img src="https://img.shields.io/github/v/release/Fitznt/unity-expert-codex?display_name=tag&amp;label=release&amp;labelColor=192433&amp;color=ff995d" alt="Latest release"></a>&nbsp;
+  <a href="https://github.com/Fitznt/unity-expert-codex/actions/workflows/ci.yml?query=branch%3Amain"><img src="https://github.com/Fitznt/unity-expert-codex/actions/workflows/ci.yml/badge.svg?branch=main&amp;event=push" alt="Test status on main"></a>
+</p>
+
 <p align="center"><strong>A Codex skill for debugging Unity projects and testing game ideas.</strong><br>
 Check the packages you actually use, track down a stutter or plan your next playtest.</p>
 
 <p align="center">
-  <a href="https://github.com/Fitznt/unity-expert-codex/releases/download/v0.3.1/unity-expert-0.3.1-windows-x64.zip"><img src="docs/media/windows.svg" height="39" alt="Download the Windows x64 ZIP, version 0.3.1"></a>&nbsp;
+  <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip"><img src="docs/media/windows.svg" height="39" alt="Download the latest Windows x64 ZIP"></a>&nbsp;
   <a href="#quickstart"><img src="docs/media/setup.svg" height="39" alt="Quickstart"></a>
 </p>
 
-<p align="center"><a href="docs/README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp; <a href="docs/guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="https://github.com/Fitznt/unity-expert-codex/releases/latest">Releases</a></p>
+<p align="center"><a href="docs/README.de.md">Deutsch</a> &nbsp;·&nbsp; <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp; <a href="docs/guide.md#connect-via-mcp">MCP</a> &nbsp;·&nbsp; <a href="ROADMAP.md">Roadmap</a></p>
 
 ## Why does my follow camera stutter?
 
@@ -74,12 +79,12 @@ Open PowerShell in your Unity project folder, next to `Assets`, `Packages` and `
 }
 ```
 
-The command checks the [installer](https://github.com/Fitznt/unity-expert-codex/blob/d0a368279d8badfc98b0df930bfc5c958e50bdd8/install.ps1) and the v0.3.1 ZIP with SHA-256. It adds the skill and Rust analyzer to `.agents/skills/unity-expert/` in this project. Existing installations stay untouched. [Updates and offline setup](docs/guide.md#use-in-a-unity-project)
+The command checks the [installer](https://github.com/Fitznt/unity-expert-codex/blob/d0a368279d8badfc98b0df930bfc5c958e50bdd8/install.ps1) and the pinned **v0.3.1** ZIP with SHA-256. It adds the skill and Rust analyzer to `.agents/skills/unity-expert/` and leaves existing installations untouched. The [Windows button](https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip) downloads the latest stable release. [Updates and offline setup](docs/guide.md#use-in-a-unity-project)
 
 <details>
 <summary><strong>Install manually from a ZIP or source</strong></summary>
 
-1. Extract the [Windows x64 ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest) for the compiled analyzer, or use the [skill folder](UnityExpertAgent/skills/unity-expert) from source.
+1. Extract the [Windows x64 ZIP](https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip) for the compiled analyzer, or use the [skill folder](UnityExpertAgent/skills/unity-expert) from source.
 2. Copy the entire `unity-expert` folder into `.agents/skills/` next to `Assets`. Check for `.agents/skills/unity-expert/SKILL.md`.
 
 </details>
@@ -149,7 +154,9 @@ Explore [500 Unity checks](UnityExpertAgent/skills/unity-expert/references/CURRI
 
 ## Follow the project
 
-Choose **Watch → Custom → Releases** for version updates. If you have a reproducible Unity problem, [share a small test case](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) with your Unity version, what you expected and what happened. Leave out private code and assets.
+Choose **Watch → Custom → Releases** on the [repository](https://github.com/Fitznt/unity-expert-codex) for version updates. See the [roadmap](ROADMAP.md) for what comes next and share suggestions in [issue #2](https://github.com/Fitznt/unity-expert-codex/issues/2) in English or German.
+
+[Report a reproducible Unity problem](https://github.com/Fitznt/unity-expert-codex/issues/new?template=unity-case.yml) with your Unity version, what you expected and what happened. Leave out private code and assets.
 
 ---
 

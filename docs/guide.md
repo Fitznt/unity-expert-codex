@@ -8,7 +8,7 @@
 
 The [frame data](../UnityExpertAgent/labs/customer-trial/frames.json) is a synthetic Play Mode export. The chart in the README plots the 100 intervals in file order. The CLI returns JSON. It uses the total elapsed time to compute effective FPS and counts only intervals strictly longer than the target frame time.
 
-You can reproduce the chart on Windows with the [prebuilt analyzer](https://github.com/Fitznt/unity-expert-codex/releases/latest) and a checkout of this repository. Open PowerShell 7 at the repository root. This example prompts for the executable path and creates a separate sample project in the system temporary directory. It leaves the sample there for inspection. You do not need to launch Unity.
+You can reproduce the chart on Windows with the [prebuilt analyzer](https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip) and a checkout of this repository. Open PowerShell 7 at the repository root. This example prompts for the executable path and creates a separate sample project in the system temporary directory. It leaves the sample there for inspection. You do not need to launch Unity.
 
 ```powershell
 $analyzer = Read-Host 'Full path to unity-expert.exe'
@@ -48,7 +48,7 @@ For example, consider 8,000 NPCs. After pausing every fourth NPC, a movement que
 & 'C:\Downloads\install.ps1' -ArchivePath 'C:\Downloads\unity-expert-0.3.1-windows-x64.zip'
 ```
 
-**Manual setup.** Extract the [Windows release](https://github.com/Fitznt/unity-expert-codex/releases/latest) or use the [skill folder from source](../UnityExpertAgent/skills/unity-expert). Copy the entire `unity-expert` folder into `.agents/skills/` at the Unity project root. The release includes the optional Editor package separately.
+**Manual setup.** Extract the [Windows release](https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip) or use the [skill folder from source](../UnityExpertAgent/skills/unity-expert). Copy the entire `unity-expert` folder into `.agents/skills/` at the Unity project root. The release includes the optional Editor package separately.
 
 After setup, confirm that `.agents/skills/unity-expert/SKILL.md` exists. Open that project in Codex and start a new chat. Try one of these prompts.
 
@@ -190,7 +190,7 @@ The [CI workflow](../.github/workflows/ci.yml) runs on branch pushes and pull re
 
 | Job | What it checks |
 | --- | --- |
-| Skill and Camera Lab | Local links, design cases, balance, the 451 recorded camera samples and the contents of the downloadable project |
+| Skill and Camera Lab | Local links, design cases, balance, the 451 recorded camera samples the downloadable project and a simulated Windows release change |
 | Rust and CLI on Linux and Windows | Rust unit tests, Python and Rust output comparisons, asset dependencies, MCP requests and the PowerShell frame analysis cases |
 | Windows installer | A clean installation from the pinned release ZIP, corrupt archives and preservation of local edits |
 
@@ -205,6 +205,7 @@ Start at the repository root with Git, Python 3.12, stable Rust via rustup and P
 python UnityExpertAgent/labs/check_skill.py
 python examples/CameraLab/check_samples.py docs/media/camera-samples.csv
 python UnityExpertAgent/labs/check_camera_zip.py
+python .github/scripts/test_windows_download.py
 cargo +stable test --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
 cargo +stable build --locked --release --manifest-path UnityExpertAgent/core/Cargo.toml
 python UnityExpertAgent/labs/check_game_search.py
@@ -235,7 +236,15 @@ To test the installer offline on Windows x64, run the following command from the
 ./UnityExpertAgent/labs/check_install.ps1 -ArchivePath 'C:\Downloads\unity-expert-0.3.1-windows-x64.zip'
 ```
 
-When publishing a new Windows build, update the version and ZIP checksum in [install.ps1](../install.ps1) and the installer job's download URL in [CI](../.github/workflows/ci.yml). Test and publish that commit first. Then update the commit ID, installer SHA-256 and release links in both READMEs and this guide. Hash the raw file served by GitHub so local line endings do not affect the result.
+<details>
+<summary>Publish a Windows release and check the README download</summary>
+
+1. Attach `unity-expert-X.Y.Z-windows-x64.zip` to the draft for tag `vX.Y.Z` before publishing. The ZIP must include the complete skill, license and Windows executable. Keep the versioned filename for the pinned installer.
+2. On publication of a stable release, the [Windows download workflow](../.github/workflows/windows-download.yml) verifies the archive against the SHA-256 from GitHub and adds a byte-for-byte copy named `unity-expert-windows-x64.zip`. It skips prereleases, leaves matching files alone and stops on a conflict. For immutable releases, attach both names to the draft before publishing.
+3. Check the [workflow result](https://github.com/Fitznt/unity-expert-codex/actions/workflows/windows-download.yml) and compare the [README download](https://github.com/Fitznt/unity-expert-codex/releases/latest/download/unity-expert-windows-x64.zip) with the versioned archive on the [latest release](https://github.com/Fitznt/unity-expert-codex/releases/latest). If the attachment arrived late or the publish event did not start a run, select **Run workflow** on `main` to check the latest release again.
+4. Update the version and ZIP checksum in [install.ps1](../install.ps1) and the installer job's download URL in [CI](../.github/workflows/ci.yml). Test and publish that commit first. Then update the pinned commit ID, installer SHA-256 and version references in both quickstarts and this guide. Hash the raw script served by GitHub so local line endings do not affect the result. Keep the Windows buttons on the stable filename.
+
+</details>
 
 These two commands use the Unity CLI, a licensed local Editor and a disposable project. The first import can download packages. The recorded versions are CLI 1.0.1, Editor 6000.3.26f1 for the suite and 2022.3.47f1 for the additional save check. The helper uses the selected installed Editor and a new temporary directory for each run. Use `--keep` to retain the project and log. Failed runs retain their diagnostics automatically.
 
